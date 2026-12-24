@@ -3,14 +3,18 @@ import { API_BASE, LANGUAGES } from "./constants";
 async function parseResponse(res) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data?.error?.message || data?.detail || "Request failed.");
+    const err = new Error(data?.error?.message || data?.detail || "Request failed.");
+    err.status = res.status;   // the caller needs 503 to tell "no model loaded" from a real failure
+    throw err;
   }
   return data;
 }
 
 let activeAudio = null;
+let speechRun = 0; // changes on every stop, so stopped speech cannot start late or report "done"
 
 export function stopRegionalSpeech() {
+  speechRun += 1;
   if (activeAudio) {
     activeAudio.pause();
     activeAudio = null;
@@ -22,6 +26,8 @@ export function stopRegionalSpeech() {
 
 export async function playRegionalSpeech(text, language, onDone) {
   stopRegionalSpeech();
+  const run = speechRun;
+  const done = () => { if (run === speechRun && onDone) onDone(); };
   try {
     const res = await fetch(`${API_BASE}/api/voice/tts`, {
       method: "POST",
@@ -30,18 +36,19 @@ export async function playRegionalSpeech(text, language, onDone) {
     });
     if (res.ok) {
       const blob = await res.blob();
+      if (run !== speechRun) return;
       const url = URL.createObjectURL(blob);
       const audio = new Audio(url);
       activeAudio = audio;
       audio.onended = () => {
         URL.revokeObjectURL(url);
         activeAudio = null;
-        if (onDone) onDone();
+        done();
       };
       audio.onerror = () => {
         URL.revokeObjectURL(url);
         activeAudio = null;
-        if (onDone) onDone();
+        done();
       };
       await audio.play();
       return;
@@ -50,15 +57,16 @@ export async function playRegionalSpeech(text, language, onDone) {
     // Fallback to browser SpeechSynthesis below
   }
 
+  if (run !== speechRun) return;
   if ("speechSynthesis" in window) {
     const u = new SpeechSynthesisUtterance(text);
     const l = LANGUAGES.find((item) => item.code === language);
     u.lang = l ? l.speechLang : "en-IN";
-    u.onend = () => onDone && onDone();
-    u.onerror = () => onDone && onDone();
+    u.onend = done;
+    u.onerror = done;
     window.speechSynthesis.speak(u);
-  } else if (onDone) {
-    onDone();
+  } else {
+    done();
   }
 }
 
@@ -73,11 +81,16 @@ export async function transcribeVoiceBlob(blob, language) {
   return parseResponse(res);
 }
 
+// Send coordinates only when the farmer has set them, so we never show another place's weather.
+function coordParams(lat, lon) {
+  if (lat === null || lat === undefined || lon === null || lon === undefined) return {};
+  return { lat: String(lat), lon: String(lon) };
+}
+
 export async function fetchInitialDashboard({ location, lat, lon, crop, growthStage }) {
   const q = new URLSearchParams({
-    location,
-    lat: String(lat),
-    lon: String(lon),
+    location: location || "",
+    ...coordParams(lat, lon),
     crop,
     growth_stage: growthStage,
   });
@@ -116,9 +129,8 @@ export async function fetchRegionalResource(location) {
 
 export async function fetchWeatherAlert({ location, lat, lon, crop, growthStage }) {
   const q = new URLSearchParams({
-    location,
-    lat: String(lat),
-    lon: String(lon),
+    location: location || "",
+    ...coordParams(lat, lon),
     crop,
     growth_stage: growthStage,
   });
@@ -128,19 +140,34 @@ export async function fetchWeatherAlert({ location, lat, lon, crop, growthStage 
 
 export async function fetchForecastingReport({ location, lat, lon, crop, growthStage }) {
   const params = {
-    location: location || "Guntur, Andhra Pradesh",
+    location: location || "",
+    ...coordParams(lat, lon),
     crop: crop || "Paddy (Rice)",
     growth_stage: growthStage || "Vegetative / Tillering",
   };
-  if (lat !== undefined && lat !== null && !isNaN(Number(lat))) {
-    params.lat = String(lat);
-  }
-  if (lon !== undefined && lon !== null && !isNaN(Number(lon))) {
-    params.lon = String(lon);
-  }
   const q = new URLSearchParams(params);
   const res = await fetch(`${API_BASE}/api/weather/forecasting?${q.toString()}`);
   return parseResponse(res);
+}
+
+export async function fetchFieldHealth(area, token) {
+  const res = await fetch(`${API_BASE}/api/geo/field-health`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify(area),
+  });
+  return parseResponse(res);
+}
+
+// Every matching place in India, so the farmer can pick the right one when names repeat.
+export async function searchPlaces(name, state) {
+  const q = new URLSearchParams({ name, count: "100", language: "en", format: "json", countryCode: "IN" });
+  const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${q}`);
+  if (!res.ok) throw new Error("Place search is not available right now.");
+  const plain = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return ((await res.json()).results || [])
+    .filter((p) => p.feature_code?.startsWith("PPL") && (!state || plain(p.admin1) === plain(state)))
+    .slice(0, 8);
 }
 
 export async function runDiagnoseStep(payload) {
@@ -161,6 +188,15 @@ export async function reportOutbreakSignal(payload) {
   const res = await fetch(`${API_BASE}/api/weather/outbreaks`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return parseResponse(res);
+}
+
+export async function saveMyProfile(payload, token) {
+  const res = await fetch(`${API_BASE}/api/auth/update-profile`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify(payload),
   });
   return parseResponse(res);
@@ -190,7 +226,9 @@ export async function predictLeafScan({
   formData.append("crop_mode", cropMode);
   formData.append("crop_name", cropName);
   formData.append("growth_stage", growthStage);
-  formData.append("humidity_percent", String(humidityPercent));
+  if (humidityPercent !== null && humidityPercent !== undefined) {
+    formData.append("humidity_percent", String(humidityPercent));
+  }
 
   const res = await fetch(`${API_BASE}/api/predict`, {
     method: "POST",
@@ -208,11 +246,22 @@ export async function refineRootCause(payload) {
   return parseResponse(res);
 }
 
-export async function sendAssistantMessage(payload) {
+export async function sendAssistantMessage(payload, token) {
   const res = await fetch(`${API_BASE}/api/assistant/chat`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify(payload),
+  });
+  return parseResponse(res);
+}
+
+// body is a FormData recording, or a plain object sent as JSON.
+export async function callApi(path, token, body) {
+  const isForm = body instanceof FormData;
+  const res = await fetch(`${API_BASE}/api/call/${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, ...(isForm ? {} : { "Content-Type": "application/json" }) },
+    body: isForm ? body : JSON.stringify(body),
   });
   return parseResponse(res);
 }

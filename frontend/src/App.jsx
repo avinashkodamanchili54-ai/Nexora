@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+// What the server sends when the farmer has given no sowing date.
+const STAGE_UNKNOWN = "Sowing date not given";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { AlertsProvider } from "./context/AlertsContext";
 import {
@@ -12,7 +15,9 @@ import {
 } from "./api";
 import AlertsPanel from "./components/AlertsPanel";
 import AssistantChatPanel from "./components/AssistantChatPanel";
+import CallAgentPage from "./components/CallAgentPage";
 import CropHistoryPanel from "./components/CropHistoryPanel";
+import { farmCenter } from "./constants";
 import FarmSatellitePage from "./components/FarmSatellitePage";
 import Navbar from "./components/Navbar";
 import RiskRadarPage from "./components/RiskRadarPage";
@@ -25,7 +30,7 @@ import RegisterPage from "./pages/RegisterPage";
 
 // ─── Page routing ─────────────────────────────────────────────────────────────
 const AUTH_PAGES = new Set(["login", "register"]);
-const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "history", "profile"]);
+const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "profile"]);
 
 function getPageFromHash() {
   const raw = window.location.hash.replace(/^#\/?/, "").trim();
@@ -36,7 +41,7 @@ function getPageFromHash() {
 // ─── Main authenticated shell ─────────────────────────────────────────────────
 function AppShell() {
   const { user, loading, logout } = useAuth();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [currentLang, setCurrentLang] = useState(() => localStorage.getItem("nexora_lang") || user?.preferred_language || "en");
   const [page, setPageState] = useState(getPageFromHash);
   const [alertsOpen, setAlertsOpen] = useState(false);
@@ -90,11 +95,10 @@ function AppShell() {
     variety: user?.farm_profile?.variety || "",
     acreage: user?.farm_profile?.acreage || 1,
     sowing_date: user?.farm_profile?.sowing_date || "",
-    center_lat: user?.farm_profile?.center_lat || 20.5937,
-    center_lon: user?.farm_profile?.center_lon || 78.9629,
+    ...farmCenter(user?.farm_profile?.center_lat, user?.farm_profile?.center_lon),
     boundary_coords: user?.farm_profile?.boundary_coords || [],
-    days_after_sowing: user?.farm_profile?.days_after_sowing || 0,
-    growth_stage: user?.farm_profile?.growth_stage || "Vegetative",
+    days_after_sowing: user?.farm_profile?.days_after_sowing ?? null,
+    growth_stage: user?.farm_profile?.growth_stage || STAGE_UNKNOWN,
   };
 
   const [models, setModels] = useState([]);
@@ -168,7 +172,7 @@ function AppShell() {
         cropMode: activeMode,
         cropName: activeCrop,
         growthStage: farmProfile.growth_stage,
-        humidityPercent: weatherAlert?.humidity_percent ?? 78,
+        humidityPercent: weatherAlert?.humidity_percent ?? null,
       });
       setScanResult(res);
       const entry = {
@@ -182,7 +186,13 @@ function AppShell() {
       localStorage.setItem("krishi_sakhi_history", JSON.stringify(updated));
       setPage("rootcause");
     } catch (err) {
-      setScanError(err.message || "Scan failed.");
+      // 503 means the server has no model loaded. It is not a failed scan and it is not a
+      // diagnosis: say so in the farmer's language rather than showing a server message.
+      setScanError(
+        err.status === 503
+          ? t("scan.unavailable", "Leaf diagnosis is not available right now. The disease model is not loaded on the server, so no diagnosis has been guessed. Please try again later.")
+          : err.message || "Scan failed."
+      );
     } finally { setScanLoading(false); }
   };
 
@@ -222,7 +232,7 @@ function AppShell() {
 
   // ── Authenticated shell ─────────────────────────────────────────────────────
   const readyModels = models.filter((m) => m.loaded).length;
-  const appTab = ["home", "farm", "radar", "scanner", "rootcause", "assistant", "history"].includes(page) ? page : "home";
+  const appTab = ["home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history"].includes(page) ? page : "home";
 
   return (
     <div className="app-shell">
@@ -255,15 +265,19 @@ function AppShell() {
             <div className="kpi-card">
               <span className="kpi-label">Registered Farm</span>
               <strong>{farmProfile.crop} ({farmProfile.acreage} ac)</strong>
-              <span className="kpi-sub">{farmProfile.growth_stage}</span>
+              <span className="kpi-sub">
+                {farmProfile.growth_stage === STAGE_UNKNOWN
+                  ? t("field.stageUnknown", STAGE_UNKNOWN)
+                  : farmProfile.growth_stage}
+              </span>
             </div>
             <div className="kpi-card">
-              <span className="kpi-label">Live Weather Risk</span>
-              <strong>{weatherAlert ? `${weatherAlert.risk_level} Risk` : "Syncing..."}</strong>
+              <span className="kpi-label">Weather Now</span>
+              <strong>{weatherAlert?.available ? `${weatherAlert.temperature_c}°C` : "Not available"}</strong>
               <span className="kpi-sub">
-                {weatherAlert
-                  ? `${weatherAlert.temperature_c}°C · ${weatherAlert.humidity_percent}% RH`
-                  : farmProfile.location}
+                {weatherAlert?.available
+                  ? `Humidity ${weatherAlert.humidity_percent}% · ${weatherAlert.location}`
+                  : weatherAlert?.message || farmProfile.location}
               </span>
             </div>
             <div className="kpi-card">
@@ -316,6 +330,7 @@ function AppShell() {
               <AssistantChatPanel farmProfile={farmProfile} latestDiagnosis={scanResult?.disease_name}
                 initialLang={currentLang} />
             )}
+            {page === "call" && <CallAgentPage initialLang={currentLang} />}
             {page === "history" && (
               <CropHistoryPanel history={history} models={models} onHistoryUpdated={handleHistoryUpdated} onClear={handleClearHistory} />
             )}

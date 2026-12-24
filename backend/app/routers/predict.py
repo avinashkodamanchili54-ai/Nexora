@@ -14,7 +14,7 @@ from app.config import (
 )
 from app.models.schemas import PredictionResponse, ScanHistoryEntry
 from app.services.image_quality_service import InvalidImageError, image_quality_service
-from app.services.ml_service import ml_service
+from app.services.ml_service import ModelUnavailableError, ml_service
 from app.services.recommendation_service import recommendation_service
 from app.services.rootcause_service import rootcause_service
 from app.services.translation_service import translation_service
@@ -42,7 +42,7 @@ async def predict_crop_disease(
     crop_mode: str = Form("paddy"),
     crop_name: str = Form("Paddy (Rice)"),
     growth_stage: str = Form("Vegetative / Tillering"),
-    humidity_percent: int = Form(78),
+    humidity_percent: Optional[int] = Form(None),
 ):
     if language not in SUPPORTED_LANGUAGES:
         raise HTTPException(
@@ -79,7 +79,8 @@ async def predict_crop_disease(
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         evaluated.append((up.filename or "leaf.jpg", raw, q))
 
-    humidity_percent = max(0, min(100, humidity_percent))
+    if humidity_percent is not None:
+        humidity_percent = max(0, min(100, humidity_percent))
 
     # Multi-frame SmartScan: pick the highest-quality frame
     best_name, image_bytes, quality = max(evaluated, key=lambda x: x[2].quality_score)
@@ -91,9 +92,14 @@ async def predict_crop_disease(
 
     heatmap_data_url = image_quality_service.generate_lesion_heatmap_b64(image_bytes)
 
-    raw_label, confidence, model_mode = ml_service.predict_disease(
-        image_bytes, crop_mode=crop_mode, crop_name=crop_name
-    )
+    try:
+        raw_label, confidence, model_mode = ml_service.predict_disease(
+            image_bytes, crop_mode=crop_mode, crop_name=crop_name
+        )
+    except ModelUnavailableError as exc:
+        # 503, not a diagnosis. Nothing below this line runs, so no invented disease reaches
+        # the guidance lookup, the scan history, the assistant or the farmer.
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     guidance = recommendation_service.get_guidance(raw_label)
     if guidance is None:
         raise HTTPException(status_code=404, detail="Disease guidance not found.")
@@ -132,9 +138,13 @@ async def predict_crop_disease(
         )
     )
 
-    top_raw = ml_service.predict_disease_top_k(
-        image_bytes, crop_mode=crop_mode, crop_name=crop_name, top_k=3
-    )
+    try:
+        top_raw = ml_service.predict_disease_top_k(
+            image_bytes, crop_mode=crop_mode, crop_name=crop_name, top_k=3
+        )
+    except ModelUnavailableError:
+        top_raw = []       # unreachable while predict_disease guards the same condition; kept so
+                           # a future caller of this endpoint cannot reintroduce a guess
     top_candidates = []
     for raw_c, conf_c in top_raw:
         g_c = recommendation_service.get_guidance(raw_c)

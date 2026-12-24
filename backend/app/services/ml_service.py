@@ -1,5 +1,4 @@
 from collections import Counter
-import hashlib
 import io
 import json
 import re
@@ -8,6 +7,23 @@ from PIL import Image
 
 from app.config import MODELS_DIR, RESULTS_DIR
 from app.data.disease_db import DISEASE_DB
+
+
+class ModelUnavailableError(RuntimeError):
+    """No trained model could be loaded, so no diagnosis exists for this photo.
+
+    This used to be a "fallback" that picked a disease from the image's hash and reported
+    85-98% confidence for it. That is worse than no answer: a farmer cannot tell an invented
+    diagnosis from a real one, and may spray on the strength of it. When the weights are
+    missing the honest output is a refusal, which is what this carries.
+    """
+
+    def __init__(self, model_key: str = "") -> None:
+        self.model_key = model_key
+        super().__init__(
+            f"The {model_key or 'disease'} model is not loaded on this server, so this leaf "
+            f"cannot be diagnosed. No diagnosis is being guessed."
+        )
 
 
 class MLService:
@@ -63,6 +79,30 @@ class MLService:
             except Exception as e:
                 print(f"[MLService] WARNING: Could not load {key} ({e})")
 
+        # Load New PyTorch Paddy Doctor CV Model for Dual-Ensemble
+        pt_path = MODELS_DIR / "trained_paddy_doctor" / "paddy_doctor_best_cv_model.pt"
+        if not pt_path.exists():
+            pt_path = MODELS_DIR / "trained_models_cv" / "paddy_doctor_(10-class)_best_cv.pt"
+        if pt_path.exists():
+            try:
+                import torch  # type: ignore
+                from torchvision import models as tv_models  # type: ignore
+
+                ckpt = torch.load(pt_path, map_location="cpu")
+                paddy_classes = self.class_mapping.get("paddy_doctor", self.DEFAULT_PADDY_CLASSES)
+                m_pt = tv_models.mobilenet_v2(weights=None)
+                m_pt.classifier[1] = torch.nn.Sequential(
+                    torch.nn.Dropout(0.2),
+                    torch.nn.Linear(m_pt.last_channel, len(paddy_classes)),
+                )
+                state = ckpt.get("model_state_dict") or ckpt.get("state_dict")
+                m_pt.load_state_dict(state)
+                m_pt.eval()
+                self.models["paddy_doctor_pt"] = m_pt
+                print(f"[MLService] Successfully loaded PyTorch Paddy Doctor CV model from {pt_path.name}")
+            except Exception as e:
+                print(f"[MLService] WARNING: Could not load PyTorch Paddy Doctor CV model ({e})")
+
     def _resolve_model_key(self, crop_mode: str = "", crop_name: str = "") -> str:
         norm_name = (crop_name or "").strip().lower()
         if "paddy" in norm_name or "rice" in norm_name:
@@ -89,6 +129,66 @@ class MLService:
             if any(t in prefix for t in tokens):
                 matching.append(idx)
         return matching if matching else list(range(len(classes)))
+
+    def _predict_paddy_ensemble(self, img: Image.Image) -> Tuple[int, float, List[float]]:
+        """Run dual-model ensemble (Keras 5x TTA + PyTorch 5-fold CV) with anti-false-healthy guard."""
+        import numpy as np  # type: ignore
+
+        keras_model = self.models.get("paddy_doctor")
+        pt_model = self.models.get("paddy_doctor_pt")
+        paddy_classes = self.class_mapping.get("paddy_doctor", self.DEFAULT_PADDY_CLASSES)
+
+        probs_k = None
+        if keras_model is not None:
+            w, h = img.size
+            crop_margin_w, crop_margin_h = int(w * 0.075), int(h * 0.075)
+            center_crop = img.crop((crop_margin_w, crop_margin_h, w - crop_margin_w, h - crop_margin_h)).resize((224, 224))
+            views = [
+                img.resize((224, 224)),
+                img.transpose(Image.FLIP_LEFT_RIGHT).resize((224, 224)),
+                center_crop,
+                img.rotate(10, resample=Image.BILINEAR).resize((224, 224)),
+                img.rotate(-10, resample=Image.BILINEAR).resize((224, 224)),
+            ]
+            batch = np.stack([np.asarray(v, dtype="float32") for v in views], axis=0)
+            preds_k = keras_model.predict(batch, verbose=0)
+            probs_k = np.mean(preds_k, axis=0)
+
+        probs_pt = None
+        if pt_model is not None:
+            try:
+                import torch  # type: ignore
+                from torchvision import transforms as tv_transforms  # type: ignore
+
+                tfms = tv_transforms.Compose([
+                    tv_transforms.Resize((224, 224)),
+                    tv_transforms.ToTensor(),
+                    tv_transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+                ])
+                t_img = tfms(img).unsqueeze(0)
+                with torch.no_grad():
+                    logits = pt_model(t_img)
+                    probs_pt = torch.softmax(logits, dim=1)[0].cpu().numpy()
+            except Exception:
+                probs_pt = None
+
+        if probs_k is not None and probs_pt is not None:
+            probs_ens = 0.5 * probs_k + 0.5 * probs_pt
+            if "normal" in paddy_classes:
+                norm_idx = paddy_classes.index("normal")
+                if (probs_pt[norm_idx] < 0.20 and np.max(probs_pt) > 0.50) or (probs_k[norm_idx] < 0.20 and np.max(probs_k) > 0.50):
+                    probs_ens[norm_idx] *= 0.3
+                    probs_ens = probs_ens / np.sum(probs_ens)
+        elif probs_pt is not None:
+            probs_ens = probs_pt
+        elif probs_k is not None:
+            probs_ens = probs_k
+        else:
+            probs_ens = np.ones(len(paddy_classes)) / len(paddy_classes)
+
+        winning_idx = int(np.argmax(probs_ens))
+        confidence = float(np.clip(probs_ens[winning_idx], 0.0, 1.0))
+        return winning_idx, confidence, probs_ens.tolist()
 
     @staticmethod
     def _predict_paddy_5x_tta(model, img: Image.Image) -> Tuple[int, float]:
@@ -139,13 +239,15 @@ class MLService:
 
         crop_label = crop_name or ("Paddy" if model_key == "paddy_doctor" else "All")
 
-        if model is not None:
+        if model is not None or "paddy_doctor_pt" in self.models:
             import numpy as np  # type: ignore
 
             if model_key == "paddy_doctor":
-                idx, confidence = self._predict_paddy_5x_tta(model, img)
+                idx, confidence, _ = self._predict_paddy_ensemble(img)
                 label = classes[idx] if idx < len(classes) else classes[0]
-                return label, confidence, f"tensorflow-mobilenetv2 ({model_key}-5x-tta) [P(Disease | {crop_label})]"
+                has_pt = "paddy_doctor_pt" in self.models
+                mode_tag = "dual-ensemble (keras+pytorch-cv-5x-tta)" if has_pt else f"tensorflow-mobilenetv2 ({model_key}-5x-tta)"
+                return label, confidence, f"{mode_tag} [P(Disease | {crop_label})]"
 
             arr = np.asarray(img, dtype="float32")
             arr = np.expand_dims(arr, axis=0)
@@ -167,11 +269,8 @@ class MLService:
             label = classes[idx] if idx < len(classes) else classes[0]
             return label, confidence, f"tensorflow-mobilenetv2 ({model_key}) [P(Disease | {crop_label})]"
 
-        # Deterministic local fallback using image hash when TF/weights are unavailable
-        digest = hashlib.sha256(image_bytes).digest()
-        idx = candidate_indices[digest[0] % len(candidate_indices)]
-        confidence = round(0.85 + (digest[1] % 14) / 100.0, 2)
-        return classes[idx], min(1.0, confidence), f"local-heuristic-fallback ({model_key}) [P(Disease | {crop_label})]"
+        # No model is loaded. There is nothing to say about this leaf, so say nothing.
+        raise ModelUnavailableError(model_key)
 
     def predict_disease_top_k(
         self, image_bytes: bytes, crop_mode: str = "paddy", crop_name: str = "", top_k: int = 3
@@ -189,22 +288,12 @@ class MLService:
             else list(range(len(classes)))
         )
 
-        if model is not None:
+        if model is not None or "paddy_doctor_pt" in self.models:
             import numpy as np  # type: ignore
 
             if model_key == "paddy_doctor":
-                w, h = img.size
-                cmw, cmh = int(w * 0.075), int(h * 0.075)
-                cc = img.crop((cmw, cmh, w - cmw, h - cmh)).resize((224, 224))
-                views = [
-                    img,
-                    img.transpose(Image.FLIP_LEFT_RIGHT),
-                    cc,
-                    img.rotate(10, resample=Image.BILINEAR),
-                    img.rotate(-10, resample=Image.BILINEAR),
-                ]
-                batch = np.stack([np.asarray(v, dtype="float32") for v in views], axis=0)
-                preds = np.mean(model.predict(batch, verbose=0), axis=0)
+                _, _, p_ens = self._predict_paddy_ensemble(img)
+                preds = np.array(p_ens, dtype="float32")
             else:
                 arr = np.expand_dims(np.asarray(img, dtype="float32"), axis=0)
                 preds = model.predict(arr, verbose=0)[0]
@@ -221,7 +310,8 @@ class MLService:
                 for i, p in norm_pairs[:top_k]
             ]
 
-        return [(classes[candidate_indices[0]], 0.85)]
+        # Same rule as predict_disease: no model, no candidates. Never a made-up 0.85.
+        raise ModelUnavailableError(model_key)
 
     def get_status(self) -> List[dict]:
         """Return availability and evaluation metrics for the active models."""

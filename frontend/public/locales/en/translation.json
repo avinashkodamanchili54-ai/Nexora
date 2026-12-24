@@ -7,6 +7,7 @@
     "scanner": "3. Leaf Scanner",
     "rootcause": "4. RootCause AI",
     "assistant": "5. Sakhi Chat",
+    "call": "Call",
     "history": "6. Crop History"
   },
   "scanCta": "Run SmartScan & Investigate Cause",
@@ -50,5 +51,46 @@
     "history": "Crop History",
     "weather": "Weather & Alerts",
     "library": "Disease Library"
+  },
+  "field": {
+    "title": "Satellite Field Check",
+    "outlineHelp": "Reads free satellite images of the field you outlined.",
+    "areaHelp": "No field outline yet, so this shows a 200 m wide area around the map point, not your field. Mark your field corners for a field result.",
+    "checkField": "Check My Field",
+    "checkArea": "Check This Area",
+    "reading": "Reading satellite images...",
+    "slow": "This can take up to a minute the first time.",
+    "needPlace": "Choose a place or mark your field first.",
+    "failed": "Satellite check failed. Please try again.",
+    "risingTitle": "Greenness is rising",
+    "risingText": "There is more green cover than 3 to 8 weeks earlier.",
+    "steadyTitle": "Greenness is steady",
+    "steadyText": "No big change compared with images from 3 to 8 weeks earlier.",
+    "fallingTitle": "Greenness is falling",
+    "fallingText": "This is normal when a crop ripens or is harvested. If yours is still growing, go and check the field.",
+    "unknownTitle": "Not enough clear recent images for a trend",
+    "unknownText": "Check again after a few more clear days.",
+    "stale": "The last clear view is {{days}} days old. The field may have changed since then.",
+    "lastImage": "Last clear image",
+    "greenness": "Greenness (NDVI)",
+    "moisture": "Moisture index (NDMI)",
+    "clearOfCloud": "Clear of cloud",
+    "fieldSummary": "Your field, about {{acres}} acres",
+    "areaSummary": "Area around {{place}}, not a single field",
+    "details": "{{pixels}} squares of 10 m · {{views}} clear views in {{days}} image days · {{source}}",
+    "note": "Greenness shows how much green plant cover there is, from 0 (bare) to 1 (dense). It cannot name a disease. Scan a leaf for that.",
+    "chartLabel": "Greenness from {{from}} to {{to}}",
+    "reasons": {
+      "outside_india": "Please choose a place in India.",
+      "bad_outline": "This field outline is not valid. Please draw it again with at least 3 corners.",
+      "too_small": "This field is too small or too narrow for the satellite. It needs at least half an acre.",
+      "too_large": "This area is too large. Please draw one field of up to 250 acres.",
+      "no_clear_view": "Clouds have hidden this place in the recent images. Please check again in a few days.",
+      "satellite_unavailable": "Satellite images are not available right now. Please try again later."
+    },
+    "stageUnknown": "Sowing date not given"
+  },
+  "scan": {
+    "unavailable": "Leaf diagnosis is not available right now. The disease model is not loaded on the server, so no diagnosis has been guessed. Please try again later."
   }
 }
