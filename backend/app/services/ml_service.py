@@ -1,4 +1,3 @@
-from collections import Counter
 import io
 import json
 import re
@@ -68,8 +67,9 @@ class MLService:
             "paddy_doctor": MODELS_DIR / "paddy_doctor_model.keras",
             "plantvillage": MODELS_DIR / "plantvillage_model.keras",
         }
+        self._load_paddy_v3()
         for key, path in model_files.items():
-            if not path.exists():
+            if not path.exists() or (key == "paddy_doctor" and "paddy_v3" in self.models):
                 continue
             try:
                 import tensorflow as tf  # type: ignore
@@ -83,7 +83,7 @@ class MLService:
         pt_path = MODELS_DIR / "trained_paddy_doctor" / "paddy_doctor_best_cv_model.pt"
         if not pt_path.exists():
             pt_path = MODELS_DIR / "trained_models_cv" / "paddy_doctor_(10-class)_best_cv.pt"
-        if pt_path.exists():
+        if pt_path.exists() and "paddy_v3" not in self.models:
             try:
                 import torch  # type: ignore
                 from torchvision import models as tv_models  # type: ignore
@@ -102,6 +102,54 @@ class MLService:
                 print(f"[MLService] Successfully loaded PyTorch Paddy Doctor CV model from {pt_path.name}")
             except Exception as e:
                 print(f"[MLService] WARNING: Could not load PyTorch Paddy Doctor CV model ({e})")
+
+    def _load_paddy_v3(self) -> None:
+        """The best paddy model. Without its file (it is too big for GitHub), the two older ones are used."""
+        path = MODELS_DIR / "paddy_doctor_v3" / "outputs" / "paddy_doctor_v3" / "paddy_doctor_v3_best.pt"
+        if not path.exists():
+            return
+        try:
+            import torch  # type: ignore
+            from torch import nn
+            from torchvision import models as tv_models  # type: ignore
+
+            saved = torch.load(path, map_location="cpu", weights_only=True)
+            base = tv_models.convnext_tiny(weights=None)
+            state = saved["model_state_dict"]
+            # The same layers as in training/train_paddy_doctor_v3.py, under the names it saved them with.
+            model = nn.Module()
+            model.extractor = nn.Module()
+            model.extractor.features = base.features
+            model.extractor.norm_flatten = nn.Sequential(base.classifier[0], base.classifier[1])
+            model.head = nn.Sequential(
+                nn.Linear(768, 512), nn.BatchNorm1d(512), nn.GELU(), nn.Dropout(0.3),
+                nn.Linear(512, 256), nn.BatchNorm1d(256), nn.GELU(), nn.Dropout(0.2),
+                nn.Linear(256, len(saved["classes"])),
+            )
+            model.load_state_dict(state)
+            model.eval()
+            self.models["paddy_v3"] = (model, saved["classes"], saved["img_size"])
+            print(f"[MLService] Successfully loaded {path.name}")
+        except Exception as e:
+            print(f"[MLService] WARNING: Could not load the newest paddy model ({e})")
+
+    def _paddy_v3_probabilities(self, img: Image.Image, wanted: List[str]) -> List[float]:
+        import torch  # type: ignore
+        from torchvision import transforms as tv_transforms  # type: ignore
+
+        model, classes, size = self.models["paddy_v3"]
+        prepare = tv_transforms.Compose([
+            tv_transforms.Resize((size, size)),
+            tv_transforms.ToTensor(),
+            tv_transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+        ])
+        with torch.no_grad():
+            seen = model.extractor.features(prepare(img).unsqueeze(0)).mean((2, 3), keepdim=True)
+            found = torch.softmax(model.head(model.extractor.norm_flatten(seen)), 1)[0].tolist()
+        return [found[classes.index(name)] for name in wanted]
+
+    def _has(self, model_key: str) -> bool:
+        return model_key in self.models or (model_key == "paddy_doctor" and bool({"paddy_v3", "paddy_doctor_pt"} & set(self.models)))
 
     def _resolve_model_key(self, crop_mode: str = "", crop_name: str = "") -> str:
         norm_name = (crop_name or "").strip().lower()
@@ -131,12 +179,18 @@ class MLService:
         return matching if matching else list(range(len(classes)))
 
     def _predict_paddy_ensemble(self, img: Image.Image) -> Tuple[int, float, List[float]]:
-        """Run dual-model ensemble (Keras 5x TTA + PyTorch 5-fold CV) with anti-false-healthy guard."""
+        """The newest paddy model, or the two older ones together when its file is missing."""
         import numpy as np  # type: ignore
 
         keras_model = self.models.get("paddy_doctor")
         pt_model = self.models.get("paddy_doctor_pt")
         paddy_classes = self.class_mapping.get("paddy_doctor", self.DEFAULT_PADDY_CLASSES)
+
+        if "paddy_v3" in self.models:
+            found = self._paddy_v3_probabilities(img, paddy_classes)
+            best = int(np.argmax(found))
+            return best, float(found[best]), found
+        img = img.resize((224, 224))
 
         probs_k = None
         if keras_model is not None:
@@ -169,60 +223,35 @@ class MLService:
                 with torch.no_grad():
                     logits = pt_model(t_img)
                     probs_pt = torch.softmax(logits, dim=1)[0].cpu().numpy()
-            except Exception:
+            except Exception as e:
+                print(f"[MLService] WARNING: the PyTorch paddy model failed at predict time ({e})")
                 probs_pt = None
 
         if probs_k is not None and probs_pt is not None:
+            # A plain average. There used to be an "anti-false-healthy guard" here that multiplied
+            # the healthy class by 0.3 whenever either model already leaned away from it. It could
+            # only ever move a healthy field toward a disease verdict, never the reverse, and a
+            # wrong disease verdict costs a farmer money on spray they did not need.
             probs_ens = 0.5 * probs_k + 0.5 * probs_pt
-            if "normal" in paddy_classes:
-                norm_idx = paddy_classes.index("normal")
-                if (probs_pt[norm_idx] < 0.20 and np.max(probs_pt) > 0.50) or (probs_k[norm_idx] < 0.20 and np.max(probs_k) > 0.50):
-                    probs_ens[norm_idx] *= 0.3
-                    probs_ens = probs_ens / np.sum(probs_ens)
         elif probs_pt is not None:
             probs_ens = probs_pt
         elif probs_k is not None:
             probs_ens = probs_k
         else:
-            probs_ens = np.ones(len(paddy_classes)) / len(paddy_classes)
+            # Both sub-models failed at prediction time, even though one loaded. A flat
+            # distribution here used to be returned as a result: argmax of it is index 0, so the
+            # farmer got bacterial_leaf_blight at 10% confidence. Refuse instead.
+            raise ModelUnavailableError("paddy_doctor")
 
         winning_idx = int(np.argmax(probs_ens))
         confidence = float(np.clip(probs_ens[winning_idx], 0.0, 1.0))
         return winning_idx, confidence, probs_ens.tolist()
-
-    @staticmethod
-    def _predict_paddy_5x_tta(model, img: Image.Image) -> Tuple[int, float]:
-        """Run 5 augmented views in one batch and return (majority_class_idx, mean_confidence)."""
-        import numpy as np  # type: ignore
-
-        w, h = img.size
-        crop_margin_w, crop_margin_h = int(w * 0.075), int(h * 0.075)
-        center_crop = img.crop((crop_margin_w, crop_margin_h, w - crop_margin_w, h - crop_margin_h)).resize((224, 224))
-
-        views = [
-            img,
-            img.transpose(Image.FLIP_LEFT_RIGHT),
-            center_crop,
-            img.rotate(10, resample=Image.BILINEAR),
-            img.rotate(-10, resample=Image.BILINEAR),
-        ]
-        batch = np.stack([np.asarray(v, dtype="float32") for v in views], axis=0)
-        preds = model.predict(batch, verbose=0)  # shape: (5, num_classes)
-
-        votes = [int(np.argmax(p)) for p in preds]
-        mean_probs = np.mean(preds, axis=0)
-        counts = Counter(votes)
-        # Majority vote; break ties by highest mean probability across the 5 views
-        winning_idx = max(counts.keys(), key=lambda c: (counts[c], float(mean_probs[c])))
-        confidence = float(np.clip(mean_probs[winning_idx], 0.0, 1.0))
-        return winning_idx, confidence
 
     def predict_disease(
         self, image_bytes: bytes, crop_mode: str = "paddy", crop_name: str = ""
     ) -> Tuple[str, float, str]:
         """Return (raw_class_name, confidence, model_mode) using Bayesian conditional probability P(Disease | Crop)."""
         img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-        img = img.resize((224, 224))
 
         model_key = self._resolve_model_key(crop_mode, crop_name)
         model = self.models.get(model_key)
@@ -239,17 +268,19 @@ class MLService:
 
         crop_label = crop_name or ("Paddy" if model_key == "paddy_doctor" else "All")
 
-        if model is not None or "paddy_doctor_pt" in self.models:
+        if self._has(model_key):
             import numpy as np  # type: ignore
 
             if model_key == "paddy_doctor":
                 idx, confidence, _ = self._predict_paddy_ensemble(img)
                 label = classes[idx] if idx < len(classes) else classes[0]
+                if "paddy_v3" in self.models:
+                    return label, confidence, f"convnext-tiny (paddy-doctor-v3) [P(Disease | {crop_label})]"
                 has_pt = "paddy_doctor_pt" in self.models
                 mode_tag = "dual-ensemble (keras+pytorch-cv-5x-tta)" if has_pt else f"tensorflow-mobilenetv2 ({model_key}-5x-tta)"
                 return label, confidence, f"{mode_tag} [P(Disease | {crop_label})]"
 
-            arr = np.asarray(img, dtype="float32")
+            arr = np.asarray(img.resize((224, 224)), dtype="float32")
             arr = np.expand_dims(arr, axis=0)
             preds = model.predict(arr, verbose=0)[0]
 
@@ -276,7 +307,7 @@ class MLService:
         self, image_bytes: bytes, crop_mode: str = "paddy", crop_name: str = "", top_k: int = 3
     ) -> List[Tuple[str, float]]:
         """Return top-k (raw_class_name, conditional_confidence) pairs for the selected crop."""
-        img = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((224, 224))
+        img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
         model_key = self._resolve_model_key(crop_mode, crop_name)
         model = self.models.get(model_key)
         classes = self.class_mapping.get(model_key) or (
@@ -288,14 +319,14 @@ class MLService:
             else list(range(len(classes)))
         )
 
-        if model is not None or "paddy_doctor_pt" in self.models:
+        if self._has(model_key):
             import numpy as np  # type: ignore
 
             if model_key == "paddy_doctor":
                 _, _, p_ens = self._predict_paddy_ensemble(img)
                 preds = np.array(p_ens, dtype="float32")
             else:
-                arr = np.expand_dims(np.asarray(img, dtype="float32"), axis=0)
+                arr = np.expand_dims(np.asarray(img.resize((224, 224)), dtype="float32"), axis=0)
                 preds = model.predict(arr, verbose=0)[0]
 
             sub_probs = [(i, float(preds[i])) for i in candidate_indices]
@@ -325,11 +356,12 @@ class MLService:
         for key, default_count in [("plantvillage", 38), ("paddy_doctor", 10)]:
             classes = self.class_mapping.get(key, [])
             metrics = self.eval_summary.get(key, {})
-            file_exists = (MODELS_DIR / f"{key}_model.keras").exists()
+            if key == "paddy_doctor" and "paddy_v3" in self.models:
+                metrics = self.eval_summary.get("paddy_doctor_v3", {})
             items.append(
                 {
                     "key": key,
-                    "loaded": key in self.models,
+                    "loaded": self._has(key),
                     "classes_count": len(classes) if classes else default_count,
                     "accuracy": metrics.get("accuracy"),
                     "macro_f1": metrics.get("macro_f1"),

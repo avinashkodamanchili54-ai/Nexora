@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import FarmSatellitePage from "../components/FarmSatellitePage";
-import { API_BASE, LANGUAGES, CROP_PRESETS } from "../constants";
+import { API_BASE, LANGUAGES, CROP_PRESETS, INDIA_CENTER, farmCenter } from "../constants";
 import { useAuth } from "../context/AuthContext";
 import i18n from "../i18n";
 
@@ -24,8 +24,8 @@ export default function ProfilePage({ onNavigate }) {
   const [saved, setSaved] = useState(false);
   const [locLoading, setLocLoading] = useState(false);
   const [mapCenter, setMapCenter] = useState({
-    lat: user?.farm_profile?.center_lat || 20.5937,
-    lon: user?.farm_profile?.center_lon || 78.9629,
+    lat: user?.farm_profile?.center_lat || INDIA_CENTER.lat,
+    lon: user?.farm_profile?.center_lon || INDIA_CENTER.lon,
   });
   const mapRef = useRef(null);
   const leafletMapRef = useRef(null);
@@ -126,8 +126,7 @@ export default function ProfilePage({ onNavigate }) {
       acreage: parseFloat(acreage) || null,
       variety,
       sowing_date: sowingDate,
-      center_lat: mapCenter.lat,
-      center_lon: mapCenter.lon,
+      ...farmCenter(mapCenter.lat, mapCenter.lon),
     };
     try {
       const res = await fetch(`${API_BASE}/api/auth/update-profile`, {
@@ -271,8 +270,10 @@ export default function ProfilePage({ onNavigate }) {
             const farm_profile = {
               ...(form.farm_profile || {}),
               ...updatedFarm,
-              center_lat: updatedFarm.lat ?? mapCenter.lat,
-              center_lon: updatedFarm.lon ?? mapCenter.lon,
+              ...farmCenter(
+                updatedFarm.center_lat ?? updatedFarm.lat ?? mapCenter.lat,
+                updatedFarm.center_lon ?? updatedFarm.lon ?? mapCenter.lon,
+              ),
               acreage: updatedFarm.acres ?? (parseFloat(acreage) || null),
             };
             const res = await fetch(`${API_BASE}/api/auth/update-profile`, {

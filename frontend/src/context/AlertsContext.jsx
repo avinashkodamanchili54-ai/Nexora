@@ -14,7 +14,7 @@ export function AlertsProvider({ children }) {
     const farm = user.farm_profile || {};
     const params = new URLSearchParams({
       crop: user.crop_type || "Paddy (Rice)",
-      growth_stage: farm.growth_stage || "Vegetative",
+      growth_stage: farm.growth_stage || "Sowing date not given",
       ...(farm.center_lat ? { lat: farm.center_lat, lon: farm.center_lon } : {}),
       ...(farm.location ? { location: farm.location } : {}),
     });

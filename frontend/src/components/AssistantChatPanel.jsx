@@ -8,13 +8,28 @@ import {
   sendAssistantMessage,
   stopRegionalSpeech,
   transcribeVoiceBlob,
+  authHeaders,
 } from "../api";
+import { useAuth } from "../context/AuthContext";
+
+const ENGINE_NAMES = { "gemini-free-tier": "Gemini LLM", "satellite-data": "Satellite data" };
+
+const SOURCES_LABEL = { en: "Sources", te: "ఆధారాలు", hi: "स्रोत", ta: "ஆதாரங்கள்", kn: "ಮೂಲಗಳು" };
+
+const SATELLITE_QUESTION = {
+  en: "What does the satellite show for my field?",
+  te: "నా పొలం గురించి ఉపగ్రహం ఏమి చూపుతోంది?",
+  hi: "मेरे खेत के बारे में उपग्रह क्या दिखाता है?",
+  ta: "என் வயலைப் பற்றி செயற்கைக்கோள் என்ன காட்டுகிறது?",
+  kn: "ನನ್ನ ಹೊಲದ ಬಗ್ಗೆ ಉಪಗ್ರಹ ಏನು ತೋರಿಸುತ್ತದೆ?",
+};
 
 export default function AssistantChatPanel({
   farmProfile,
   latestDiagnosis,
   initialLang,
 }) {
+  const { token } = useAuth();
   const [chatLang, setChatLang] = useState(initialLang || "te");
 
   const chatT = (UI_STRINGS[chatLang] || UI_STRINGS.en).chatPage || UI_STRINGS.en.chatPage;
@@ -37,8 +52,8 @@ export default function AssistantChatPanel({
     let active = true;
     fetchForecastingReport({
       location: farmProfile.location,
-      lat: farmProfile.lat,
-      lon: farmProfile.lon,
+      lat: farmProfile.center_lat,
+      lon: farmProfile.center_lon,
       crop: farmProfile.crop,
       growthStage: farmProfile.growth_stage,
     })
@@ -51,7 +66,7 @@ export default function AssistantChatPanel({
     return () => {
       active = false;
     };
-  }, [farmProfile.location, farmProfile.lat, farmProfile.lon, farmProfile.crop, farmProfile.growth_stage]);
+  }, [farmProfile.location, farmProfile.center_lat, farmProfile.center_lon, farmProfile.crop, farmProfile.growth_stage]);
 
   const [messages, setMessages] = useState([
     {
@@ -121,9 +136,12 @@ export default function AssistantChatPanel({
         growth_stage: farmProfile.growth_stage,
         location: farmProfile.location,
         latest_diagnosis: latestDiagnosis,
-      });
-      setProviderLabel(res.provider === "gemini-free-tier" ? "Gemini LLM" : "Local Fallback");
-      setMessages((prev) => [...prev, { role: "assistant", text: res.reply }]);
+        lat: farmProfile.center_lat,
+        lon: farmProfile.center_lon,
+        boundary: farmProfile.boundary_coords.length >= 3 ? farmProfile.boundary_coords : [],
+      }, token);
+      setProviderLabel(ENGINE_NAMES[res.provider] || "Local Fallback");
+      setMessages((prev) => [...prev, { role: "assistant", text: res.reply, sources: res.sources }]);
       setSuggestions(res.suggested_questions || []);
       playRegionalSpeech(res.reply, chatLang);
     } finally {
@@ -169,6 +187,16 @@ export default function AssistantChatPanel({
             <div className="chat-markdown">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.text}</ReactMarkdown>
             </div>
+            {m.sources?.length ? (
+              <details className="chat-sources">
+                <summary>{SOURCES_LABEL[chatLang] || SOURCES_LABEL.en}</summary>
+                <ul>
+                  {m.sources.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
             {m.role === "assistant" ? (
               <button
                 type="button"
@@ -189,7 +217,7 @@ export default function AssistantChatPanel({
       </div>
 
       <div className="suggestion-row">
-        {suggestions.map((s, idx) => (
+        {[SATELLITE_QUESTION[chatLang] || SATELLITE_QUESTION.en, ...suggestions].map((s, idx) => (
           <button
             key={idx}
             type="button"
@@ -230,8 +258,9 @@ export default function AssistantChatPanel({
               fd.append("language", chatLang);
               fd.append("crop_mode", (farmProfile.crop || "").toLowerCase().includes("paddy") ? "paddy" : "general");
               fd.append("crop_name", farmProfile.crop || "Paddy (Rice)");
-              const resp = await fetch(`${API_BASE}/api/predict`, { method: "POST", body: fd });
+              const resp = await fetch(`${API_BASE}/api/predict`, { method: "POST", headers: authHeaders(), body: fd });
               const data = await resp.json();
+              if (!resp.ok) throw new Error("scan failed"); // otherwise the chat shows "undefined (0%)"
               const topList = (data.top_candidates || [])
                 .map((c, i) => `${i + 1}. **${c.disease_name}** (${(c.confidence * 100).toFixed(1)}%)`)
                 .join("\n");

@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 import json
 from typing import List, Optional
 import uuid
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from app.config import (
     DATA_DIR,
@@ -13,6 +13,7 @@ from app.config import (
     UPLOAD_DIR,
 )
 from app.models.schemas import PredictionResponse, ScanHistoryEntry
+from app.routers.auth import _get_current_user
 from app.services.image_quality_service import InvalidImageError, image_quality_service
 from app.services.ml_service import ModelUnavailableError, ml_service
 from app.services.recommendation_service import recommendation_service
@@ -23,15 +24,38 @@ router = APIRouter(prefix="/api", tags=["Smart Leaf Scanner"])
 HISTORY_FILE = DATA_DIR / "scan_history.json"
 
 
-def _append_history(entry: ScanHistoryEntry) -> None:
+SCANS_KEPT = 50  # for each farmer
+
+# English fallbacks only. The frontend translates by `reason`, so a farmer reading
+# Telugu never sees these; they are here for API clients and for the logs.
+CAPTURE_HINTS = {
+    "too_small": (
+        "This photo is too small to read. Take the photo again with the camera, "
+        "rather than sending a picture saved from the internet."
+    ),
+    "blurry": (
+        "This photo is out of focus. Rest your elbow on your knee, wait until the "
+        "leaf looks sharp on the screen, then take the photo."
+    ),
+    "not_crop": (
+        "The crop does not fill enough of this photo. Hold the phone about an arm's "
+        "length from the plant so the leaf fills the screen, outdoors in daylight, "
+        "with other leaves behind it - not on paper, your hand, or against the sky."
+    ),
+}
+
+
+def _append_history(entry: ScanHistoryEntry, user_id: str) -> None:
     items = []
     if HISTORY_FILE.exists():
         try:
             items = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
         except Exception:
             items = []
-    items.insert(0, entry.model_dump())
-    HISTORY_FILE.write_text(json.dumps(items[:50], indent=2), encoding="utf-8")
+    mine = [i for i in items if i.get("user_id") == user_id][:SCANS_KEPT - 1]
+    others = [i for i in items if i.get("user_id") != user_id]
+    items = [{**entry.model_dump(), "user_id": user_id}, *mine, *others]
+    HISTORY_FILE.write_text(json.dumps(items, indent=2), encoding="utf-8")
 
 
 @router.post("/predict", response_model=PredictionResponse)
@@ -43,6 +67,7 @@ async def predict_crop_disease(
     crop_name: str = Form("Paddy (Rice)"),
     growth_stage: str = Form("Vegetative / Tillering"),
     humidity_percent: Optional[int] = Form(None),
+    user: dict = Depends(_get_current_user),
 ):
     if language not in SUPPORTED_LANGUAGES:
         raise HTTPException(
@@ -82,9 +107,25 @@ async def predict_crop_disease(
     if humidity_percent is not None:
         humidity_percent = max(0, min(100, humidity_percent))
 
-    # Multi-frame SmartScan: pick the highest-quality frame
-    best_name, image_bytes, quality = max(evaluated, key=lambda x: x[2].quality_score)
+    # Multi-frame SmartScan: pick the highest-quality frame that passes the capture gate.
+    # A farmer who sent three shots is not punished for the two that were blurry.
     frame_scores = [x[2].quality_score for x in evaluated]
+    passing = [x for x in evaluated if x[2].block_reason is None]
+    if not passing:
+        # Every frame failed the capture checks, so there is nothing here the model can
+        # read. Refusing is the point: a diagnosis from an unreadable photo is a guess.
+        closest = max(evaluated, key=lambda x: x[2].quality_score)[2]
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "IMAGE_NOT_DIAGNOSABLE",
+                "reason": closest.block_reason,
+                "message": CAPTURE_HINTS[closest.block_reason],
+                "foliage_ratio": closest.foliage_ratio,
+                "resolution": closest.resolution,
+            },
+        )
+    best_name, image_bytes, quality = max(passing, key=lambda x: x[2].quality_score)
 
     scan_id = str(uuid.uuid4())[:8]
     safe_name = f"{scan_id}_{best_name.replace('/', '_')}"
@@ -135,7 +176,8 @@ async def predict_crop_disease(
             severity=localized_guidance.severity,
             language=language,
             quality_score=quality.quality_score,
-        )
+        ),
+        user["user_id"],
     )
 
     try:
@@ -179,12 +221,12 @@ async def predict_crop_disease(
 
 
 @router.post("/predict/diagnose-step")
-def diagnose_step(payload: dict):
+def diagnose_step(payload: dict, user: dict = Depends(_get_current_user)):
     """Interactive LLM Q&A to distinguish top-3 crop diseases and save final decision to Supabase."""
     import psycopg2
     from app.config import SUPABASE_DB_URL
 
-    username = (payload.get("username") or "Farmer").strip()
+    username = str(user.get("name") or "Farmer").strip()
     crop_name = (payload.get("crop_name") or "Paddy (Rice)").strip()
     candidates = payload.get("top_candidates") or []
     qa_history = payload.get("qa_history") or []
@@ -263,7 +305,7 @@ def diagnose_step(payload: dict):
         conn.close()
         saved = True
     except Exception as exc:
-        print(f"[diagnose_step] DB save warning: {exc}")
+        print(f"[diagnose_step] DB save warning: {type(exc).__name__}")
 
     return {
         "done": True,
@@ -274,7 +316,7 @@ def diagnose_step(payload: dict):
 
 
 @router.get("/predict/reports")
-def list_disease_reports(limit: int = 10):
+def list_disease_reports(limit: int = 10, _user: dict = Depends(_get_current_user)):
     """Return recent confirmed disease reports from Supabase for Risk Radar."""
     import psycopg2
     from psycopg2.extras import RealDictCursor
@@ -285,12 +327,12 @@ def list_disease_reports(limit: int = 10):
         cur = conn.cursor(cursor_factory=RealDictCursor)
         cur.execute(
             """
-            SELECT id, username, crop_name, disease_id, disease_name, confidence, created_at
+            SELECT id, crop_name, disease_id, disease_name, confidence, created_at
             FROM public.disease_reports
             ORDER BY created_at DESC
             LIMIT %s
             """,
-            (limit,),
+            (max(1, min(limit, 50)),),
         )
         rows = cur.fetchall()
         cur.close()
@@ -300,4 +342,5 @@ def list_disease_reports(limit: int = 10):
                 r["created_at"] = r["created_at"].isoformat()
         return {"reports": rows}
     except Exception as exc:
-        return {"reports": [], "error": str(exc)}
+        print(f"[disease_reports] {type(exc).__name__}")
+        return {"reports": [], "error": "Reports are not available right now."}

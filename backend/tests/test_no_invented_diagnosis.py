@@ -29,6 +29,13 @@ def _leaf(color=(55, 145, 45), size=(256, 256)) -> bytes:
     for x in range(20, size[0] - 20, 28):
         draw.line((x, 10, x + 15, size[1] - 10), fill=(30, 110, 30), width=3)
         draw.ellipse((x, 80, x + 14, 96), fill=(150, 80, 20))
+    # Fine grain, so this fixture passes the capture gate and the test exercises what it
+    # is about - what happens when no model is loaded - rather than being refused first.
+    import numpy as np
+
+    rng = np.random.default_rng(7)
+    a = np.asarray(img, dtype=np.int16) + rng.integers(-26, 26, size=(size[1], size[0], 3), dtype=np.int16)
+    img = Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
     buf = io.BytesIO()
     img.save(buf, format="JPEG")
     return buf.getvalue()
@@ -72,7 +79,7 @@ def test_the_refusal_says_why_and_promises_nothing(no_models):
 
 # --- the endpoint refuses, and leaves no trace ---
 
-def test_endpoint_returns_503_not_a_disease(no_models):
+def test_endpoint_returns_503_not_a_disease(no_models, signed_in):
     res = client.post(
         "/api/predict",
         files=[("images", ("leaf.jpg", _leaf(), "image/jpeg"))],
@@ -87,7 +94,7 @@ def test_endpoint_returns_503_not_a_disease(no_models):
     assert (body.get("error") or {}).get("code") == "SERVICE_UNAVAILABLE", body
 
 
-def test_a_refused_scan_is_not_written_to_history(no_models):
+def test_a_refused_scan_is_not_written_to_history(no_models, signed_in):
     """A guessed diagnosis used to be saved, so it came back in the farmer's scan history."""
     before = client.get("/api/history").json()
     client.post(
@@ -99,7 +106,7 @@ def test_a_refused_scan_is_not_written_to_history(no_models):
     assert after == before, "a refused scan changed the history"
 
 
-def test_a_loaded_model_still_answers(no_models, monkeypatch):
+def test_a_loaded_model_still_answers(no_models, monkeypatch, signed_in):
     """The guard must only fire when there is no model. Otherwise it would break the real path."""
     monkeypatch.setattr(ml_service, "predict_disease",
                         lambda *a, **k: ("brown_spot", 0.88, "stub-model-for-test"))
@@ -130,3 +137,36 @@ def test_no_hard_coded_confidence_is_returned():
     returns = [ln.strip() for ln in src.splitlines() if ln.strip().startswith("return")]
     for ln in returns:
         assert not re.search(r"\b0\.(8[0-9]|9[0-9])\b", ln), f"a fixed confidence is returned: {ln}"
+
+
+# --- the ensemble's own refusal, added after the first fix missed it ---
+
+def test_ensemble_refuses_when_both_sub_models_fail(monkeypatch):
+    """One model loaded but broken at predict time used to yield a flat 10% guess.
+
+    predict_disease enters its model branch when a paddy entry merely exists in self.models.
+    If the Keras model is absent and the PyTorch path then throws -- a missing torchvision at
+    predict time, say -- both probability vectors are None. That case returned
+    np.ones(10)/10, whose argmax is index 0: bacterial_leaf_blight at 10% confidence.
+    """
+    class Boom:
+        def __call__(self, *a, **k):
+            raise RuntimeError("torchvision is gone")
+
+    monkeypatch.setattr(ml_service, "models", {"paddy_doctor_pt": Boom()})
+    from PIL import Image as PILImage
+    with pytest.raises(ModelUnavailableError):
+        ml_service._predict_paddy_ensemble(PILImage.new("RGB", (256, 256), (55, 145, 45)))
+
+
+def test_no_uniform_distribution_is_returned():
+    src = inspect.getsource(ml_module)
+    assert "np.ones(len(paddy_classes))" not in src, "the flat-distribution guess is back"
+
+
+def test_the_healthy_class_is_not_suppressed():
+    """A guard here multiplied the healthy class by 0.3, so it could only ever move a healthy
+    field toward a disease verdict. A wrong disease verdict costs a farmer money on spray."""
+    src = inspect.getsource(ml_module)
+    assert "*= 0.3" not in src, "the anti-false-healthy guard is back"
+    assert "norm_idx" not in src, "the healthy class is being singled out again"

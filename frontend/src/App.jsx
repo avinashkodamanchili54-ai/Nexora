@@ -17,6 +17,7 @@ import AlertsPanel from "./components/AlertsPanel";
 import AssistantChatPanel from "./components/AssistantChatPanel";
 import CallAgentPage from "./components/CallAgentPage";
 import CropHistoryPanel from "./components/CropHistoryPanel";
+import ExpertCasesPage from "./components/ExpertCasesPage";
 import { farmCenter } from "./constants";
 import FarmSatellitePage from "./components/FarmSatellitePage";
 import Navbar from "./components/Navbar";
@@ -30,7 +31,7 @@ import RegisterPage from "./pages/RegisterPage";
 
 // ─── Page routing ─────────────────────────────────────────────────────────────
 const AUTH_PAGES = new Set(["login", "register"]);
-const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "profile"]);
+const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "cases", "profile"]);
 
 function getPageFromHash() {
   const raw = window.location.hash.replace(/^#\/?/, "").trim();
@@ -188,8 +189,13 @@ function AppShell() {
     } catch (err) {
       // 503 means the server has no model loaded. It is not a failed scan and it is not a
       // diagnosis: say so in the farmer's language rather than showing a server message.
+      // 422 with a reason means the photo itself cannot be read, so the model was never
+      // asked. That is a retake instruction, not an error: tell the farmer what to change.
+      const reason = err.status === 422 ? err.detail?.reason : null;
       setScanError(
-        err.status === 503
+        reason
+          ? t(`scan.capture.${reason}`, err.detail?.message || "Please take the photo again.")
+          : err.status === 503
           ? t("scan.unavailable", "Leaf diagnosis is not available right now. The disease model is not loaded on the server, so no diagnosis has been guessed. Please try again later.")
           : err.message || "Scan failed."
       );
@@ -331,8 +337,11 @@ function AppShell() {
                 initialLang={currentLang} />
             )}
             {page === "call" && <CallAgentPage initialLang={currentLang} />}
+            {page === "cases" && (user.is_expert ? <ExpertCasesPage /> : (
+              <section className="panel-card"><p>Only an agriculture expert can open farmer cases.</p></section>
+            ))}
             {page === "history" && (
-              <CropHistoryPanel history={history} models={models} onHistoryUpdated={handleHistoryUpdated} onClear={handleClearHistory} />
+              <CropHistoryPanel history={history} models={models} onHistoryUpdated={handleHistoryUpdated} onClear={handleClearHistory} canVerify={Boolean(user.is_expert)} />
             )}
           </div>
         </main>

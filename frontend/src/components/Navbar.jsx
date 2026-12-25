@@ -37,6 +37,11 @@ const STEP_ICONS = {
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
     </svg>
   ),
+  call: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+    </svg>
+  ),
   history: (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
       <path d="M3 3v5h5" /><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" /><path d="M12 7v5l4 2" />
@@ -128,6 +133,12 @@ export default function Navbar({ activeTab, onSelectTab, models, currentLang, on
             <span>{t(`tabs.${tab.id}`)}</span>
           </button>
         ))}
+        {user?.is_expert && (
+          <button type="button" className={`step-pill ${activeTab === "cases" ? "active" : ""}`}
+            aria-current={activeTab === "cases" ? "page" : undefined} onClick={() => onSelectTab("cases")}>
+            <span>Farmer cases</span>
+          </button>
+        )}
       </nav>
     </header>
   );

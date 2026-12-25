@@ -399,6 +399,20 @@ label:focus-visible {
   opacity: 0.78;
 }
 
+.chat-sources {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.chat-sources summary {
+  cursor: pointer;
+}
+
+.chat-sources ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
 .chat-formatted {
   display: flex;
   flex-direction: column;
@@ -639,7 +653,12 @@ label:focus-visible {
   min-height: 540px;
 }
 
-.leaflet-map-box.selecting-cursor {
+.leaflet-map-inner {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.leaflet-map-box.selecting-cursor .leaflet-container {
   cursor: crosshair;
 }
 
@@ -1817,3 +1836,148 @@ label:focus-visible {
 }
 .splash-logo { font-size: 4rem; animation: bounce 1s infinite alternate; }
 @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+.place-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.field-chart {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  display: block;
+  margin: 12px 0;
+}
+
+.map-toolbar .input-row {
+  flex-wrap: wrap;
+}
+
+.map-toolbar .input-row select {
+  max-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #c3d4c4;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.94rem;
+}
+
+.map-toolbar .input-row input {
+  min-width: 160px;
+}
+
+.field-check > * + *,
+.field-check [role="status"] > * + * {
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .field-check .weather-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Call agent page */
+.call-main-btn { min-height: 56px; padding: 0 32px; font-size: 1.05rem; }
+.call-status { font-weight: 700; color: var(--primary-dark); margin: 0 0 10px; }
+.call-status.listening { color: var(--accent); }
+.call-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.call-controls button { min-height: 44px; }
+.call-key {
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.call-key:disabled { opacity: 0.55; cursor: not-allowed; }
+.call-end { margin-left: auto; border-color: #b42318; color: #b42318; }
+.call-page .error-text { color: #b42318; font-weight: 600; }
+
+/* Expert cases */
+.case-list,
+.case-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-list li + li,
+.case-history li + li {
+  border-top: 1px solid var(--border);
+}
+
+.case-list button {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.case-list button:hover {
+  background: #f1f8f2;
+}
+
+.case-history li {
+  padding: 10px 0;
+}
+
+.case-history p {
+  margin: 4px 0 0;
+  white-space: pre-line;
+}
+
+.case-head {
+  margin-top: 16px;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+}
+
+.case-facts dt {
+  color: var(--muted);
+}
+
+.case-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 16px 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.case-actions legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+#case-text {
+  display: block;
+  width: 100%;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #c3d4c4;
+  border-radius: 10px;
+  font: inherit;
+}

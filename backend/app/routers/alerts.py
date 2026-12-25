@@ -1,26 +1,30 @@
 """
 Alerts router: GET /api/alerts
-Merges weather severity + disease risk → ranked alerts for the farmer.
+Ranked weather alerts for the farmer.
 """
 from fastapi import APIRouter
 from typing import Optional
-import uuid
 from datetime import datetime, timezone
+
+from app.models.schemas import WeatherAlert
+from app.services.weather_service import weather_service
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "moderate": 2, "info": 3}
 
 
-def _weather_alerts(weather: Optional[dict]) -> list:
+def _weather_alerts(weather: Optional[WeatherAlert]) -> list:
+    """Alerts from measured weather only. No weather, or a missing number, means no alert."""
     alerts = []
-    if not weather:
+    if not weather or not weather.available:
         return alerts
 
-    rain = weather.get("rainfall_mm", 0) or 0
-    hum = weather.get("humidity_percent", 0) or 0
-    temp = weather.get("temperature_c", 25) or 25
-    wind = weather.get("wind_kmh", 0) or 0
+    days = weather.spray_windows[:2]  # today and tomorrow
+    rain = max((d.rain_mm or 0 for d in days), default=0)
+    wind = max((d.wind_kmh or 0 for d in days), default=0)
+    hum = weather.humidity_percent or 0
+    temp = max([weather.temperature_c or 0, *(d.max_temp_c or 0 for d in days)])
 
     if rain > 50:
         alerts.append({
@@ -29,7 +33,7 @@ def _weather_alerts(weather: Optional[dict]) -> list:
             "severity": "critical",
             "icon": "🌧️",
             "title": "Heavy Rainfall Alert",
-            "body": f"Rainfall of {rain:.0f} mm expected. Drain fields immediately to prevent waterlogging and bacterial blight spread.",
+            "body": f"Rainfall of {rain:.0f} mm expected. Check that field drains are open.",
             "action": "Open Risk Radar",
             "action_tab": "radar",
         })
@@ -50,8 +54,8 @@ def _weather_alerts(weather: Optional[dict]) -> list:
             "type": "disease_risk",
             "severity": "high",
             "icon": "💧",
-            "title": "High Humidity — Fungal Risk",
-            "body": f"Humidity at {hum:.0f}%. Conditions favour blast, brown spot, and downy mildew. Scout crops now.",
+            "title": "High Humidity",
+            "body": f"Humidity at {hum:.0f}%. Leaves may stay wet for long. Check the crop for new spots.",
             "action": "Scan Crop",
             "action_tab": "scanner",
         })
@@ -80,33 +84,6 @@ def _weather_alerts(weather: Optional[dict]) -> list:
     return alerts
 
 
-def _advisory_alerts(crop: str, growth_stage: str) -> list:
-    alerts = []
-
-    stage_lower = (growth_stage or "").lower()
-    if "flower" in stage_lower or "panicle" in stage_lower:
-        alerts.append({
-            "id": "advisory-spray-window",
-            "type": "advisory",
-            "severity": "info",
-            "icon": "🌾",
-            "title": "Optimal Spray Window",
-            "body": f"Your {crop} is at {growth_stage}. Early morning (6–8 AM) is the best spray window for maximum uptake.",
-        })
-
-    if "tillering" in stage_lower:
-        alerts.append({
-            "id": "advisory-nitrogen",
-            "type": "advisory",
-            "severity": "info",
-            "icon": "🌱",
-            "title": "Nitrogen Top-Dressing Reminder",
-            "body": "Tillering stage: apply second nitrogen dose (urea) if not done. Split application improves tiller count.",
-        })
-
-    return alerts
-
-
 @router.get("")
 def get_alerts(
     lat: Optional[float] = None,
@@ -116,23 +93,11 @@ def get_alerts(
     location: Optional[str] = None,
 ):
     """Return ranked alerts list for a farmer's field context."""
-    # Attempt to fetch live weather for location
-    weather_data = None
-    try:
-        from app.services.weather_service import weather_service  # type: ignore
-        import asyncio
-        if lat and lon:
-            weather_data = asyncio.run(
-                weather_service.get_weather_alert(
-                    location=location or "", lat=lat, lon=lon, crop=crop, growth_stage=growth_stage
-                )
-            )
-    except Exception:
-        pass
-
-    alerts = []
-    alerts.extend(_weather_alerts(weather_data))
-    alerts.extend(_advisory_alerts(crop, growth_stage))
+    weather = None
+    if location or (lat is not None and lon is not None):
+        weather = weather_service.get_alert(location=location, lat=lat, lon=lon, crop=crop, growth_stage=growth_stage)
+    # No fertiliser or spraying advice here: it needs a source and the field's own condition.
+    alerts = _weather_alerts(weather)
 
     # Sort by severity
     alerts.sort(key=lambda a: SEVERITY_ORDER.get(a.get("severity", "info"), 99))

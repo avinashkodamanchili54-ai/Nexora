@@ -12,6 +12,10 @@ import {
 } from "../api";
 import { LANGUAGES } from "../constants";
 
+const NO_DATA = "No data";
+const show = (value, unit = "") => (value === null || value === undefined ? NO_DATA : `${value}${unit}`);
+const CONDITION_BADGE = { "Rain likely": "sev-high", Hot: "sev-mod", Windy: "sev-mod", "Some rain possible": "sev-mod" };
+
 export default function RiskRadarPage({
   farmProfile,
   weatherAlert,
@@ -20,6 +24,7 @@ export default function RiskRadarPage({
   onOutbreakAdded,
   selectedLanguage,
 }) {
+  const hasWeather = Boolean(weatherAlert?.available);
   const [outbreakText, setOutbreakText] = useState("");
   const [summaryText, setSummaryText] = useState("");
   const [summaryLoading, setSummaryLoading] = useState(false);
@@ -46,11 +51,17 @@ export default function RiskRadarPage({
     try {
       const data = await fetchForecastingReport({
         location: farmProfile.location,
-        lat: farmProfile.lat,
-        lon: farmProfile.lon,
+        lat: farmProfile.center_lat,
+        lon: farmProfile.center_lon,
         crop: farmProfile.crop,
         growthStage: farmProfile.growth_stage,
       });
+      if (!data.available) {
+        setForecastData(null);
+        // The weather box below already shows this message when current weather is missing too.
+        setForecastError(hasWeather ? data.message : "");
+        return;
+      }
       setForecastData(data);
     } catch (err) {
       setForecastError(err.message || "Failed to load forecasting report.");
@@ -67,11 +78,9 @@ export default function RiskRadarPage({
     try {
       const prompt =
         customQuestion ||
-        `Summarize today's field risk (${weatherAlert?.risk_level || "Moderate"}, ${
-          weatherAlert?.humidity_percent ?? 75
-        }% humidity, ${weatherAlert?.temperature_c ?? 28}°C) and top preventive actions for ${
-          farmProfile.crop
-        } (${farmProfile.growth_stage}) in ${farmProfile.location}.`;
+        (hasWeather
+          ? `Current weather: ${weatherAlert.advisory} Give practical field-care tips for ${farmProfile.crop} (${farmProfile.growth_stage}) in ${farmProfile.location}. Do not give disease risk percentages.`
+          : `Current weather is not available. Give general field-care tips for ${farmProfile.crop} (${farmProfile.growth_stage}) without describing the weather.`);
       const res = await sendAssistantMessage({
         message: prompt,
         language: selectedLanguage,
@@ -151,18 +160,13 @@ export default function RiskRadarPage({
       <section className="panel-card">
         <div className="section-head">
           <div>
-            <h2>Field Risk Radar &amp; Early Warning</h2>
+            <h2>Field Weather &amp; Crop Care</h2>
             <p className="muted">
-              {weatherAlert
+              {hasWeather
                 ? `${weatherAlert.source} · ${weatherAlert.location} · ${farmProfile.crop} (${farmProfile.growth_stage})`
-                : "Connecting to Open-Meteo weather telemetry..."}
+                : `${farmProfile.crop} (${farmProfile.growth_stage})`}
             </p>
           </div>
-          {weatherAlert ? (
-            <span className={`sev-badge ${weatherAlert.risk_level === "High" ? "sev-high" : "sev-mod"}`}>
-              Overall Risk: {weatherAlert.risk_level}
-            </span>
-          ) : null}
         </div>
 
         <div className="gemini-voice-bar">
@@ -173,7 +177,7 @@ export default function RiskRadarPage({
               disabled={summaryLoading}
               onClick={() => handleGenerateSummary()}
             >
-              {summaryLoading ? "Generating Gemini Summary..." : "Gemini Risk Summary"}
+              {summaryLoading ? "Preparing tips..." : "AI Crop Care Tips"}
             </button>
             <button
               type="button"
@@ -181,7 +185,7 @@ export default function RiskRadarPage({
               disabled={forecastLoading}
               onClick={handleLoadForecasting}
             >
-              {forecastLoading ? "Loading 7-Day & Climate..." : "Forecasting (7-Day & Climate)"}
+              {forecastLoading ? "Loading forecast..." : "7-Day Forecast"}
             </button>
             <button type="button" className="voice-btn" onClick={toggleSpeakSummary}>
               {speaking ? "Stop Audio" : "Listen Summary (TTS)"}
@@ -212,10 +216,10 @@ export default function RiskRadarPage({
               {/* Header with Weather vs Climate Switch */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1rem" }}>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "1.1rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span>🌤️</span> 7-Day Weather &amp; 30-Day Climate Analysis
+                  <h3 style={{ margin: 0, color: "#f1f5f9", fontSize: "1.1rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                    <span>🌤️</span> 7-Day Forecast &amp; Previous 30 Days
                   </h3>
-                  <small className="muted">{forecastData.location} · {farmProfile.crop} ({farmProfile.growth_stage})</small>
+                  <small style={{ color: "#94a3b8" }}>{forecastData.location} · {farmProfile.crop} ({farmProfile.growth_stage})</small>
                 </div>
                 {/* Switch Button */}
                 <div style={{ display: "inline-flex", background: "rgba(0,0,0,0.3)", padding: "3px", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.1)" }}>
@@ -251,7 +255,7 @@ export default function RiskRadarPage({
                     }}
                     onClick={() => setForecastView("climate")}
                   >
-                    🌍 Climate Trends &amp; Norms
+                    📅 Previous 30 Days
                   </button>
                 </div>
               </div>
@@ -282,7 +286,7 @@ export default function RiskRadarPage({
                       {/* Render Bars for Rain Probability */}
                       {forecastData.weekly_forecast?.map((day, idx) => {
                         const x = 50 + idx * 90;
-                        const barHeight = Math.max(4, (day.rain_prob_pct / 100) * 110);
+                        const barHeight = Math.max(4, ((day.rain_prob_pct ?? 0) / 100) * 110);
                         const y = 170 - barHeight;
                         return (
                           <g key={`bar-${idx}`}>
@@ -295,7 +299,7 @@ export default function RiskRadarPage({
                               fill="url(#rainBarGrad)"
                             />
                             <text x={x + 24} y={y - 6} textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="bold">
-                              {day.rain_prob_pct}%
+                              {show(day.rain_prob_pct, "%")}
                             </text>
                             <text x={x + 24} y="195" textAnchor="middle" fill="#94a3b8" fontSize="11">
                               {day.date.slice(5)}
@@ -311,13 +315,13 @@ export default function RiskRadarPage({
                           // Scale temp (range 15-45C mapped to y: 140 to 30)
                           const y = 150 - ((d.temp_max_c - 15) / 30) * 120;
                           return { x, y, temp: d.temp_max_c };
-                        }) || [];
+                        }).filter((p) => p.temp !== null) || [];
 
                         const minPoints = forecastData.weekly_forecast?.map((d, i) => {
                           const x = 50 + i * 90 + 24;
                           const y = 150 - ((d.temp_min_c - 15) / 30) * 120;
                           return { x, y, temp: d.temp_min_c };
-                        }) || [];
+                        }).filter((p) => p.temp !== null) || [];
 
                         const maxPath = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x},${p.y}`).join(" ");
                         const minPath = minPoints.map((p, i) => `${i === 0 ? "M" : "L"}${p.x},${p.y}`).join(" ");
@@ -355,82 +359,39 @@ export default function RiskRadarPage({
                 /* Climate View */
                 <div style={{ marginBottom: "1.2rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-                    <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#60a5fa" }}>📊 30-Day Climate Baseline vs 7-Day Forecast Comparison</span>
+                    <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#60a5fa" }}>📊 Previous 30 Days vs Next 7 Days</span>
                   </div>
                   <div className="weather-metrics-grid" style={{ marginTop: "0.5rem" }}>
                     <div className="metric-tile" style={{ borderLeft: "4px solid #3b82f6" }}>
-                      <span>30-Day Historical Avg Max</span>
-                      <strong>{forecastData.climate?.avg_max_temp_c}°C</strong>
-                      <small className="muted">District baseline norm</small>
+                      <span>Average High, Previous 30 Days</span>
+                      <strong>{show(forecastData.recent?.avg_max_temp_c, "°C")}</strong>
+                      <small className="muted">Recent weather, not a long-term average</small>
                     </div>
                     <div className="metric-tile" style={{ borderLeft: "4px solid #f97316" }}>
-                      <span>Temperature Anomaly</span>
-                      <strong>{forecastData.climate?.temp_anomaly_c > 0 ? `+${forecastData.climate.temp_anomaly_c}` : forecastData.climate?.temp_anomaly_c}°C</strong>
-                      <small className="muted">Difference from 30-day normal</small>
+                      <span>Change in Average High</span>
+                      <strong>{forecastData.recent?.temp_change_c > 0 ? "+" : ""}{show(forecastData.recent?.temp_change_c, "°C")}</strong>
+                      <small className="muted">Next 7 days vs previous 30 days</small>
                     </div>
                     <div className="metric-tile" style={{ borderLeft: "4px solid #06b6d4" }}>
-                      <span>30-Day Cumulative Rain</span>
-                      <strong>{forecastData.climate?.total_rain_mm} mm</strong>
-                      <small className="muted">Past month precipitation</small>
+                      <span>Rain, Previous 30 Days</span>
+                      <strong>{show(forecastData.recent?.total_rain_mm, " mm")}</strong>
+                      <small className="muted">Total</small>
                     </div>
                     <div className="metric-tile" style={{ borderLeft: "4px solid #10b981" }}>
-                      <span>7-Day Expected Rain</span>
-                      <strong>{forecastData.climate?.week_total_rain_mm} mm</strong>
-                      <small className="muted">Upcoming 7-day projection</small>
+                      <span>Rain, Next 7 Days</span>
+                      <strong>{show(forecastData.recent?.week_total_rain_mm, " mm")}</strong>
+                      <small className="muted">Forecast total</small>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* Crop-Specific Risk & Weather Factors */}
-              <div style={{ background: "rgba(0,0,0,0.25)", borderRadius: "8px", padding: "12px", marginBottom: "1rem" }}>
-                <h4 style={{ margin: "0 0 8px 0", color: "#e2e8f0", fontSize: "0.95rem" }}>
-                  🌾 Crop Weather Sensitivity Factors for {farmProfile.crop} ({farmProfile.growth_stage}):
-                </h4>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "10px", fontSize: "0.85rem" }}>
-                  <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "6px" }}>
-                    <span style={{ color: "#94a3b8" }}>🌧️ Rainfall Timing: </span>
-                    <strong style={{ color: "#38bdf8" }}>{forecastData.rainfall_guess}</strong>
-                  </div>
-                  <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "6px" }}>
-                    <span style={{ color: "#94a3b8" }}>🌬️ Spore Dispersal Risk: </span>
-                    <strong style={{ color: forecastData.weekly_forecast?.some(d => d.wind_kmh > 15) ? "#f59e0b" : "#10b981" }}>
-                      {forecastData.weekly_forecast?.some(d => d.wind_kmh > 15) ? "Moderate (Wind > 15 km/h)" : "Low Wind Spread"}
-                    </strong>
-                  </div>
-                  <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "6px" }}>
-                    <span style={{ color: "#94a3b8" }}>💧 Fungal Moisture Window: </span>
-                    <strong style={{ color: forecastData.climate?.week_total_rain_mm > 10 ? "#ef4444" : "#10b981" }}>
-                      {forecastData.climate?.week_total_rain_mm > 10 ? "High Leaf Wetness Danger" : "Favorable / Safe"}
-                    </strong>
-                  </div>
-                  <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "6px" }}>
-                    <span style={{ color: "#94a3b8" }}>🛡️ Spray Recommendation: </span>
-                    <strong style={{ color: forecastData.rainfall_guess.toLowerCase().includes("no significant") ? "#10b981" : "#f59e0b" }}>
-                      {forecastData.rainfall_guess.toLowerCase().includes("no significant") ? "Clear to Spray Today" : "Delay Spray (Rain Ahead)"}
-                    </strong>
-                  </div>
-                </div>
-              </div>
-
-              {/* AI Weather Summary */}
               <div style={{ borderLeft: "3px solid #10b981", paddingLeft: "10px", margin: "10px 0" }}>
-                <p style={{ margin: 0, fontSize: "0.9rem", color: "#f1f5f9" }}>
-                  <strong>🤖 AI Climate &amp; Weather Summary:</strong> {forecastData.ai_summary}
-                </p>
+                <p style={{ margin: 0, fontSize: "0.9rem", color: "#f1f5f9" }}>{forecastData.summary}</p>
+                {forecastData.notes?.map((note) => (
+                  <p key={note} style={{ margin: "0.35rem 0 0", fontSize: "0.85rem", color: "#fcd34d" }}>{note}</p>
+                ))}
               </div>
-
-              {/* Identified Risks */}
-              {forecastData.identified_risks?.length ? (
-                <div style={{ marginTop: "0.75rem", background: "rgba(239, 68, 68, 0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: "8px", padding: "10px" }}>
-                  <strong style={{ color: "#fca5a5", fontSize: "0.9rem" }}>⚠️ Identified Weather &amp; Crop Threats:</strong>
-                  <ul style={{ margin: "0.35rem 0 0 1.2rem", fontSize: "0.85rem", color: "#fecaca" }}>
-                    {forecastData.identified_risks.map((r, i) => (
-                      <li key={i}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
 
               {/* 7-Day Day-by-Day Cards */}
               <div className="spray-grid" style={{ marginTop: "1rem" }}>
@@ -438,12 +399,12 @@ export default function RiskRadarPage({
                   <div key={day.date} className="spray-card" style={{ textAlign: "center" }}>
                     <strong style={{ display: "block", fontSize: "0.85rem" }}>{day.date}</strong>
                     <div style={{ margin: "4px 0", fontSize: "1.05rem", fontWeight: 700, color: "#fb923c" }}>
-                      {day.temp_max_c}° <span style={{ fontSize: "0.85rem", color: "#93c5fd", fontWeight: 400 }}>/ {day.temp_min_c}°</span>
+                      {show(day.temp_max_c, "°")} <span style={{ fontSize: "0.85rem", color: "#93c5fd", fontWeight: 400 }}>/ {show(day.temp_min_c, "°")}</span>
                     </div>
-                    <div style={{ fontSize: "0.8rem", color: "#38bdf8" }}>🌧️ {day.rain_prob_pct}% ({day.rain_mm}mm)</div>
-                    <div style={{ fontSize: "0.8rem", color: "#94a3b8" }}>💨 {day.wind_kmh} km/h</div>
-                    <span className={`sev-badge ${day.risk.toLowerCase().includes("high") ? "sev-high" : day.risk.toLowerCase().includes("mod") ? "sev-mod" : "sev-none"}`} style={{ marginTop: "0.35rem", display: "inline-block", fontSize: "0.75rem" }}>
-                      {day.risk}
+                    <div style={{ fontSize: "0.8rem", color: "#38bdf8" }}>🌧️ {show(day.rain_prob_pct, "%")} ({show(day.rain_mm, " mm")})</div>
+                    <div style={{ fontSize: "0.8rem", color: "#94a3b8" }}>💨 {show(day.wind_kmh, " km/h")}</div>
+                    <span className={`sev-badge ${CONDITION_BADGE[day.condition] || "sev-none"}`} style={{ marginTop: "0.35rem", display: "inline-block", fontSize: "0.75rem" }}>
+                      {day.condition}
                     </span>
                   </div>
                 ))}
@@ -458,7 +419,7 @@ export default function RiskRadarPage({
             className={riskTab === "baseline" ? "primary-btn" : "secondary-btn"}
             onClick={() => setRiskTab("baseline")}
           >
-            Baseline / Old Weather Risks
+            Current Weather
           </button>
           <button
             type="button"
@@ -482,7 +443,6 @@ export default function RiskRadarPage({
                   <div key={rep.id} className="spray-card">
                     <strong>{rep.disease_name}</strong>
                     <span>Crop: {rep.crop_name}</span>
-                    <span>Farmer: {rep.username}</span>
                     <span>Confidence: {Math.round((rep.confidence || 0) * 100)}%</span>
                   </div>
                 ))}
@@ -491,7 +451,13 @@ export default function RiskRadarPage({
           </div>
         ) : null}
 
-        {weatherAlert ? (
+        {weatherAlert && !hasWeather ? (
+          <div className="reminder-box" role="status">
+            <strong>{weatherAlert.message}</strong>
+          </div>
+        ) : null}
+
+        {hasWeather ? (
           <>
             <div className="weather-metrics-grid">
               <div className="metric-tile">
@@ -504,44 +470,28 @@ export default function RiskRadarPage({
               </div>
               <div className="metric-tile">
                 <span>Rainfall</span>
-                <strong>{weatherAlert.precipitation_mm} mm</strong>
+                <strong>{show(weatherAlert.precipitation_mm, " mm")}</strong>
               </div>
               <div className="metric-tile">
                 <span>Wind Speed</span>
-                <strong>{weatherAlert.wind_kmh} km/h</strong>
+                <strong>{show(weatherAlert.wind_kmh, " km/h")}</strong>
               </div>
             </div>
 
             <div className="reminder-box">
-              <strong>{weatherAlert.inspection_reminder}</strong>
               <p>{weatherAlert.recommended_action}</p>
-            </div>
-
-            <div className="threat-list">
-              {weatherAlert.threat_radar.map((item, idx) => (
-                <div key={idx} className="threat-item">
-                  <div className="threat-head">
-                    <strong>{item.threat}</strong>
-                    <span>{item.probability_percent}% · {item.risk_level}</span>
-                  </div>
-                  <div className="progress-track">
-                    <div className="progress-fill" style={{ width: `${item.probability_percent}%` }} />
-                  </div>
-                  <p className="muted">{item.trigger_reason}</p>
-                  <p className="tip-text">Action: {item.preventive_tip}</p>
-                </div>
-              ))}
             </div>
 
             {weatherAlert.spray_windows?.length ? (
               <div className="spray-planner">
-                <h4>5-Day Safe Spray Window Planner</h4>
+                <h4>5-Day Spray Weather</h4>
+                <p className="muted">A guide from forecast rain and wind only. Always follow the product label.</p>
                 <div className="spray-row">
                   {weatherAlert.spray_windows.map((d) => (
                     <div key={d.date} className={`spray-day spray-${d.status.toLowerCase()}`}>
                       <strong>{d.date.slice(5)}</strong>
                       <span>{d.status}</span>
-                      <small>{d.rain_mm}mm · {d.wind_kmh}km/h</small>
+                      <small>{show(d.rain_mm, " mm")} · {show(d.wind_kmh, " km/h")}</small>
                     </div>
                   ))}
                 </div>
@@ -579,6 +529,7 @@ export default function RiskRadarPage({
             </button>
           </form>
 
+          {outbreaks.length === 0 ? <p className="muted">No reports yet.</p> : null}
           <ul className="outbreak-list">
             {outbreaks.slice(0, 5).map((o) => (
               <li key={o.signal_id}>

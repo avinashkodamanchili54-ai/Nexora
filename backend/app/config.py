@@ -17,15 +17,31 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 LOW_CONFIDENCE_THRESHOLD = 0.60
 
+# Capture-quality gate. A photo that fails any of these is refused before the model
+# ever sees it, because the model is only trustworthy on close-up crop photos.
+# Thresholds were fitted on the 30 field photos in web_paddy_samples/: at these values
+# the gate turns away 8 photos, all 8 of which the model got wrong, and turns away none
+# that it got right. See docs/CAPTURE_GATE.md for the measurement.
+MIN_IMAGE_SIDE_PX = int(os.getenv("MIN_IMAGE_SIDE_PX", "160"))
+# Deliberately conservative, and the one bound here that the 30 photos do NOT confirm:
+# every blurry photo in that set was also off-target, so the foliage bound already caught
+# it and this check earned nothing measurable. It is kept as a safety net for a photo that
+# is green and close but genuinely out of focus, set about 3x below the least sharp photo
+# the model got right (486), so it should not turn away a real one. Raise it only against
+# new measurements, not by eye.
+MIN_IMAGE_SHARPNESS = float(os.getenv("MIN_IMAGE_SHARPNESS", "150"))
+MIN_FOLIAGE_RATIO = float(os.getenv("MIN_FOLIAGE_RATIO", "0.80"))
+
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest").strip()
 
-SUPABASE_URL = os.getenv("SUPABASE_URL", "https://zriefibnkahrxkfnexwz.supabase.co").strip()
-SUPABASE_KEY = os.getenv("SUPABASE_KEY", "sb_publishable_sDXJr6s0ztJEqE-J-bga9g_slvkFqzv").strip()
-SUPABASE_DB_URL = os.getenv(
-    "SUPABASE_DB_URL",
-    "postgresql://postgres.zriefibnkahrxkfnexwz:Avinash7954@aws-0-ap-northeast-2.pooler.supabase.com:5432/postgres?sslmode=require",
-).strip()
+# No defaults: a password written here ends up on GitHub.
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
+SUPABASE_DB_URL = os.getenv("SUPABASE_DB_URL", "").strip()
+# Only these phone numbers can mark a scan as verified. Add a number only after that expert has an account:
+# sign-up does not check who owns a phone.
+EXPERT_USER_IDS = {i.strip() for i in os.getenv("EXPERT_USER_IDS", "").split(",") if i.strip()}
 
 SUPPORTED_LANGUAGES = {
     "en": "English",

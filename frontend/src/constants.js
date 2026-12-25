@@ -1,5 +1,17 @@
 export const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
+// Only the map's starting view. It is never a farm's location.
+export const INDIA_CENTER = { lat: 20.5937, lon: 78.9629 };
+
+// Older versions saved the map's starting view as the farm location, so treat it as "not set".
+export function farmCenter(lat, lon) {
+  const missing = [lat, lon].some((v) => v === null || v === undefined || v === "");
+  if (missing || (Number(lat) === INDIA_CENTER.lat && Number(lon) === INDIA_CENTER.lon)) {
+    return { center_lat: null, center_lon: null };
+  }
+  return { center_lat: Number(lat), center_lon: Number(lon) };
+}
+
 export const LANGUAGES = [
   { code: "en", label: "English", speechLang: "en-IN" },
   { code: "te", label: "తెలుగు (Telugu)", speechLang: "te-IN" },
@@ -34,6 +46,8 @@ export const UI_STRINGS = {
       crop: "Target Crop",
       variety: "Variety",
       sowingDate: "Sowing Date",
+      sowingDateNeeded: "Without this we cannot tell the crop's stage, so we will not guess one.",
+      stageUnknown: "Sowing date not given",
       acreage: "Field Acreage (Acres)",
       growthStage: "Current Growth Stage",
       saved: "Farm field boundary and location successfully saved!",
@@ -98,6 +112,8 @@ export const UI_STRINGS = {
       crop: "పంట రకం",
       variety: "వంగడం / వెరైటీ",
       sowingDate: "విత్తిన తేదీ",
+      sowingDateNeeded: "ఇది లేకుండా పంట ఏ దశలో ఉందో మేము చెప్పలేము, అందుకే ఊహించి చెప్పము.",
+      stageUnknown: "విత్తిన తేదీ ఇవ్వలేదు",
       acreage: "విస్తీర్ణం (ఎకరాలు)",
       growthStage: "ప్రస్తుత పంట దశ",
       saved: "పొలం సరిహద్దు మరియు వివరాలు విజయవంతంగా భద్రపరచబడ్డాయి!",
@@ -162,6 +178,8 @@ export const UI_STRINGS = {
       crop: "फसल",
       variety: "किस्म",
       sowingDate: "बुवाई की तारीख",
+      sowingDateNeeded: "इसके बिना हम फसल की अवस्था नहीं बता सकते, इसलिए हम अंदाज़ा नहीं लगाएंगे।",
+      stageUnknown: "बुवाई की तारीख नहीं दी गई",
       acreage: "खेत का क्षेत्रफल (एकड़)",
       growthStage: "फसल की वर्तमान अवस्था",
       saved: "खेत की सीमा और स्थान सफलतापूर्वक सहेजा गया!",
@@ -226,6 +244,8 @@ export const UI_STRINGS = {
       crop: "பயிர்",
       variety: "ரகம்",
       sowingDate: "விதைத்த தேதி",
+      sowingDateNeeded: "இது இல்லாமல் பயிர் எந்த நிலையில் உள்ளது என்று சொல்ல முடியாது, அதனால் ஊகிக்க மாட்டோம்.",
+      stageUnknown: "விதைத்த தேதி தரப்படவில்லை",
       acreage: "விஸ்தீரணம் (ஏக்கர்)",
       growthStage: "தற்போதைய பயிர் நிலை",
       saved: "பண்ணை எல்லை வெற்றிகரமாக சேமிக்கப்பட்டது!",
@@ -290,6 +310,8 @@ export const UI_STRINGS = {
       crop: "ಬೆಳೆ",
       variety: "ತಳಿ",
       sowingDate: "ಬಿತ್ತನೆ ದಿನಾಂಕ",
+      sowingDateNeeded: "ಇದು ಇಲ್ಲದೆ ಬೆಳೆ ಯಾವ ಹಂತದಲ್ಲಿದೆ ಎಂದು ಹೇಳಲಾಗದು, ಆದ್ದರಿಂದ ಊಹಿಸುವುದಿಲ್ಲ.",
+      stageUnknown: "ಬಿತ್ತನೆ ದಿನಾಂಕ ನೀಡಿಲ್ಲ",
       acreage: "ವಿಸ್ತೀರ್ಣ (ಎಕರೆ)",
       growthStage: "ಪ್ರಸ್ತುತ ಬೆಳೆ ಹಂತ",
       saved: "ಜಮೀನಿನ ಗಡಿ ಮತ್ತು ಸ್ಥಳ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!",
@@ -349,7 +371,16 @@ export const CROP_PRESETS = [
   { value: "Raspberry", label: "Raspberry", badge: "RB", mode: "general", icon: "🍇" },
 ];
 
+export const INDIAN_STATES = [
+  "Andaman and Nicobar", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh",
+  "Dadra and Nagar Haveli and Daman and Diu", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir",
+  "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya",
+  "Mizoram", "Nagaland", "National Capital Territory of Delhi", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim",
+  "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+];
+
 export const DISTRICT_PRESETS = [
+  { name: "Tekkali, Andhra Pradesh", lat: 18.6057, lon: 84.2355 },
   { name: "Guntur, Andhra Pradesh", lat: 16.3067, lon: 80.4365 },
   { name: "Warangal, Telangana", lat: 17.9689, lon: 79.5941 },
   { name: "Thanjavur, Tamil Nadu", lat: 10.787, lon: 79.1378 },
@@ -376,5 +407,6 @@ export const TABS = [
   { id: "scanner" },
   { id: "rootcause" },
   { id: "assistant" },
+  { id: "call" },
   { id: "history" },
 ];

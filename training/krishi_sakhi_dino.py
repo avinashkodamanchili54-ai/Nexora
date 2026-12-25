@@ -72,8 +72,23 @@ os.makedirs(OUT, exist_ok=True)
 SEED = 42
 torch.manual_seed(SEED)
 
+import faulthandler, socket
+socket.setdefaulttimeout(120)                         # a dead download raises instead of waiting forever
+STALL_MIN = float(os.environ.get("KS_STALL_MIN", "30"))
+_STALL = open(f"{OUT}/stall_traceback.txt", "w")
+
+
+def beat():
+    """Progress was made. With none for STALL_MIN minutes, write where it hung and end the run.
+    faulthandler uses a C thread, so it fires even when Python itself is blocked."""
+    faulthandler.dump_traceback_later(STALL_MIN * 60, exit=True, file=_STALL)
+
+
+beat()
+
 
 def log(*a):
+    beat()
     print(f"[{(time.time() - T0) / 60:6.1f}m]", *a, flush=True)
 
 
@@ -286,24 +301,24 @@ def plan_split(task):
 # Chunks are decoded on the CPU threads while the GPU works on the previous one, and each chunk's
 # pixels are released before the next is read. `KS_CHUNK` is the only dial that changes memory.
 
+# %% INCLUDE dino_model.py
+
 # %%
-def load_backbone():
+def load_backbone(wbits=0):
     from transformers import AutoModel
     m = AutoModel.from_pretrained(BACKBONE, torch_dtype=torch.float16 if DEV == "cuda" else torch.float32)
+    if wbits:
+        log("quantized", quantize_linears(m, wbits, 8), f"layers: {wbits}-bit weights, 8-bit inputs")
     m.eval().to(DEV)
     for p in m.parameters():
         p.requires_grad_(False)          # frozen: stated once, here, and never undone
-    n = sum(p.numel() for p in m.parameters())
-    log("backbone", BACKBONE, f"{n / 1e6:.0f}M parameters, frozen,",
-        f"{n * (2 if DEV == 'cuda' else 4) / 1024 ** 3:.2f} GB of weights")
+    ts = list(m.parameters()) + list(m.buffers())
+    gb = sum(a.numel() * (wbits / 8 if a.dtype == torch.int8 else a.element_size()) for a in ts) / 1024 ** 3
+    log("backbone", BACKBONE, "frozen,", f"{gb:.2f} GB of weights")
     return m, m.config.hidden_size
 
 
-MEAN = np.array([0.485, 0.456, 0.406], np.float32)
-STD = np.array([0.229, 0.224, 0.225], np.float32)
-
-
-def embed(recs, model, dim):
+def embed(recs, model, dim, last=True):
     """One float16 vector per photo. Peak image memory is one chunk, whatever len(recs) is."""
     E = np.zeros((len(recs), dim * 2), np.float16)
     bad = []
@@ -315,18 +330,12 @@ def embed(recs, model, dim):
             bad += [start + i for i, p in enumerate(pix) if p is None]
             for b in range(0, len(ok), GPU_BATCH):
                 sel = ok[b:b + GPU_BATCH]
-                x = np.stack([pix[i] for i in sel]).astype(np.float32) / 255.0
-                x = (x - MEAN) / STD
-                t = torch.from_numpy(x.transpose(0, 3, 1, 2)).to(DEV)
-                if DEV == "cuda":
-                    t = t.half()
-                with torch.no_grad():
-                    o = model(pixel_values=t).last_hidden_state
-                    v = torch.cat([o[:, 0], o[:, 1:].mean(1)], dim=1)
-                E[[start + i for i in sel]] = v.float().cpu().numpy().astype(np.float16)
-                del t, o, v
-            for r in part:
-                r.pop("raw", None)       # parquet rows carry their bytes; drop them once embedded
+                v = features(model, np.stack([pix[i] for i in sel]), DEV, torch.float16 if DEV == "cuda" else torch.float32)
+                E[[start + i for i in sel]] = v.cpu().numpy().astype(np.float16)
+            if last:                     # parquet rows carry their bytes; drop them after the last pass
+                for r in part:
+                    r.pop("raw", None)
+            beat()
             pix.clear()
             if start % (CHUNK * 20) == 0:
                 if DEV == "cuda":
@@ -349,21 +358,10 @@ def embed(recs, model, dim):
 # guessing at it.
 
 # %%
-class MLP(torch.nn.Module):
-    def __init__(self, d, n, hidden=1024, drop=0.3):
-        super().__init__()
-        self.net = torch.nn.Sequential(
-            torch.nn.LayerNorm(d), torch.nn.Linear(d, hidden), torch.nn.GELU(),
-            torch.nn.Dropout(drop), torch.nn.Linear(hidden, n))
-
-    def forward(self, x):
-        return self.net(x)
-
-
 def train_head(kind, Etr, ytr, Eva, yva, n_cls, epochs, lr=None, wd=1e-4):
     d = Etr.shape[1]
-    model = (torch.nn.Sequential(torch.nn.LayerNorm(d), torch.nn.Linear(d, n_cls)) if kind == "linear"
-             else MLP(d, n_cls)).to(DEV)
+    torch.manual_seed(SEED)      # every variant starts from the same head
+    model = make_head(kind, d, n_cls).to(DEV)
     lr = lr or (1e-3 if kind == "linear" else 3e-4)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=wd)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=epochs)
@@ -408,74 +406,108 @@ def logits(model, E, bs=8192):
     return np.concatenate(out) if out else np.zeros((0, 1))
 
 # %% [markdown]
-# ## Honest scoring
+# ## Honest scoring, and the quantization experiment
 #
-# The same report as the ConvNeXt notebook, so the two can be put side by side: per source,
-# with `NEVER TRAINED ON` marking the sources held out whole, plus what share of photos the model
-# answered at all and how often it was right when it did.
+# Per source, with `NEVER TRAINED ON` marking sources held out whole. Three backbones are compared:
+# `fp16` (normal), `w8a8` (8-bit weights and inputs, the scheme of Jacob et al. 2018) and `w4a8`.
+# Each quantized one is scored twice: with the fp16 head unchanged (post-training quantization), and
+# with a head trained on the quantized features, so the head can adapt to the rounding noise. The
+# frozen backbone itself is not retrained, so this is not full quantization-aware training.
+#
+# The model to ship is chosen on validation only. A difference on unseen photos counts only when its
+# 95% paired bootstrap interval excludes zero.
 
 # %%
+VARIANTS = {"fp16": 0, "w8a8": 8, "w4a8": 4}
+
+
+def paired_gain(y, a, b, n=2000):
+    """Accuracy of b minus a on the same photos, with a 95% bootstrap interval."""
+    d = (b == y).astype(float) - (a == y).astype(float)
+    r = np.random.default_rng(SEED)
+    m = [d[r.integers(0, len(d), len(d))].mean() for _ in range(n)]
+    lo, hi = np.percentile(m, [2.5, 97.5])
+    return dict(gain=float(d.mean()), low=float(lo), high=float(hi), real=bool(lo > 0 or hi < 0))
+
+
+def evaluate(task, name, head, E, D, sp, va):
+    y, src, classes = D["y"], D["src"], D["classes"]
+    zv = logits(head, E[va]); t = fit_temperature(zv, y[va]); pv = softmax(zv / t)
+    if task == "plant":
+        pv = crop_mask(pv, y[va], classes)
+    c, ok = pv.max(1), pv.argmax(1) == y[va]
+    thr = next((float(x) for x in np.arange(0.3, 0.99, 0.01) if (c >= x).any() and ok[c >= x].mean() >= 0.97), 0.98)
+    ev = dict(temperature=t, threshold=thr, val_macro_f1=float(macro(y[va], zv.argmax(1))))
+    log(f"-- {name}: val macroF1 {ev['val_macro_f1']:.4f}")
+    pred = {}
+    for s in sorted(set(src)):
+        for part in ("test", "heldout"):
+            ix = np.where((src == s) & (sp == part))[0]
+            if not len(ix):
+                continue
+            p = softmax(logits(head, E[ix]) / t)
+            nm = f"{s} ({'NEVER TRAINED ON' if part == 'heldout' else 'test'})"
+            ev[nm] = report(nm, p, y[ix], classes, thr)
+            if task == "plant":
+                ev[nm + " crop known"] = report(nm + " crop known", crop_mask(p, y[ix], classes), y[ix], classes, thr)
+            if part == "heldout":
+                ev[nm]["confusion"] = confusion_matrix(y[ix], p.argmax(1), labels=range(len(classes))).tolist()
+                pred[s] = (y[ix], p.argmax(1))
+    return ev, pred
+
+
 def run(task):
     D = plan_split(task)
-    y, src, sp, classes = D["y"], D["src"], D["split"], D["classes"]
-    res = dict(task=task, backbone=BACKBONE, classes=classes,
-               config=dict(size=SIZE, chunk=CHUNK, gpu_batch=GPU_BATCH, head_epochs=HEAD_EPOCHS, heads=HEADS),
-               runs={})
+    y, sp, classes = D["y"], D["split"].copy(), D["classes"]
+    res = dict(task=task, backbone=BACKBONE, classes=classes, runs={},
+               config=dict(size=SIZE, chunk=CHUNK, gpu_batch=GPU_BATCH, head_epochs=HEAD_EPOCHS, heads=HEADS))
     save = lambda: json.dump(res, open(f"{OUT}/{task}_dino_report.json", "w"), indent=1)
-
-    model, dim = load_backbone()
-    log("== embedding", len(D["recs"]), "photos")
-    E, bad = embed(D["recs"], model, dim)
-    del model
-    gc.collect()
-    if DEV == "cuda":
-        torch.cuda.empty_cache()
-    np.save(f"{OUT}/{task}_dino_embeddings.npy", E)        # 0.07 GB for paddy; reusable without a GPU
-    json.dump(dict(y=y.tolist(), src=src.tolist(), split=list(sp), classes=classes),
-              open(f"{OUT}/{task}_dino_index.json", "w"))
-
-    if len(bad):
-        sp = sp.copy(); sp[bad] = "drop"
-    tr, va = np.where(sp == "train")[0], np.where(sp == "val")[0]
-    res["counts"] = {k: int((sp == k).sum()) for k in ("train", "val", "test", "heldout", "drop")}
-    log("== heads on", len(tr), "train /", len(va), "val vectors")
-
-    win = None
-    for kind in HEADS:
-        head, score, hist = train_head(kind, E[tr], y[tr], E[va], y[va], len(classes), HEAD_EPOCHS)
-        res["runs"][kind] = dict(val_macro_f1=score, history=hist)
-        torch.save(head.state_dict(), f"{OUT}/{task}_dino_{kind}.pt")
-
-        zv = logits(head, E[va])
-        t = fit_temperature(zv, y[va])
-        pv = softmax(zv / t)
-        if task == "plant":
-            pv = crop_mask(pv, y[va], classes)
-        c, ok = pv.max(1), pv.argmax(1) == y[va]
-        thr = next((float(x) for x in np.arange(0.3, 0.99, 0.01) if (c >= x).any() and ok[c >= x].mean() >= 0.97), 0.98)
-        ev = dict(temperature=t, threshold=thr)
-        res["runs"][kind]["eval"] = ev
-        for s in sorted(set(src)):
-            for part in ("test", "heldout"):
-                ix = np.where((src == s) & (sp == part))[0]
-                if not len(ix):
-                    continue
-                p = softmax(logits(head, E[ix]) / t)
-                nm = f"{s} ({'NEVER TRAINED ON' if part == 'heldout' else 'test'})"
-                ev[nm] = report(nm, p, y[ix], classes, thr)
-                if task == "plant":
-                    ev[nm + " crop known"] = report(nm + " crop known", crop_mask(p, y[ix], classes), y[ix], classes, thr)
-                if part == "heldout":
-                    ev[nm]["confusion"] = confusion_matrix(y[ix], p.argmax(1), labels=range(len(classes))).tolist()
-        save()
-        if win is None or score > win[1]:
-            win = (kind, score)
-    res["winner"] = win[0]
+    heads, preds, packs = {}, {}, {}
+    for vi, (var, wbits) in enumerate(VARIANTS.items()):
+        log("== backbone", var)
+        model, dim = load_backbone(wbits)
+        E, bad = embed(D["recs"], model, dim, last=vi == len(VARIANTS) - 1)
+        del model
+        gc.collect()
+        if DEV == "cuda":
+            torch.cuda.empty_cache()
+        assert np.isfinite(E).all(), f"{var}: non-finite features"
+        sp[bad] = "drop"
+        if var == "fp16":
+            np.save(f"{OUT}/{task}_dino_embeddings.npy", E)
+            json.dump(dict(y=y.tolist(), src=D["src"].tolist(), split=list(sp), classes=classes),
+                      open(f"{OUT}/{task}_dino_index.json", "w"))
+        tr, va = np.where(sp == "train")[0], np.where(sp == "val")[0]
+        res["counts"] = {k: int((sp == k).sum()) for k in ("train", "val", "test", "heldout", "drop")}
+        for kind in HEADS:
+            todo = []
+            if wbits:
+                todo.append((f"{var}/{kind}/same-head", heads[kind], None))
+            h, _, hist = train_head(kind, E[tr], y[tr], E[va], y[va], len(classes), HEAD_EPOCHS)
+            if not wbits:
+                heads[kind] = h
+            todo.append((f"{var}/{kind}" + ("/retrained-head" if wbits else ""), h, hist))
+            for name, head, hist in todo:
+                ev, preds[name] = evaluate(task, name, head, E, D, sp, va)
+                res["runs"][name] = dict(eval=ev, history=hist)
+                if wbits:
+                    ev["change_vs_fp16"] = {s: paired_gain(yy, preds[f"fp16/{kind}"][s][1], q) for s, (yy, q) in preds[name].items()}
+                    log("   unseen photos vs fp16:", ev["change_vs_fp16"])
+                packs[name] = dict(backbone=BACKBONE, wbits=wbits, head=kind, dim=dim * 2, size=SIZE, classes=list(classes),
+                                   temperature=float(ev["temperature"]), threshold=float(ev["threshold"]),
+                                   state={k: v.detach().cpu().clone() for k, v in head.state_dict().items()})
+                save()
+        del E
+        gc.collect()
+    val = lambda n: res["runs"][n]["eval"]["val_macro_f1"]
+    res["winner"] = max(packs, key=val)
+    res["winner_int8"] = max((n for n in packs if n.startswith("w8a8")), key=val)
+    torch.save(packs[res["winner"]], f"{OUT}/{task}_dino_model.pt")
+    torch.save(packs[res["winner_int8"]], f"{OUT}/{task}_dino_model_int8.pt")
+    np.savez(f"{OUT}/{task}_dino_heldout.npz", **{f"{s}_{k}": v for s, yq in preds[res["winner"]].items() for k, v in zip(("y", "pred"), yq)})
     save()
-    del E
-    gc.collect()
     checkpoint(f"{task} finished")
-    log(task, "WINNER by validation:", win)
+    log(task, "WINNER by validation:", res["winner"], "| best 8-bit:", res["winner_int8"])
     return res
 
 
@@ -483,4 +515,4 @@ def run(task):
 RESULTS = {t: run(t) for t in TASKS}
 json.dump({t: r["classes"] for t, r in RESULTS.items()}, open(f"{OUT}/class_mapping_dino.json", "w"), indent=1)
 log("finished", {t: r["winner"] for t, r in RESULTS.items()})
-log("compare with the ConvNeXt run's NEVER TRAINED ON rows: dhan for paddy, plantdoc_test for the rest")
+faulthandler.cancel_dump_traceback_later()

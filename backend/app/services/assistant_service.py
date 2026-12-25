@@ -1,4 +1,8 @@
 from app.models.schemas import AssistantChatRequest, AssistantChatResponse
+from app.services.call_safety import mentions_chemical_advice
+from app.services.india_places import state_of
+from app.services.kcc_rag_service import kcc_rag_service
+from app.services.knowledge_service import Hit, knowledge_service, unsupported_amounts
 from app.services.llm_service import llm_service
 
 
@@ -16,7 +20,7 @@ LANG_GREETINGS = {
     },
     "te": {
         "spray": "{crop} ({stage} దశ) పై మందు పిచికారీ చేసే ముందు పగటి వెలుతురులో ఆకు మచ్చలను నిర్ధారించండి. {diag} ఉన్నట్లయితే ప్రభావిత భాగాలపై మాత్రమే సిఫార్సు చేసిన మందును వాడండి.",
-        "weather": "{loc} ప్రాంతంలో తేమ ఎక్కువగా ఉండటం వల్ల {crop} పంటకు అగ్గి తెగులు, ఆకు ఎండు తెగులు ప్రమాదం ఉంది. పొలంలో ఎక్కువ నీరు నిల్వ ఉండకుండా చూడండి.",
+        "weather": "{loc} ప్రాంతంలో తేమ ఎక్కువైతే {crop} పంటకు అగ్గి తెగులు, ఆకు ఎండు తెగులు ప్రమాదం పెరుగుతుంది. పొలంలో ఎక్కువ నీరు నిల్వ ఉండకుండా చూడండి.",
         "fertilizer": "{crop} {stage} దశలో ఆకు మచ్చలు కనిపిస్తే యూరియా ఎక్కువగా వేయకండి—అది తెగుళ్లను పెంచుతుంది. పొటాష్ సమతుల్యంగా వేయండి.",
         "default": "{loc} లోని మీ {crop} ({stage} దశ){diag_clause} కోసం ఉదయం పూట ఆకుల అడుగు భాగాన్ని పరిశీలించండి మరియు కొత్త మచ్చలు కనిపిస్తే Smart Leaf Scanner తో పరీక్షించండి.",
         "suggestions": [
@@ -61,6 +65,23 @@ LANG_GREETINGS = {
 }
 
 
+def suggested_questions(language: str) -> list:
+    return LANG_GREETINGS.get(language, LANG_GREETINGS["en"])["suggestions"]
+
+
+CLOSE_MATCH = 0.88  # without the AI model nobody checks that a call-centre answer fits, so it must be very close
+
+
+def _find(req: AssistantChatRequest) -> list:
+    # The app puts a weather summary before the first question of a chat. Search only for the question.
+    question = req.message.rpartition("Farmer Question:")[2].strip()
+    if knowledge_service.is_ready():
+        return knowledge_service.search(question, crop=req.crop, state=state_of(req.location, req.lat, req.lon))
+    # Before knowledge.db is installed: call-centre answers only.
+    return [Hit("kcc", "Kisan Call Centre answer", h["query"], h["answer"], 0, 0.0)
+            for h in kcc_rag_service.search(f"{req.crop} {question}", top_k=3)]
+
+
 class AssistantService:
     """Context-aware multilingual agricultural assistant powered by Gemini + local fallback."""
 
@@ -68,14 +89,23 @@ class AssistantService:
         lang = req.language if req.language in LANG_GREETINGS else "en"
         templates = LANG_GREETINGS[lang]
 
-        llm_result = llm_service.generate_farmer_reply(
+        hits = _find(req)
+        sources = list(dict.fromkeys(h.source for h in hits))
+        ask = dict(
             message=req.message,
             language=lang,
             crop=req.crop,
             growth_stage=req.growth_stage,
             location=req.location,
             latest_diagnosis=req.latest_diagnosis,
+            rag_context=[{"source": h.source, "text": f"{h.section}: {h.text}" if h.collection == "kcc" else h.text} for h in hits],
         )
+        llm_result = llm_service.generate_farmer_reply(**ask)
+        # A dose that no source states is never shown. Ask once more without amounts, then give up on the model.
+        if llm_result and unsupported_amounts(llm_result["reply"], hits, req.message):
+            llm_result = llm_service.generate_farmer_reply(**ask, allow_amounts=False)
+            if llm_result and unsupported_amounts(llm_result["reply"], hits, req.message):
+                llm_result = None
         if llm_result:
             suggestions = llm_result.get("suggested_questions") or templates["suggestions"]
             return AssistantChatResponse(
@@ -83,6 +113,7 @@ class AssistantService:
                 language=lang,
                 provider="gemini-free-tier",
                 suggested_questions=suggestions[:3],
+                sources=sources,
             )
 
         text = req.message.lower()
@@ -106,11 +137,19 @@ class AssistantService:
             diag_clause=diag_clause,
         )
 
+        provider = "local-fallback"
+        advice = next((h for h in hits if h.collection == "kcc" and h.similarity >= CLOSE_MATCH
+                       and not mentions_chemical_advice(h.text) and "amount removed" not in h.text), None)
+        if advice:
+            reply = f"{reply}\n\nKCC Advisory: {advice.text}"
+            provider = "kcc-rag-fallback"
+
         return AssistantChatResponse(
             reply=reply,
             language=lang,
-            provider="local-fallback",
+            provider=provider,
             suggested_questions=templates["suggestions"],
+            sources=[advice.source] if advice else [],
         )
 
 

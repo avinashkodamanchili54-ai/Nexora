@@ -91,6 +91,31 @@
     "stageUnknown": "Sowing date not given"
   },
   "scan": {
-    "unavailable": "Leaf diagnosis is not available right now. The disease model is not loaded on the server, so no diagnosis has been guessed. Please try again later."
+    "unavailable": "Leaf diagnosis is not available right now. The disease model is not loaded on the server, so no diagnosis has been guessed. Please try again later.",
+    "capture": {
+      "too_small": "This photo is too small to read. Please take a new photo with the camera instead of sending a picture saved from the internet.",
+      "blurry": "This photo is out of focus. Rest your elbow on your knee, wait until the leaf looks sharp on the screen, then take the photo.",
+      "not_crop": "The crop does not fill enough of this photo. Hold the phone about an arm's length from the plant so the leaf fills the screen, outdoors in daylight, with other leaves behind it — not on paper, on your hand, or against the sky."
+    }
+  },
+  "result": {
+    "severity": "Severity",
+    "confidence": "Confidence",
+    "crop": "Crop",
+    "stopAudio": "Stop Audio",
+    "listen": "Listen in your language",
+    "lowConfidence": "Confidence in this result is low. Please retake a clear photo, or confirm with your local agricultural officer (KVK).",
+    "voiceSummary": "Voice Summary",
+    "symptoms": "Symptoms",
+    "causes": "Possible Causes",
+    "treatments": "Recommended Treatments",
+    "preventions": "Preventive Measures"
+  },
+  "weather": {
+    "label": "Weather Disease Advisory",
+    "advisory": "Weather Advisory",
+    "risk": "Risk",
+    "humidity": "Humidity",
+    "temp": "Temp"
   }
 }

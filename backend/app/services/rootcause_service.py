@@ -21,7 +21,7 @@ class RootCauseService:
         image_quality: ImageQualityReport,
         crop: str = "Paddy (Rice)",
         growth_stage: str = "Vegetative / Tillering",
-        humidity_percent: int = 75,
+        humidity_percent: int | None = None,
         language: str = "en",
         answers: Dict[str, str] | None = None,
     ) -> RootCauseInvestigation:
@@ -39,7 +39,10 @@ class RootCauseService:
         ]
         conflicting_disease: List[str] = []
 
-        if humidity_percent >= 75:
+        # Humidity counts as evidence only when it was really measured.
+        if humidity_percent is None:
+            pass
+        elif humidity_percent >= 75:
             supporting_disease.append(f"High humidity ({humidity_percent}%) strongly favors pathogen spread.")
         else:
             conflicting_disease.append(f"Moderate humidity ({humidity_percent}%) slows rapid epidemic spread.")
@@ -73,9 +76,9 @@ class RootCauseService:
                 supporting_evidence=supporting_disease,
                 conflicting_evidence=conflicting_disease or ["None observed from current inputs."],
                 explanation=(
-                    "Leaf appears healthy under current visual and weather checks."
+                    "Leaf appears healthy in this photo."
                     if is_healthy
-                    else f"Symptoms and {humidity_percent}% humidity align with {guidance.name}."
+                    else f"Visible symptoms align with {guidance.name}."
                 ),
             )
         ]

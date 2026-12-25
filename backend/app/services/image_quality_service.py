@@ -3,6 +3,7 @@ import io
 import numpy as np
 from PIL import Image, ImageFilter, UnidentifiedImageError
 
+from app.config import MIN_FOLIAGE_RATIO, MIN_IMAGE_SHARPNESS, MIN_IMAGE_SIDE_PX
 from app.models.schemas import ImageQualityReport
 
 
@@ -34,12 +35,12 @@ class ImageQualityService:
         green_mask = (g > b + 8) & (g >= r - 18) & (g > 35)
         leaf_brown_mask = (r > g) & (g > b + 10) & (r > 55) & (r < 220)
         foliage_ratio = round(float(np.mean(green_mask | leaf_brown_mask)), 3)
-        is_leaf_likely = foliage_ratio >= 0.12
+        is_leaf_likely = foliage_ratio >= MIN_FOLIAGE_RATIO
 
         warnings = []
         score = 100
 
-        is_blurry = sharpness < 18.0
+        is_blurry = sharpness < MIN_IMAGE_SHARPNESS
         if is_blurry:
             warnings.append("Image appears slightly blurry; hold camera steady closer to the leaf.")
             score -= 30
@@ -52,7 +53,7 @@ class ImageQualityService:
             warnings.append("Image is overexposed; avoid direct harsh glare on the leaf surface.")
             score -= 15
 
-        if min(width, height) < 120:
+        if min(width, height) < MIN_IMAGE_SIDE_PX:
             warnings.append("Image resolution is low; capture a closer photo of the affected area.")
             score -= 20
 
@@ -65,6 +66,17 @@ class ImageQualityService:
         score = max(10, min(100, score))
         is_usable = score >= 45 and is_leaf_likely
 
+        # The blocking decision, in order of how plainly the farmer can fix it.
+        # Anything with a reason never reaches the model: a diagnosis from a photo like
+        # this is a guess, and a guess costs a marginal farmer a spray he cannot afford.
+        block_reason = None
+        if min(width, height) < MIN_IMAGE_SIDE_PX:
+            block_reason = "too_small"
+        elif sharpness < MIN_IMAGE_SHARPNESS:
+            block_reason = "blurry"
+        elif foliage_ratio < MIN_FOLIAGE_RATIO:
+            block_reason = "not_crop"
+
         return ImageQualityReport(
             quality_score=score,
             is_blurry=is_blurry,
@@ -74,6 +86,7 @@ class ImageQualityService:
             foliage_ratio=foliage_ratio,
             warnings=warnings,
             resolution=f"{width}x{height}",
+            block_reason=block_reason,
         )
 
     def generate_lesion_heatmap_b64(self, image_bytes: bytes) -> str:

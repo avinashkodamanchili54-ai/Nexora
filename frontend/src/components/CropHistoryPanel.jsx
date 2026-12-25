@@ -5,6 +5,7 @@ export default function CropHistoryPanel({
   models = [],
   onHistoryUpdated,
   onClear,
+  canVerify = false,
 }) {
   const handleVerify = async (scanId) => {
     const updated = await verifyScanEntry(scanId, {
@@ -99,7 +100,7 @@ export default function CropHistoryPanel({
                       </span>
                     </td>
                     <td>
-                      {item.expert_status !== "Verified by KVK" ? (
+                      {canVerify && item.expert_status !== "Verified by KVK" ? (
                         <button
                           type="button"
                           className="secondary-btn"
@@ -107,6 +108,8 @@ export default function CropHistoryPanel({
                         >
                           Mark Verified
                         </button>
+                      ) : item.expert_status !== "Verified by KVK" ? (
+                        <span>Waiting for an expert</span>
                       ) : (
                         <span>Confirmed</span>
                       )}

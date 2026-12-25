@@ -18,9 +18,23 @@ def _img_bytes(color, size=(224, 224), spots=False) -> bytes:
         for x in range(20, size[0] - 20, 28):
             draw.line((x, 10, x + 15, size[1] - 10), fill=(30, 110, 30), width=3)
             draw.ellipse((x, 80, x + 14, 96), fill=(150, 80, 20))
+        # Per-pixel grain. A real photo of a leaf carries detail in every pixel, and
+        # without it this fixture is smooth enough to be refused as out of focus, which
+        # would make the quality tests pass for the wrong reason.
+        img = _grain(img)
     buf = io.BytesIO()
     img.save(buf, format="JPEG")
     return buf.getvalue()
+
+
+def _grain(img: Image.Image, amount: int = 26, seed: int = 7) -> Image.Image:
+    """Add fine noise, keeping each pixel's colour balance so foliage detection is unchanged."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    a = np.asarray(img, dtype=np.int16)
+    a += rng.integers(-amount, amount, size=a.shape, dtype=np.int16)
+    return Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
 
 
 # --- 1. ImageQualityService.assess() unit tests ---
@@ -103,7 +117,7 @@ def test_weather_spray_windows_and_validation():
     assert out.json()["location"] == "Tenali"
 
 
-def test_predict_corrupted_image_returns_400():
+def test_predict_corrupted_image_returns_400(signed_in):
     res = client.post(
         "/api/predict",
         files={"image": ("bad.jpg", b"corrupt-data", "image/jpeg")},
@@ -113,7 +127,7 @@ def test_predict_corrupted_image_returns_400():
     assert res.json()["error"]["code"] == "BAD_REQUEST"
 
 
-def test_multiframe_smart_scan_picks_best_frame(monkeypatch):
+def test_multiframe_smart_scan_picks_best_frame(monkeypatch, signed_in):
     """Frame choice, quality scoring and the heatmap, with a model standing in.
 
     This test used to pass with no model at all, because predict_disease then invented a
@@ -210,7 +224,7 @@ def test_assistant_and_voice_endpoints():
     assert tts_bad.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
-def test_farmer_and_history_lifecycle():
+def test_farmer_and_history_lifecycle(signed_in):
     reg = client.post(
         "/api/farmers/register",
         json={

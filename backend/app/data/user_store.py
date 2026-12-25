@@ -1,20 +1,22 @@
 """
 User store: Supabase PostgreSQL database.
-Direct connection via psycopg2 connection pool with fallback to Supabase REST client.
+Uses only the server's own database login. The publishable key was public, so nothing may depend on it.
 Supports phone and email lookup.
 """
 import json
+import re
 import time
 import uuid
+from contextlib import contextmanager
 from typing import Optional
+
+import psycopg2
 from psycopg2.pool import ThreadedConnectionPool
 from psycopg2.extras import RealDictCursor
-from supabase import create_client, Client
 
-from app.config import SUPABASE_DB_URL, SUPABASE_URL, SUPABASE_KEY
+from app.config import SUPABASE_DB_URL
 
 _pool: Optional[ThreadedConnectionPool] = None
-_supabase_client: Optional[Client] = None
 
 
 def _get_pool() -> ThreadedConnectionPool:
@@ -29,11 +31,30 @@ def _get_pool() -> ThreadedConnectionPool:
     return _pool
 
 
-def _get_supabase_client() -> Client:
-    global _supabase_client
-    if _supabase_client is None:
-        _supabase_client = create_client(SUPABASE_URL, SUPABASE_KEY)
-    return _supabase_client
+class DatabaseUnavailable(Exception):
+    """The account database cannot be reached. This is not the same as a wrong password."""
+
+
+@contextmanager
+def _cursor():
+    try:
+        pool = _get_pool()
+        conn = pool.getconn()
+    except psycopg2.Error as exc:
+        raise DatabaseUnavailable(type(exc).__name__) from exc
+    broken = False
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            yield cur
+        conn.commit()
+    except (psycopg2.OperationalError, psycopg2.InterfaceError) as exc:
+        broken = True  # an old connection the database has closed
+        raise DatabaseUnavailable(type(exc).__name__) from exc
+    except BaseException:
+        conn.rollback()
+        raise
+    finally:
+        pool.putconn(conn, close=broken)
 
 
 def _format_row(row: dict) -> dict:
@@ -52,35 +73,22 @@ def _format_row(row: dict) -> dict:
 
 def get_user(identifier: str) -> Optional[dict]:
     identifier = identifier.strip().lower()
-    try:
-        pool = _get_pool()
-        conn = pool.getconn()
-        try:
-            with conn.cursor(cursor_factory=RealDictCursor) as cur:
-                cur.execute(
-                    """
-                    SELECT phone, email, user_id, name, password_hash, preferred_language, crop_type, crop_mode, farm_profile, created_at
-                    FROM public.users
-                    WHERE LOWER(phone) = %s OR LOWER(COALESCE(email, '')) = %s
-                    LIMIT 1;
-                    """,
-                    (identifier, identifier),
-                )
-                row = cur.fetchone()
-                if row:
-                    return _format_row(dict(row))
-        finally:
-            pool.putconn(conn)
-    except Exception:
-        # Fallback to Supabase client
-        try:
-            client = _get_supabase_client()
-            res = client.table("users").select("*").or_(f"phone.eq.{identifier},email.eq.{identifier}").limit(1).execute()
-            if res.data and len(res.data) > 0:
-                return _format_row(res.data[0])
-        except Exception:
-            pass
-    return None
+    digits = "" if "@" in identifier else re.sub(r"\D", "", identifier)[-10:]
+    with _cursor() as cur:
+        # Older accounts may have +91 or 0 in front of the number. An exact match wins.
+        cur.execute(
+            r"""
+            SELECT phone, email, user_id, name, password_hash, preferred_language, crop_type, crop_mode, farm_profile, created_at
+            FROM public.users
+            WHERE LOWER(phone) = %s OR LOWER(COALESCE(email, '')) = %s
+                OR (LENGTH(%s) = 10 AND RIGHT(REGEXP_REPLACE(phone, '\D', '', 'g'), 10) = %s)
+            ORDER BY (LOWER(phone) = %s) DESC, created_at
+            LIMIT 1;
+            """,
+            (identifier, identifier, digits, digits, identifier),
+        )
+        row = cur.fetchone()
+    return _format_row(dict(row)) if row else None
 
 
 def create_user(
@@ -107,38 +115,13 @@ def create_user(
         "created_at": int(time.time()),
     }
 
-    try:
-        pool = _get_pool()
-        conn = pool.getconn()
-        try:
-            with conn.cursor() as cur:
-                cur.execute(
-                    """
-                    INSERT INTO public.users (phone, email, user_id, name, password_hash, preferred_language, crop_type, crop_mode, farm_profile, created_at)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
-                    """,
-                    (
-                        user["phone"],
-                        user["email"],
-                        user["user_id"],
-                        user["name"],
-                        user["password_hash"],
-                        user["preferred_language"],
-                        user["crop_type"],
-                        user["crop_mode"],
-                        json.dumps(user["farm_profile"]),
-                        user["created_at"],
-                    ),
-                )
-            conn.commit()
-            return user
-        finally:
-            pool.putconn(conn)
-    except Exception:
-        # Fallback to Supabase client
-        client = _get_supabase_client()
-        client.table("users").insert(user).execute()
-        return user
+    columns = list(user)
+    with _cursor() as cur:
+        cur.execute(
+            f"INSERT INTO public.users ({', '.join(columns)}) VALUES ({', '.join(['%s'] * len(columns))});",
+            [json.dumps(user[c]) if c == "farm_profile" else user[c] for c in columns],
+        )
+    return user
 
 
 def update_user(identifier: str, updates: dict) -> Optional[dict]:
@@ -160,43 +143,19 @@ def update_user(identifier: str, updates: dict) -> Optional[dict]:
     if not filtered:
         return get_user(identifier)
 
-    try:
-        pool = _get_pool()
-        conn = pool.getconn()
-        try:
-            set_clauses = []
-            values = []
-            for k, v in filtered.items():
-                set_clauses.append(f"{k} = %s")
-                if k == "farm_profile" and isinstance(v, dict):
-                    values.append(json.dumps(v))
-                else:
-                    values.append(v)
-            values.extend([identifier, identifier])
-
-            sql = f"""
-                UPDATE public.users SET {', '.join(set_clauses)}
-                WHERE LOWER(phone) = %s OR LOWER(COALESCE(email, '')) = %s
-                RETURNING phone, email, user_id, name, password_hash, preferred_language, crop_type, crop_mode, farm_profile, created_at;
-            """
-            with conn.cursor(cursor_factory=RealDictCursor) as cur:
-                cur.execute(sql, tuple(values))
-                row = cur.fetchone()
-            conn.commit()
-            if row:
-                return _format_row(dict(row))
-        finally:
-            pool.putconn(conn)
-    except Exception:
-        try:
-            client = _get_supabase_client()
-            res = client.table("users").update(filtered).or_(f"phone.eq.{identifier},email.eq.{identifier}").execute()
-            if res.data and len(res.data) > 0:
-                return _format_row(res.data[0])
-        except Exception:
-            pass
-
-    return get_user(identifier)
+    names = list(filtered)  # only names from allowed_keys reach the SQL
+    values = [json.dumps(filtered[n]) if isinstance(filtered[n], dict) else filtered[n] for n in names]
+    with _cursor() as cur:
+        cur.execute(
+            f"""
+            UPDATE public.users SET {', '.join(f'{n} = %s' for n in names)}
+            WHERE LOWER(phone) = %s OR LOWER(COALESCE(email, '')) = %s
+            RETURNING phone, email, user_id, name, password_hash, preferred_language, crop_type, crop_mode, farm_profile, created_at;
+            """,
+            [*values, identifier, identifier],
+        )
+        row = cur.fetchone()
+    return _format_row(dict(row)) if row else None
 
 
 def phone_exists(phone: str) -> bool:

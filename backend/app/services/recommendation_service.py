@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional
 from app.models.schemas import DiseaseGuidance, RegionalResource
-from app.services.llm_service import llm_service
+from app.services.knowledge_terms import restricted_in
 
 _RECOMMENDATIONS_PATH = Path(__file__).resolve().parent.parent / "data" / "disease_recommendations.json"
 
@@ -18,7 +18,29 @@ def _load_recommendations() -> Dict[str, dict]:
     return DISEASE_DB
 
 
-DISEASE_DB: Dict[str, dict] = _load_recommendations()
+_DOSE = re.compile(r"\s*(?:@|\bat\b)?\s*\(?\b\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?\s*(?:ml|g|gm|kg|ppm|litres?|l)\b(?:\s*/\s*\w+)*(?:\s+(?:of\s+)?water)?\)?", re.I)
+ASK_FOR_DOSE = " (ask your agriculture officer for the dose)"
+
+
+def without_unsourced_doses(lines: List[str]) -> List[str]:
+    """These lines have no source, so the amounts are not shown. A line naming a restricted product is dropped."""
+    shown = []
+    for line in lines:
+        if restricted_in(line):
+            continue
+        plain = _DOSE.sub("", re.sub(r"\s*\([^()]*\d\s*(?:ml|g|gm|kg|ppm|l)\b[^()]*\)", "", line, flags=re.I))
+        shown.append(plain if plain == line else plain.rstrip(" .") + ASK_FOR_DOSE + ".")
+    return shown
+
+
+def _safe(item: dict) -> dict:
+    lists = ("treatments", "organic_controls", "preventions")
+    safe = {**item, **{k: without_unsourced_doses(item[k]) for k in lists if k in item}}
+    safe["treatments"] = safe["treatments"] or ["Ask your agriculture officer or KVK which treatment is approved for this crop."]
+    return safe
+
+
+DISEASE_DB: Dict[str, dict] = {key: _safe(item) for key, item in _load_recommendations().items()}
 
 
 def _normalize_id(raw_label: str) -> str:
@@ -46,48 +68,15 @@ class RecommendationService:
     """Retrieves verified guidance, safe pesticide guardrails, and regional resources."""
 
     def get_guidance(self, raw_label: str) -> Optional[DiseaseGuidance]:
+        """Written guidance when we have it, otherwise general steps with no product or dose.
+        An AI model is never asked for treatments: it would make up doses."""
         norm = _normalize_id(raw_label)
         if norm in DISEASE_DB:
             return DiseaseGuidance(**DISEASE_DB[norm])
 
-        for key in DISEASE_DB:
-            if key in norm or norm in key:
-                llm_data = llm_service.generate_disease_guidance(crop, disease)
-        if llm_data:
-            return DiseaseGuidance(
-                disease_id=norm,
-                name=f"{crop} — {disease}",
-                crop=crop,
-                severity="Moderate-High",
-                symptoms=llm_data.get("symptoms") or [f"Visible {disease.lower()} symptoms on {crop.lower()}."],
-                causes=llm_data.get("causes") or [f"Pathogen or stress associated with {disease.lower()}."],
-                organic_controls=llm_data.get("organic_controls") or ["Remove heavily infected leaves."],
-                treatments=llm_data.get("treatments") or ["Consult local KVK for verified dosage."],
-                do_not_do=llm_data.get("do_not_do") or ["Do NOT mix unverified chemicals."],
-                preventions=llm_data.get("preventions") or ["Use certified disease-free seeds."],
-            )
-
-        return DiseaseGuidance(**DISEASE_DB[key])
-
         crop, disease = _format_crop_and_disease(raw_label)
-        is_healthy = "healthy" in norm
-        if is_healthy:
-            llm_data = llm_service.generate_disease_guidance(crop, disease)
-        if llm_data:
+        if "healthy" in norm.split("_"):
             return DiseaseGuidance(
-                disease_id=norm,
-                name=f"{crop} — {disease}",
-                crop=crop,
-                severity="Moderate-High",
-                symptoms=llm_data.get("symptoms") or [f"Visible {disease.lower()} symptoms on {crop.lower()}."],
-                causes=llm_data.get("causes") or [f"Pathogen or stress associated with {disease.lower()}."],
-                organic_controls=llm_data.get("organic_controls") or ["Remove heavily infected leaves."],
-                treatments=llm_data.get("treatments") or ["Consult local KVK for verified dosage."],
-                do_not_do=llm_data.get("do_not_do") or ["Do NOT mix unverified chemicals."],
-                preventions=llm_data.get("preventions") or ["Use certified disease-free seeds."],
-            )
-
-        return DiseaseGuidance(
                 disease_id=norm,
                 name=f"Healthy {crop} Leaf",
                 crop=crop,
@@ -103,35 +92,10 @@ class RecommendationService:
                 ],
             )
 
-        llm_data = llm_service.generate_disease_guidance(crop, disease)
-        if llm_data:
-            return DiseaseGuidance(
-                disease_id=norm,
-                name=f"{crop} — {disease}",
-                crop=crop,
-                severity="Moderate-High",
-                symptoms=llm_data.get("symptoms") or [f"Visible {disease.lower()} symptoms on {crop.lower()}."],
-                causes=llm_data.get("causes") or [f"Pathogen or stress associated with {disease.lower()}."],
-                organic_controls=llm_data.get("organic_controls") or ["Remove heavily infected leaves."],
-                treatments=llm_data.get("treatments") or ["Consult local KVK for verified dosage."],
-                do_not_do=llm_data.get("do_not_do") or ["Do NOT mix unverified chemicals."],
-                preventions=llm_data.get("preventions") or ["Use certified disease-free seeds."],
-            )
-
-        llm_data = llm_service.generate_disease_guidance(crop, disease)
-        if llm_data:
-            return DiseaseGuidance(
-                disease_id=norm,
-                name=f"{crop} — {disease}",
-                crop=crop,
-                severity="Moderate-High",
-                symptoms=llm_data.get("symptoms") or [f"Visible {disease.lower()} symptoms on {crop.lower()}."],
-                causes=llm_data.get("causes") or [f"Pathogen or stress associated with {disease.lower()}."],
-                organic_controls=llm_data.get("organic_controls") or ["Remove heavily infected leaves."],
-                treatments=llm_data.get("treatments") or ["Consult local KVK for verified dosage."],
-                do_not_do=llm_data.get("do_not_do") or ["Do NOT mix unverified chemicals."],
-                preventions=llm_data.get("preventions") or ["Use certified disease-free seeds."],
-            )
+        # The same disease under a slightly different name, but never another crop's advice.
+        for key, item in DISEASE_DB.items():
+            if item["crop"] == crop and f"_{key}_" in f"_{norm}_":
+                return DiseaseGuidance(**item)
 
         return DiseaseGuidance(
             disease_id=norm,
@@ -148,7 +112,7 @@ class RecommendationService:
             ],
             organic_controls=[
                 "Prune and destroy heavily infected lower leaves away from the field.",
-                "Try neem oil (1500 ppm @ 3 mL/L) or Trichoderma/Pseudomonas bio-control in early stages.",
+                "Ask your agriculture officer which bio-control suits this crop and stage.",
             ],
             treatments=[
                 f"Consult local Krishi Vigyan Kendra (KVK) for crop-safe {disease.lower()} dosage before chemical spraying.",

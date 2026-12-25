@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { registerFarmer } from "../api";
-import { CROP_PRESETS, DISTRICT_PRESETS, UI_STRINGS } from "../constants";
+import { registerFarmer, saveMyProfile, searchPlaces } from "../api";
+import FieldHealthPanel from "./FieldHealthPanel";
+import { useAuth } from "../context/AuthContext";
+import { CROP_PRESETS, DISTRICT_PRESETS, INDIA_CENTER, INDIAN_STATES, UI_STRINGS, farmCenter } from "../constants";
 
 function computeAcres(points) {
   if (points.length < 3) return null;
@@ -40,6 +42,8 @@ export default function FarmSatellitePage({
   const selectingRef = useRef(false);
   const watchIdRef = useRef(null);
   const [searchCity, setSearchCity] = useState("");
+  const [searchState, setSearchState] = useState("");
+  const [placeChoices, setPlaceChoices] = useState([]);
   const [searching, setSearching] = useState(false);
   const [geoStatus, setGeoStatus] = useState("");
 
@@ -52,9 +56,11 @@ export default function FarmSatellitePage({
   const [acreage, setAcreage] = useState(farmProfile.acreage || farmProfile.acres || 1);
   const [sowingDate, setSowingDate] = useState(farmProfile.sowing_date || "");
   const [center, setCenter] = useState({
-    lat: Number(farmProfile.center_lat ?? farmProfile.lat ?? 20.5937),
-    lon: Number(farmProfile.center_lon ?? farmProfile.lon ?? 78.9629),
+    lat: Number(farmProfile.center_lat ?? farmProfile.lat ?? INDIA_CENTER.lat),
+    lon: Number(farmProfile.center_lon ?? farmProfile.lon ?? INDIA_CENTER.lon),
   });
+  const { token, updateProfile } = useAuth();
+  const placeRef = useRef(center); // the place the location name belongs to
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState("");
 
@@ -89,6 +95,11 @@ export default function FarmSatellitePage({
         return next;
       });
       setCenter(pt);
+      // A field marked far from the named place must not keep that name.
+      if (map.distance([pt.lat, pt.lon], [placeRef.current.lat, placeRef.current.lon]) > 25000) {
+        placeRef.current = pt;
+        setLocation(`${pt.lat.toFixed(4)}, ${pt.lon.toFixed(4)}`);
+      }
     });
 
     return () => {
@@ -189,12 +200,21 @@ export default function FarmSatellitePage({
   }, [boundary, center, location]);
 
   const navigateMap = (lat, lon, label, zoom = 14) => {
+    placeRef.current = { lat, lon };
     setCenter({ lat, lon });
     setLocation(label);
     setBoundary([]);
+    setPlaceChoices([]);
     if (mapInstanceRef.current) {
-      mapInstanceRef.current.flyTo([lat, lon], zoom, { duration: 0.9 });
+      // Jump, not fly: an interrupted flight would leave the map at a different place than the label.
+      mapInstanceRef.current.setView([lat, lon], zoom, { animate: false });
     }
+  };
+
+  const choosePlace = (place) => {
+    const label = [place.name, place.admin1].filter(Boolean).join(", ");
+    navigateMap(place.latitude, place.longitude, label, 14);
+    setGeoStatus(`Showing ${label}`);
   };
 
   const handleCitySearch = async (e) => {
@@ -203,21 +223,18 @@ export default function FarmSatellitePage({
     if (!q) return;
     setSearching(true);
     setGeoStatus("");
+    setPlaceChoices([]);
     try {
-      const res = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`
-      );
-      const data = await res.json();
-      const hit = data?.results?.[0];
-      if (!hit) {
-        setGeoStatus(`Could not find "${q}". Try another city or village name.`);
-        return;
+      const places = await searchPlaces(q, searchState);
+      if (places.length === 0) {
+        setGeoStatus(`Could not find "${q}"${searchState ? ` in ${searchState}` : ""}. Try a nearby town, or tap your field on the map.`);
+      } else if (places.length === 1) {
+        choosePlace(places[0]);
+      } else {
+        setPlaceChoices(places);
       }
-      const label = [hit.name, hit.admin1, hit.country].filter(Boolean).slice(0, 2).join(", ");
-      navigateMap(hit.latitude, hit.longitude, label, 14);
-      setGeoStatus(`Navigated to ${label}`);
     } catch {
-      setGeoStatus("City search failed. Check your internet connection.");
+      setGeoStatus("Place search failed. Check your internet connection.");
     } finally {
       setSearching(false);
     }
@@ -298,9 +315,25 @@ export default function FarmSatellitePage({
 
   const handleSaveFarm = async (e) => {
     e.preventDefault();
+    if (farmCenter(center.lat, center.lon).center_lat === null) {
+      setSaveMsg("Please set your field location first: use GPS, search, or draw your field on the map.");
+      return;
+    }
     setSaving(true);
     setSaveMsg("");
     try {
+      // Also keep it on the farmer's own account, so the chat and other pages have the field.
+      if (token) {
+        const me = await saveMyProfile({
+          name, crop_type: crop,
+          farm_profile: {
+            location, variety, acreage: Number(acreage), sowing_date: sowingDate,
+            crop,   // the server works out the growth stage from the sowing date
+            center_lat: center.lat, center_lon: center.lon, boundary_coords: boundary,
+          },
+        }, token).catch(() => null);
+        if (me) updateProfile(me);
+      }
       const profile = await registerFarmer({
         name,
         phone,
@@ -363,15 +396,28 @@ export default function FarmSatellitePage({
 
         <div className="map-toolbar">
           <form onSubmit={handleCitySearch} className="input-row" style={{ flex: 1 }}>
+            <select
+              value={searchState}
+              onChange={(e) => {
+                setSearchState(e.target.value);
+                setPlaceChoices([]);
+              }}
+              aria-label="State"
+            >
+              <option value="">All India</option>
+              {INDIAN_STATES.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
             <input
               type="search"
               value={searchCity}
               onChange={(e) => setSearchCity(e.target.value)}
-              placeholder="Search city or village (e.g., Vijayawada, Tirupati, Nagpur)..."
+              placeholder="Search town or village (e.g., Tekkali)..."
               aria-label="Search city or village"
             />
             <button type="submit" className="primary-btn" disabled={searching}>
-              {searching ? "Finding..." : "Go to City"}
+              {searching ? "Finding..." : "Find Place"}
             </button>
           </form>
 
@@ -432,13 +478,23 @@ export default function FarmSatellitePage({
           ))}
         </div>
 
+        {placeChoices.length ? (
+          <div className="place-choices" role="group" aria-label="Choose your place">
+            <strong>Which one is yours?</strong>
+            {placeChoices.map((p) => (
+              <button key={p.id} type="button" className="chip-btn" onClick={() => choosePlace(p)}>
+                {[p.name, p.admin3 !== p.name && p.admin3, p.admin2, p.admin1].filter(Boolean).join(", ")}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         {geoStatus ? <p className="muted" style={{ marginBottom: "8px" }}>{geoStatus}</p> : null}
 
-        <div
-          ref={mapRef}
-          className={`leaflet-map-box ${largeMap ? "satellite-xlarge" : "satellite-tall"} ${selectingPoints ? "selecting-cursor" : ""}`}
-          aria-label="Satellite Field Selector Map"
-        />
+        {/* Leaflet adds its own classes to the inner box, so the changing classes stay on the outer one. */}
+        <div className={`leaflet-map-box ${largeMap ? "satellite-xlarge" : "satellite-tall"} ${selectingPoints ? "selecting-cursor" : ""}`}>
+          <div ref={mapRef} className="leaflet-map-inner" aria-label="Satellite Field Selector Map" />
+        </div>
 
         <div className="map-stats-bar">
           <span>Location: <strong>{location}</strong></span>
@@ -447,6 +503,13 @@ export default function FarmSatellitePage({
           <span>GPS: <code>{center.lat.toFixed(4)}, {center.lon.toFixed(4)}</code></span>
         </div>
       </section>
+
+      <FieldHealthPanel
+        center={center}
+        boundary={boundary}
+        location={location}
+        hasPlace={farmCenter(center.lat, center.lon).center_lat !== null}
+      />
 
       <section className="panel-card">
         <h3>Farmer &amp; Crop Details</h3>
@@ -494,13 +557,17 @@ export default function FarmSatellitePage({
               />
             </div>
             <div className="field">
-              <label htmlFor="farm-sowing">Sowing Date</label>
+              <label htmlFor="farm-sowing">{strings.farmPage.sowingDate}</label>
               <input
                 id="farm-sowing"
                 type="date"
+                max={new Date().toISOString().slice(0, 10)}
                 value={sowingDate}
                 onChange={(e) => setSowingDate(e.target.value)}
               />
+              {sowingDate ? null : (
+<p className="muted">{strings.farmPage.sowingDateNeeded}</p>
+              )}
             </div>
           </div>
 

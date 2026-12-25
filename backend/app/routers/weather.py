@@ -14,22 +14,15 @@ OUTBREAKS_FILE = DATA_DIR / "outbreaks.json"
 
 def _load_outbreaks() -> list:
     if not OUTBREAKS_FILE.exists():
-        return [
-            {
-                "signal_id": "demo-01",
-                "location": "Tenali, Guntur",
-                "crop": "Paddy (Rice)",
-                "symptom_summary": "Yellowing leaf margins reported in 3 nearby plots",
-                "severity": "High",
-                "reported_at": datetime.now(timezone.utc).isoformat(),
-            }
-        ]
-    return json.loads(OUTBREAKS_FILE.read_text(encoding="utf-8"))
+        return []
+    items = json.loads(OUTBREAKS_FILE.read_text(encoding="utf-8"))
+    # Older versions saved a made-up sample report. Never show it as real.
+    return [o for o in items if o.get("signal_id") != "demo-01"]
 
 
 @router.get("/alerts", response_model=WeatherAlert)
 def get_weather_alerts(
-    location: str = Query("Guntur, Andhra Pradesh"),
+    location: Optional[str] = Query(None),
     lat: Optional[float] = Query(None, ge=-90.0, le=90.0),
     lon: Optional[float] = Query(None, ge=-180.0, le=180.0),
     crop: str = Query("Paddy (Rice)"),
@@ -42,7 +35,7 @@ def get_weather_alerts(
 
 @router.get("/forecasting")
 def get_weather_and_climate_forecasting(
-    location: str = Query("Guntur, Andhra Pradesh"),
+    location: Optional[str] = Query(None),
     lat: Optional[float] = Query(None, ge=-90.0, le=90.0),
     lon: Optional[float] = Query(None, ge=-180.0, le=180.0),
     crop: str = Query("Paddy (Rice)"),
