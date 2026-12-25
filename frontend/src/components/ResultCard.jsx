@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { LANGUAGES } from "../constants";
 
 const SEVERITY_CLASS = {
@@ -11,6 +12,7 @@ const SEVERITY_CLASS = {
 };
 
 export default function ResultCard({ result }) {
+  const { t } = useTranslation();
   const [speaking, setSpeaking] = useState(false);
 
   if (!result) return null;
@@ -38,35 +40,35 @@ export default function ResultCard({ result }) {
         <div>
           <div className="badge-row">
             <span className={`sev-badge ${SEVERITY_CLASS[result.severity] || "sev-mod"}`}>
-              Severity: {result.severity}
+              {t("result.severity", "Severity")}: {result.severity}
             </span>
             <span className="meta-pill">
-              Confidence: {(result.confidence * 100).toFixed(0)}%
+              {t("result.confidence", "Confidence")}: {(result.confidence * 100).toFixed(0)}%
             </span>
             <span className="meta-pill">{result.model_mode}</span>
           </div>
           <h2>{result.disease_name}</h2>
-          <p className="crop-sub">Crop: {result.guidance.crop}</p>
+          <p className="crop-sub">{t("result.crop", "Crop")}: {result.guidance.crop}</p>
         </div>
 
         <button type="button" className="voice-btn" onClick={toggleSpeech}>
-          {speaking ? "Stop Audio" : "Listen in Native Language"}
+          {speaking ? t("result.stopAudio", "Stop Audio") : t("result.listen", "Listen in your language")}
         </button>
       </div>
 
       {result.low_confidence ? (
         <div className="warn-banner" role="status">
-          Moderate/low confidence prediction. Please retake a clear photo or verify with a local agricultural officer (KVK).
+          {t("result.lowConfidence", "Confidence in this result is low. Please retake a clear photo, or confirm with your local agricultural officer (KVK).")}
         </div>
       ) : null}
 
       <div className="speech-summary-card">
-        <strong>Voice Summary:</strong> {result.speech_summary}
+        <strong>{t("result.voiceSummary", "Voice Summary")}:</strong> {result.speech_summary}
       </div>
 
       <div className="guidance-grid">
         <div className="guidance-box">
-          <h3>Symptoms</h3>
+          <h3>{t("result.symptoms", "Symptoms")}</h3>
           <ul>
             {result.guidance.symptoms.map((s, idx) => (
               <li key={idx}>{s}</li>
@@ -74,7 +76,7 @@ export default function ResultCard({ result }) {
           </ul>
         </div>
         <div className="guidance-box">
-          <h3>Possible Causes</h3>
+          <h3>{t("result.causes", "Possible Causes")}</h3>
           <ul>
             {result.guidance.causes.map((c, idx) => (
               <li key={idx}>{c}</li>
@@ -82,15 +84,15 @@ export default function ResultCard({ result }) {
           </ul>
         </div>
         <div className="guidance-box">
-          <h3>Recommended Treatments</h3>
+          <h3>{t("result.treatments", "Recommended Treatments")}</h3>
           <ul>
-            {result.guidance.treatments.map((t, idx) => (
-              <li key={idx}>{t}</li>
+            {result.guidance.treatments.map((item, idx) => (
+              <li key={idx}>{item}</li>
             ))}
           </ul>
         </div>
         <div className="guidance-box">
-          <h3>Preventive Measures</h3>
+          <h3>{t("result.preventions", "Preventive Measures")}</h3>
           <ul>
             {result.guidance.preventions.map((p, idx) => (
               <li key={idx}>{p}</li>

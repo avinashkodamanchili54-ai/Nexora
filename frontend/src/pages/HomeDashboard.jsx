@@ -3,15 +3,15 @@ import { useAuth } from "../context/AuthContext";
 import { useAlerts } from "../context/AlertsContext";
 
 const TILES = [
-  { id: "scanner", icon: "📸", key: "scan", color: "tile-green" },
-  { id: "radar",   icon: "📡", key: "radar", color: "tile-blue" },
-  { id: "assistant", icon: "💬", key: "chat", color: "tile-teal" },
-  { id: "history", icon: "📋", key: "history", color: "tile-amber" },
-  { id: "__alerts__", icon: "🌦️", key: "weather", color: "tile-sky" },
-  { id: "diseases", icon: "🔬", key: "library", color: "tile-purple" },
+  { id: "scanner", icon: "📸", color: "tile-green" },
+  { id: "farm", icon: "🗺️", color: "tile-teal" },
+  { id: "radar", icon: "🌦️", color: "tile-sky" },
+  { id: "mycases", icon: "👩‍🌾", color: "tile-blue" },
+  { id: "history", icon: "📋", color: "tile-amber" },
+  { id: "__alerts__", icon: "🔔", color: "tile-purple" },
 ];
 
-export default function HomeDashboard({ onNavigate, onOpenAlerts }) {
+export default function HomeDashboard({ weather, onNavigate, onOpenAlerts }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { unreadCount } = useAlerts();
@@ -37,15 +37,21 @@ export default function HomeDashboard({ onNavigate, onOpenAlerts }) {
           </div>
         </div>
         <div className="dashboard-meta">
+          {weather?.available && <span className="crop-badge">🌤️ {weather.temperature_c}°C · 💧 {weather.humidity_percent}%</span>}
           <span className="crop-badge">{user?.crop_type || "Paddy (Rice)"}</span>
           {farm.growth_stage && <span className="stage-badge">{farm.growth_stage}</span>}
           {unreadCount > 0 && (
             <button className="alert-banner-btn" onClick={onOpenAlerts} aria-label={`${unreadCount} alerts`}>
-              🔔 {unreadCount} {unreadCount === 1 ? "Alert" : "Alerts"}
+              🔔 {unreadCount} {t("nav.alerts")}
             </button>
           )}
         </div>
       </div>
+
+      <button type="button" className="ask-sakhi" onClick={() => onNavigate("assistant")}>
+        <span aria-hidden="true">🎤</span>
+        <span><strong>{t("chat.homeTitle")}</strong><small>{t("chat.homeText")}</small></span>
+      </button>
 
       {/* Quick-action tiles */}
       <div className="tiles-grid" role="list">
@@ -58,7 +64,7 @@ export default function HomeDashboard({ onNavigate, onOpenAlerts }) {
             onClick={() => handleTile(tile.id)}
           >
             <span className="tile-icon" aria-hidden="true">{tile.icon}</span>
-            <span className="tile-label">{t(`home.${tile.key}`)}</span>
+            <span className="tile-label">{tile.id === "__alerts__" ? t("nav.alerts") : t(`tabs.${tile.id}`)}</span>
             {tile.id === "__alerts__" && unreadCount > 0 && (
               <span className="tile-badge">{unreadCount}</span>
             )}

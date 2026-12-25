@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import FarmSatellitePage from "../components/FarmSatellitePage";
-import { API_BASE, LANGUAGES, CROP_PRESETS } from "../constants";
+import { API_BASE, LANGUAGES, CROP_PRESETS, INDIA_CENTER, farmCenter } from "../constants";
 import { useAuth } from "../context/AuthContext";
 import i18n from "../i18n";
 
@@ -24,8 +24,8 @@ export default function ProfilePage({ onNavigate }) {
   const [saved, setSaved] = useState(false);
   const [locLoading, setLocLoading] = useState(false);
   const [mapCenter, setMapCenter] = useState({
-    lat: user?.farm_profile?.center_lat || 20.5937,
-    lon: user?.farm_profile?.center_lon || 78.9629,
+    lat: user?.farm_profile?.center_lat || INDIA_CENTER.lat,
+    lon: user?.farm_profile?.center_lon || INDIA_CENTER.lon,
   });
   const mapRef = useRef(null);
   const leafletMapRef = useRef(null);
@@ -126,8 +126,7 @@ export default function ProfilePage({ onNavigate }) {
       acreage: parseFloat(acreage) || null,
       variety,
       sowing_date: sowingDate,
-      center_lat: mapCenter.lat,
-      center_lon: mapCenter.lon,
+      ...farmCenter(mapCenter.lat, mapCenter.lon),
     };
     try {
       const res = await fetch(`${API_BASE}/api/auth/update-profile`, {
@@ -181,25 +180,11 @@ export default function ProfilePage({ onNavigate }) {
               <select id="p-crop" name="crop_type" value={form.crop_type} onChange={handleChange}>
                 {CROP_PRESETS.map((c) => (
                   <option key={c.value} value={c.value}>
-                    {c.icon || "🌱"} {c.label} ({c.mode === "paddy" ? "Paddy Model" : "PlantVillage Multi-Crop"})
+                    {c.icon || "🌱"} {c.label}
                   </option>
                 ))}
               </select>
             </div>
-          </div>
-          <div style={{
-            marginTop: "12px",
-            padding: "8px 12px",
-            borderRadius: "8px",
-            background: form.crop_mode === "paddy" ? "#f0fdf4" : "#eff6ff",
-            border: `1px solid ${form.crop_mode === "paddy" ? "#86efac" : "#bfdbfe"}`,
-            fontSize: "0.8125rem",
-            color: form.crop_mode === "paddy" ? "#166534" : "#1e40af"
-          }}>
-            <strong>🧠 Conditional Probability Diagnosis:</strong>{" "}
-            {form.crop_mode === "paddy"
-              ? "Paddy Doctor Specialist engages 10 rice conditions with P(Disease | Paddy)."
-              : `PlantVillage 38-class AI evaluates P(Disease | ${form.crop_type}) specifically across ${form.crop_type} diseases.`}
           </div>
         </section>
 
@@ -219,6 +204,23 @@ export default function ProfilePage({ onNavigate }) {
           </div>
           <div className="map-container" ref={mapRef} aria-label="Farm location map" />
           <p className="map-hint">Click on the map or drag the pin to set your exact farm location.</p>
+        </section>
+
+        {/* What the farmer says about the land. It is not checked with land records. */}
+        <section className="profile-section">
+          <h3>{t("land.title")}</h3>
+          <p className="muted">{t("land.note")}</p>
+          <div className="form-row">
+            {["district", "mandal", "village", "survey_number", "subdivision"].map((field) => (
+              <div className="form-group" key={field}>
+                <label htmlFor={`p-${field}`}>{t(`land.${field}`)}</label>
+                <input id={`p-${field}`} maxLength={60} value={form.farm_profile?.land?.[field] || ""} onChange={(e) => {
+                  const { value } = e.target;
+                  setForm((f) => ({ ...f, farm_profile: { ...f.farm_profile, land: { ...f.farm_profile?.land, [field]: value } } }));
+                }} />
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Farm details section */}
@@ -271,8 +273,10 @@ export default function ProfilePage({ onNavigate }) {
             const farm_profile = {
               ...(form.farm_profile || {}),
               ...updatedFarm,
-              center_lat: updatedFarm.lat ?? mapCenter.lat,
-              center_lon: updatedFarm.lon ?? mapCenter.lon,
+              ...farmCenter(
+                updatedFarm.center_lat ?? updatedFarm.lat ?? mapCenter.lat,
+                updatedFarm.center_lon ?? updatedFarm.lon ?? mapCenter.lon,
+              ),
               acreage: updatedFarm.acres ?? (parseFloat(acreage) || null),
             };
             const res = await fetch(`${API_BASE}/api/auth/update-profile`, {

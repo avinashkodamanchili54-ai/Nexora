@@ -21,20 +21,25 @@ class FarmerRegisterRequest(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
     phone: str = Field(..., min_length=8, max_length=15)
     preferred_language: str = "te"
-    location: str = "Guntur, Andhra Pradesh"
+    location: str = ""
     crop: str = "Paddy (Rice)"
     variety: str = "BPT 5204 (Samba Mahsuri)"
     acreage: float = Field(2.5, ge=0.1, le=10000.0)
-    sowing_date: str = "2026-10-15"
-    center_lat: float = 16.3067
-    center_lon: float = 80.4365
+    sowing_date: str = ""   # empty means the farmer has not given it; never invent one
+    center_lat: Optional[float] = None
+    center_lon: Optional[float] = None
     boundary_coords: List[LatLonPoint] = Field(default_factory=list)
+    daily_check: bool = False   # the farmer agreed to a daily satellite check of this field
 
 
 class FarmerProfile(FarmerRegisterRequest):
     farmer_id: str
-    days_after_sowing: int
+    days_after_sowing: Optional[int]   # None when the sowing date is not known
     growth_stage: str
+    # What the farmer said about the paperwork, and the acres only when they were given.
+    village: str = ""
+    survey_number: str = ""
+    saved_acres: Optional[float] = None
 
 
 class ImageQualityReport(BaseModel):
@@ -46,6 +51,10 @@ class ImageQualityReport(BaseModel):
     foliage_ratio: float = 1.0
     warnings: List[str]
     resolution: str
+    # Set when the photo cannot be diagnosed at all: "too_small", "blurry", "not_leaf" or "not_crop".
+    # None means the photo passed the capture checks. Only the reason is stored; the
+    # farmer-facing wording is chosen in the frontend so it can be translated.
+    block_reason: Optional[str] = None
 
 
 class DiseaseGuidance(BaseModel):
@@ -125,7 +134,7 @@ class InvestigationRefineRequest(BaseModel):
     confidence: float = Field(..., ge=0.0, le=1.0)
     crop: str = "Paddy (Rice)"
     growth_stage: str = "Vegetative"
-    humidity_percent: int = Field(75, ge=0, le=100)
+    humidity_percent: Optional[int] = Field(None, ge=0, le=100)
     language: str = "en"
     answers: Dict[str, str] = Field(default_factory=dict)
 
@@ -150,37 +159,31 @@ class ExpertVerifyRequest(BaseModel):
     follow_up_note: Optional[str] = None
 
 
-class ThreatRiskItem(BaseModel):
-    threat: str
-    risk_level: str
-    probability_percent: int
-    trigger_reason: str
-    preventive_tip: str
-
-
 class SprayWindowDay(BaseModel):
     date: str
-    max_temp_c: float
-    rain_mm: float
-    wind_kmh: float
-    status: str  # Safe | Caution | Avoid
+    max_temp_c: Optional[float] = None
+    rain_mm: Optional[float] = None
+    wind_kmh: Optional[float] = None
+    status: str  # Safe | Caution | Avoid | Unknown
     reason: str
 
 
 class WeatherAlert(BaseModel):
-    location: str
-    lat: float
-    lon: float
-    source: str
-    risk_level: str
-    humidity_percent: int
-    temperature_c: float
-    precipitation_mm: float
-    wind_kmh: float
-    advisory: str
-    recommended_action: str
-    inspection_reminder: str
-    threat_radar: List[ThreatRiskItem] = Field(default_factory=list)
+    """Measured weather only. When available is False, the numbers are None and message says why."""
+
+    available: bool
+    reason: Optional[str] = None  # location_unknown | weather_unavailable
+    message: Optional[str] = None
+    location: str = ""
+    lat: Optional[float] = None
+    lon: Optional[float] = None
+    source: Optional[str] = None
+    humidity_percent: Optional[int] = None
+    temperature_c: Optional[float] = None
+    precipitation_mm: Optional[float] = None
+    wind_kmh: Optional[float] = None
+    advisory: str = ""
+    recommended_action: str = ""
     spray_windows: List[SprayWindowDay] = Field(default_factory=list)
 
 
@@ -204,6 +207,10 @@ class AssistantChatRequest(BaseModel):
     growth_stage: str = "Vegetative"
     location: str = "Guntur"
     latest_diagnosis: Optional[str] = None
+    # Used only for questions about satellite images, and only after login.
+    lat: Optional[float] = Field(None, ge=-90, le=90)
+    lon: Optional[float] = Field(None, ge=-180, le=180)
+    boundary: List[LatLonPoint] = Field(default_factory=list, max_length=500)
 
 
 class AssistantChatResponse(BaseModel):
@@ -211,6 +218,7 @@ class AssistantChatResponse(BaseModel):
     language: str
     provider: str = "local-fallback"
     suggested_questions: List[str]
+    sources: List[str] = Field(default_factory=list)
 
 
 class TTSRequest(BaseModel):

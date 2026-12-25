@@ -1,18 +1,48 @@
 {
-    "rice": {
-        "accuracy": 0.7222222222222222,
-        "macro_f1": 0.7166666666666667
-    },
-    "plantdoc": {
-        "accuracy": 0.4322033898305085,
-        "macro_f1": 0.39783227792405146
-    },
-    "plantvillage": {
-        "accuracy": 0.9739034550355306,
-        "macro_f1": 0.9664989512373277
-    },
-    "paddy_doctor": {
-        "accuracy": 0.7271565495207668,
-        "macro_f1": 0.7178525155991055
+  "rice": {
+    "accuracy": 0.7222222222222222,
+    "macro_f1": 0.7166666666666667
+  },
+  "plantdoc": {
+    "accuracy": 0.4322033898305085,
+    "macro_f1": 0.39783227792405146
+  },
+  "plantvillage": {
+    "accuracy": 0.9739034550355306,
+    "macro_f1": 0.9664989512373277
+  },
+  "paddy_doctor": {
+    "accuracy": 0.7271565495207668,
+    "macro_f1": 0.7178525155991055
+  },
+  "paddy_doctor_v3": {
+    "accuracy": 0.9534883720930233,
+    "macro_f1": 0.947514395892191,
+    "photos": 602,
+    "note": "Test photos with no near-copy found in the training photos. On all 1562 test photos the accuracy is 0.9686, but about half show the same plant as a training photo.",
+    "found_for_each_disease": {
+      "bacterial_leaf_blight": "38 of 41",
+      "bacterial_leaf_streak": "13 of 13",
+      "bacterial_panicle_blight": "20 of 21",
+      "blast": "93 of 96",
+      "brown_spot": "45 of 51",
+      "dead_heart": "96 of 97",
+      "downy_mildew": "24 of 26",
+      "hispa": "53 of 63",
+      "normal": "128 of 129",
+      "tungro": "64 of 65"
     }
+  },
+  "other_crops_field": {
+    "accuracy": 0.588,
+    "photos": 177,
+    "note": "PlantVillage and PlantDoc models together, on PlantDoc field test photos, crop given. PlantVillage alone: 0.42. When 70% sure or more (45% of photos): 78% right.",
+    "macro_f1": 0.555
+  },
+  "other_crops_v4": {
+    "accuracy": 0.744,
+    "macro_f1": 0.725,
+    "photos": 215,
+    "note": "Krishi Sakhi v4 on PlantDoc test photos it never trained on, crop given. The two older models: 0.526 on the same photos. When 95% sure or more (68% of photos): 87% right. Potato: 9 of 21, never called sure."
+  }
 }

@@ -276,7 +276,7 @@ Nexora/
             ├── FarmRiskRadarPanel.jsx          # Leaflet Satellite Map + Farm Form + Risk Radar
             ├── SmartLeafScannerPanel.jsx       # SVG quality gauge + Leaf uploader
             ├── RootCausePanel.jsx              # Evidence comparison + Dynamic Q&A + Voice
-            ├── AssistantChatPanel.jsx          # Multilingual Gemini Text & Voice Assistant
+            ├── SakhiAgent.jsx                  # Krishi Sakhi: the voice, text and photo agent
             └── CropHistoryPanel.jsx            # Before/After comparison + Expert verification
 ```
 

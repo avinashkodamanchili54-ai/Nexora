@@ -1,0 +1,474 @@
+{
+ "WHAT_THIS_IS": "Test outlines on satellite-confirmed cropland. NOT farms, NOT farmer records.",
+ "NO_PLANTING_DATES": "Nobody knows when these were planted, so step 5 cannot be scored here.",
+ "fields": [
+  {
+   "id": "tekkali-1",
+   "place": "tekkali",
+   "asked_acres": 2.11,
+   "measured_acres": 1.76,
+   "corners": 6,
+   "readings": 15,
+   "boundary_coords": [
+    {
+     "lon": 84.281396,
+     "lat": 18.595804
+    },
+    {
+     "lon": 84.281156,
+     "lat": 18.596359
+    },
+    {
+     "lon": 84.280765,
+     "lat": 18.596279
+    },
+    {
+     "lon": 84.280347,
+     "lat": 18.595988
+    },
+    {
+     "lon": 84.280748,
+     "lat": 18.595549
+    },
+    {
+     "lon": 84.281327,
+     "lat": 18.595462
+    }
+   ]
+  },
+  {
+   "id": "tekkali-2",
+   "place": "tekkali",
+   "asked_acres": 1.54,
+   "measured_acres": 1.23,
+   "corners": 6,
+   "readings": 17,
+   "boundary_coords": [
+    {
+     "lon": 84.233886,
+     "lat": 18.547169
+    },
+    {
+     "lon": 84.233659,
+     "lat": 18.547489
+    },
+    {
+     "lon": 84.233273,
+     "lat": 18.547469
+    },
+    {
+     "lon": 84.23309,
+     "lat": 18.547177
+    },
+    {
+     "lon": 84.233102,
+     "lat": 18.546825
+    },
+    {
+     "lon": 84.233604,
+     "lat": 18.546782
+    }
+   ]
+  },
+  {
+   "id": "tekkali-3",
+   "place": "tekkali",
+   "asked_acres": 2.21,
+   "measured_acres": 2.06,
+   "corners": 5,
+   "readings": 17,
+   "boundary_coords": [
+    {
+     "lon": 84.232139,
+     "lat": 18.543542
+    },
+    {
+     "lon": 84.231771,
+     "lat": 18.544119
+    },
+    {
+     "lon": 84.231205,
+     "lat": 18.543728
+    },
+    {
+     "lon": 84.231007,
+     "lat": 18.543302
+    },
+    {
+     "lon": 84.231731,
+     "lat": 18.543002
+    }
+   ]
+  },
+  {
+   "id": "tekkali-4",
+   "place": "tekkali",
+   "asked_acres": 1.64,
+   "measured_acres": 1.27,
+   "corners": 5,
+   "readings": 15,
+   "boundary_coords": [
+    {
+     "lon": 84.26138,
+     "lat": 18.554061
+    },
+    {
+     "lon": 84.261115,
+     "lat": 18.554587
+    },
+    {
+     "lon": 84.260655,
+     "lat": 18.554452
+    },
+    {
+     "lon": 84.260647,
+     "lat": 18.553801
+    },
+    {
+     "lon": 84.261076,
+     "lat": 18.553785
+    }
+   ]
+  },
+  {
+   "id": "tekkali-5",
+   "place": "tekkali",
+   "asked_acres": 3.0,
+   "measured_acres": 2.21,
+   "corners": 5,
+   "readings": 14,
+   "boundary_coords": [
+    {
+     "lon": 84.287535,
+     "lat": 18.611053
+    },
+    {
+     "lon": 84.287069,
+     "lat": 18.611721
+    },
+    {
+     "lon": 84.286487,
+     "lat": 18.611641
+    },
+    {
+     "lon": 84.286525,
+     "lat": 18.6109
+    },
+    {
+     "lon": 84.287217,
+     "lat": 18.610669
+    }
+   ]
+  },
+  {
+   "id": "guntur-1",
+   "place": "guntur",
+   "asked_acres": 1.64,
+   "measured_acres": 1.42,
+   "corners": 7,
+   "readings": 17,
+   "boundary_coords": [
+    {
+     "lon": 80.551233,
+     "lat": 16.209902
+    },
+    {
+     "lon": 80.550997,
+     "lat": 16.210298
+    },
+    {
+     "lon": 80.550682,
+     "lat": 16.2104
+    },
+    {
+     "lon": 80.550522,
+     "lat": 16.210123
+    },
+    {
+     "lon": 80.550418,
+     "lat": 16.209637
+    },
+    {
+     "lon": 80.55069,
+     "lat": 16.2096
+    },
+    {
+     "lon": 80.551188,
+     "lat": 16.209575
+    }
+   ]
+  },
+  {
+   "id": "guntur-2",
+   "place": "guntur",
+   "asked_acres": 1.96,
+   "measured_acres": 1.63,
+   "corners": 5,
+   "readings": 14,
+   "boundary_coords": [
+    {
+     "lon": 80.646327,
+     "lat": 16.212336
+    },
+    {
+     "lon": 80.646085,
+     "lat": 16.212882
+    },
+    {
+     "lon": 80.645512,
+     "lat": 16.212698
+    },
+    {
+     "lon": 80.645547,
+     "lat": 16.212092
+    },
+    {
+     "lon": 80.646045,
+     "lat": 16.211904
+    }
+   ]
+  },
+  {
+   "id": "guntur-3",
+   "place": "guntur",
+   "asked_acres": 2.06,
+   "measured_acres": 1.42,
+   "corners": 5,
+   "readings": 9,
+   "boundary_coords": [
+    {
+     "lon": 80.65784,
+     "lat": 16.155107
+    },
+    {
+     "lon": 80.657424,
+     "lat": 16.155482
+    },
+    {
+     "lon": 80.656916,
+     "lat": 16.155473
+    },
+    {
+     "lon": 80.656891,
+     "lat": 16.155014
+    },
+    {
+     "lon": 80.657384,
+     "lat": 16.154703
+    }
+   ]
+  },
+  {
+   "id": "nalgonda-1",
+   "place": "nalgonda",
+   "asked_acres": 2.8,
+   "measured_acres": 2.01,
+   "corners": 7,
+   "readings": 16,
+   "boundary_coords": [
+    {
+     "lon": 79.506406,
+     "lat": 17.033504
+    },
+    {
+     "lon": 79.506062,
+     "lat": 17.033815
+    },
+    {
+     "lon": 79.505793,
+     "lat": 17.033867
+    },
+    {
+     "lon": 79.505187,
+     "lat": 17.033601
+    },
+    {
+     "lon": 79.505456,
+     "lat": 17.033199
+    },
+    {
+     "lon": 79.505702,
+     "lat": 17.032929
+    },
+    {
+     "lon": 79.506153,
+     "lat": 17.033112
+    }
+   ]
+  },
+  {
+   "id": "nalgonda-2",
+   "place": "nalgonda",
+   "asked_acres": 2.18,
+   "measured_acres": 1.86,
+   "corners": 5,
+   "readings": 20,
+   "boundary_coords": [
+    {
+     "lon": 79.610469,
+     "lat": 16.999137
+    },
+    {
+     "lon": 79.610043,
+     "lat": 16.999565
+    },
+    {
+     "lon": 79.609502,
+     "lat": 16.999212
+    },
+    {
+     "lon": 79.609474,
+     "lat": 16.998654
+    },
+    {
+     "lon": 79.610152,
+     "lat": 16.998631
+    }
+   ]
+  },
+  {
+   "id": "nalgonda-3",
+   "place": "nalgonda",
+   "asked_acres": 2.3,
+   "measured_acres": 1.72,
+   "corners": 5,
+   "readings": 19,
+   "boundary_coords": [
+    {
+     "lon": 79.536285,
+     "lat": 17.059841
+    },
+    {
+     "lon": 79.536087,
+     "lat": 17.060346
+    },
+    {
+     "lon": 79.535409,
+     "lat": 17.060311
+    },
+    {
+     "lon": 79.535505,
+     "lat": 17.059604
+    },
+    {
+     "lon": 79.536032,
+     "lat": 17.059444
+    }
+   ]
+  },
+  {
+   "id": "thanjavur-1",
+   "place": "thanjavur",
+   "asked_acres": 1.4,
+   "measured_acres": 1.28,
+   "corners": 8,
+   "readings": 12,
+   "boundary_coords": [
+    {
+     "lon": 79.142966,
+     "lat": 10.904852
+    },
+    {
+     "lon": 79.143002,
+     "lat": 10.905151
+    },
+    {
+     "lon": 79.142723,
+     "lat": 10.905202
+    },
+    {
+     "lon": 79.142325,
+     "lat": 10.905114
+    },
+    {
+     "lon": 79.14221,
+     "lat": 10.904901
+    },
+    {
+     "lon": 79.142353,
+     "lat": 10.904622
+    },
+    {
+     "lon": 79.142619,
+     "lat": 10.904523
+    },
+    {
+     "lon": 79.143053,
+     "lat": 10.904615
+    }
+   ]
+  },
+  {
+   "id": "thanjavur-2",
+   "place": "thanjavur",
+   "asked_acres": 1.45,
+   "measured_acres": 1.36,
+   "corners": 8,
+   "readings": 18,
+   "boundary_coords": [
+    {
+     "lon": 79.210445,
+     "lat": 10.827944
+    },
+    {
+     "lon": 79.210235,
+     "lat": 10.828139
+    },
+    {
+     "lon": 79.209864,
+     "lat": 10.828416
+    },
+    {
+     "lon": 79.209756,
+     "lat": 10.828296
+    },
+    {
+     "lon": 79.209523,
+     "lat": 10.827883
+    },
+    {
+     "lon": 79.209674,
+     "lat": 10.827718
+    },
+    {
+     "lon": 79.210011,
+     "lat": 10.82755
+    },
+    {
+     "lon": 79.210316,
+     "lat": 10.827741
+    }
+   ]
+  },
+  {
+   "id": "thanjavur-3",
+   "place": "thanjavur",
+   "asked_acres": 1.84,
+   "measured_acres": 1.51,
+   "corners": 5,
+   "readings": 16,
+   "boundary_coords": [
+    {
+     "lon": 79.221814,
+     "lat": 10.823758
+    },
+    {
+     "lon": 79.221619,
+     "lat": 10.824171
+    },
+    {
+     "lon": 79.221018,
+     "lat": 10.824066
+    },
+    {
+     "lon": 79.220996,
+     "lat": 10.823348
+    },
+    {
+     "lon": 79.221434,
+     "lat": 10.823379
+    }
+   ]
+  }
+ ]
+}

@@ -61,7 +61,7 @@ export default function LoginPage({ onNavigate }) {
             <path d="M12 22V10" /><path d="M12 14C12 8.5 16.5 4 21 4c0 4.5-4.5 10-9 10Z" />
             <path d="M12 11C12 6.5 8 3 3 3c0 4.5 4 8 9 8Z" />
           </svg>
-          <h1>Krishi Sakhi AI</h1>
+          <h1>Krishi Sakhi</h1>
         </div>
         <h2>{t("auth.loginCta")}</h2>
 

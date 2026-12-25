@@ -26,3 +26,20 @@ processed/
 .DS_Store
 modelsweb/
 *.pt
+!models/leaf_check/leaf_check.pt
+models/krishi_sakhi_v4/*.keras
+
+# RAG source material: inputs we downloaded, not our work. ragsource/sources.json is
+# tracked, so where each one came from stays in git.
+#   *.pdf  - third-party ICAR / state-university publications, ~133 MB in all, one of
+#            them 63 MB; GitHub rejects any single file over 100 MB.
+#   *.csv  - the KCC export. Its KccAns column carries 59 distinct mobile numbers, 48 of
+#            them appearing once, so committing it to a public repo would publish other
+#            people's contact details permanently. Keep it local; re-download if needed.
+ragsource/**/*.pdf
+ragsource/*.csv
+
+# Timestamped .env backups - these hold live API keys
+backend/.env.bak*
+*.env.bak*
+.env.bak*

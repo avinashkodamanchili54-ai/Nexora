@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishi Sakhi</title>
+<style nonce="NONCE">
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100dvh; background: #f4f7f0; color: #1c2b1a; font: 18px/1.5 system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 28px 20px }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 18px; flex: 1 }
+  h1 { font-size: 28px; margin: 0 } p { margin: 0 }
+  [hidden] { display: none !important }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 14px; min-height: 56px; padding: 10px 16px; cursor: pointer }
+  button:focus-visible { outline: 3px solid #1c2b1a; outline-offset: 3px }
+  #start { background: #1f6b35; color: #fff; font-size: 22px; min-height: 68px }
+  #end { background: #b3261e; color: #fff }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+  .keys button { background: #dfe8d8; color: inherit; font-size: 16px }
+  #state { font-size: 24px; font-weight: 700 }
+  #caption { min-height: 9em; white-space: pre-wrap }
+  .small { font-size: 15px; color: #465443 }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>కృషి సఖి</h1><p>Krishi Sakhi, a computer farming helper</p></header>
+  <p id="state" role="status">కాల్ చేయడానికి నొక్కండి<br>Press to call</p>
+  <p id="caption" aria-live="off" hidden></p>
+  <button id="start">కాల్ చేయండి · Call</button>
+  <div id="keys" class="keys" hidden>
+    <button data-key="*">మళ్ళీ<br>Repeat</button>
+    <button data-key="#">భాష<br>Language</button>
+    <button data-key="0">సహాయం<br>Help</button>
+  </div>
+  <button id="end" hidden>కాల్ ముగించు · End call</button>
+  <p class="small">మీ మాటలు అర్థం చేసుకోవడానికి మీ గొంతు Sarvam AI కు వెళ్తుంది. OTP, ఆధార్, బ్యాంక్ వివరాలు చెప్పవద్దు.<br>
+  Your voice is sent to Sarvam AI to be understood. We do not save it. Never say an OTP, Aadhaar or bank details.
+  In danger, call 112.</p>
+</main>
+<script nonce="NONCE">
+const $ = (id) => document.getElementById(id);
+const WORKLET = `registerProcessor("mic", class extends AudioWorkletProcessor {
+  constructor() { super(); this.step = sampleRate / 8000; this.sum = 0; this.n = 0; this.left = this.step; this.out = new Int16Array(320); this.i = 0; }
+  process([input]) {
+    for (const x of input[0] || []) {
+      this.sum += x; this.n++;
+      if (--this.left <= 0) {
+        this.out[this.i++] = Math.max(-1, Math.min(1, this.sum / this.n)) * 32767;
+        this.sum = this.n = 0; this.left += this.step;
+        if (this.i === 320) { this.port.postMessage(this.out.slice()); this.i = 0; }
+      }
+    }
+    return true;
+  }
+});`;
+const TEXT = {
+  connecting: "కలుపుతున్నాం…\nConnecting…", speaking: "కృషి సఖి మాట్లాడుతోంది\nSpeaking. Please wait",
+  listening: "ఇప్పుడు మాట్లాడండి\nSpeak now", thinking: "ఆలోచిస్తోంది…\nThinking…",
+  ended: "కాల్ ముగిసింది\nCall ended", mic: "మైక్ అనుమతి ఇవ్వండి\nPlease allow the microphone, then call again",
+  busy: "లైన్ బిజీగా ఉంది\nThe line is busy. Try again soon", used_up: "ఈ లింక్ ముగిసింది\nThis link is used up. Ask for a new one",
+  lost: "కనెక్ట్ కాలేదు\nCould not connect. Check your internet or ask for a new link",
+};
+let ctx, mic, ws, playing = [], until = 0, turn = 0, lock;
+const show = (name) => { $("state").innerText = TEXT[name]; document.body.dataset.state = name; };
+const send = (event, more) => ws?.readyState === 1 && ws.send(JSON.stringify({ event, ...more }));
+const encode = (pcm) => btoa(String.fromCharCode(...new Uint8Array(pcm.buffer)));
+
+function play(payload) {
+  const raw = Uint8Array.from(atob(payload), (c) => c.charCodeAt(0));
+  const pcm = new Int16Array(raw.buffer);
+  const buffer = ctx.createBuffer(1, pcm.length, 8000);
+  buffer.getChannelData(0).set(Float32Array.from(pcm, (v) => v / 32768));
+  const source = ctx.createBufferSource();
+  source.buffer = buffer; source.connect(ctx.destination);
+  until = Math.max(until, ctx.currentTime + 0.08);
+  source.start(until); until += buffer.duration;
+  playing.push(source);
+  source.onended = () => { playing = playing.filter((s) => s !== source); };
+}
+function silence() { turn++; playing.forEach((s) => s.stop()); playing = []; until = 0; }
+function finished(name) {
+  const mine = turn;
+  const check = () => {
+    if (mine !== turn || !ctx) return;
+    if (ctx.currentTime < until + 0.15) return setTimeout(check, 60);
+    send("playedStream", { name }); show("listening");
+  };
+  check();
+}
+function end(name = "ended") {
+  const socket = ws; ws = null; socket?.close();
+  if (ctx) silence();
+  mic?.getTracks().forEach((t) => t.stop()); ctx?.close(); lock?.release?.();
+  ctx = mic = lock = null;
+  $("start").hidden = false; $("end").hidden = $("keys").hidden = true;
+  show(name);
+}
+async function start() {
+  $("start").hidden = true; $("caption").hidden = true; show("connecting");
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch { return end("mic"); }
+  try {
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+    await ctx.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+    const node = new AudioWorkletNode(ctx, "mic");
+    node.port.onmessage = (e) => send("media", { media: { payload: encode(e.data) } });
+    ctx.createMediaStreamSource(mic).connect(node); node.connect(ctx.destination);
+  } catch { return end("lost"); }
+  navigator.wakeLock?.request("screen").then((l) => { lock = l; }, () => {});
+  let result = "lost";
+  const socket = ws = new WebSocket(location.href.replace(/^http/, "ws").replace(/[?#].*$/, "") + "/stream");
+  socket.onopen = () => { send("start", { start: { streamId: "web" } }); $("end").hidden = $("keys").hidden = false; };
+  socket.onmessage = ({ data }) => {
+    const m = JSON.parse(data);
+    if (m.event === "playAudio") { result = "ended"; if (!playing.length) show("speaking"); play(m.media.payload); }
+    else if (m.event === "checkpoint") finished(m.name);
+    else if (m.event === "clearAudio") silence();
+    else if (m.event === "thinking") show("thinking");
+    else if (m.event === "caption") { $("caption").textContent = m.text; $("caption").hidden = false; }
+    else if (m.event === "busy" || m.event === "used_up") { result = m.event; }
+    else if (m.event === "stop") end("ended");
+  };
+  socket.onclose = () => { if (ws === socket) end(result); };
+}
+$("start").onclick = start;
+$("end").onclick = () => end();
+$("keys").onclick = (e) => { const b = e.target.closest("button"); if (b) send("dtmf", { dtmf: { digit: b.dataset.key } }); };
+</script>
+</body>
+</html>

@@ -35,12 +35,14 @@ LOCALIZED_DISEASE_NAMES = {
     },
 }
 
+# No percentage: photos from outside the training set have been named wrongly at 93%. No medicine either: the names
+# exist only in English and must not be read out as an instruction.
 SPEECH_TEMPLATES = {
-    "en": "Detected {name} with {conf}% confidence. Severity is {sev}. Recommended action: {treat}",
-    "te": "{name} గుర్తించబడింది ({conf}% ఖచ్చితత్వం). తీవ్రత: {sev}. సూచించిన చికిత్స: {treat}",
-    "hi": "{name} की पहचान हुई है ({conf}% विश्वास). गंभीरता: {sev}. अनुशंसित उपचार: {treat}",
-    "ta": "{name} கண்டறியப்பட்டது ({conf}% உறுதி). தீவிரம்: {sev}. பரிந்துரைக்கப்பட்ட சிகிச்சை: {treat}",
-    "kn": "{name} ಪತ್ತೆಯಾಗಿದೆ ({conf}% ಖಚಿತತೆ). ತೀವ್ರತೆ: {sev}. ಶಿಫಾರಸು ಮಾಡಿದ ಚಿಕಿತ್ಸೆ: {treat}",
+    "en": "The photo looks like {name}. A photo can be wrong, so ask an agriculture officer before using any medicine.",
+    "te": "ఈ ఫోటో {name} లాగా కనిపిస్తోంది. ఫోటో ఫలితం తప్పు కావచ్చు, అందుకే ఏ మందు వాడే ముందు అయినా వ్యవసాయ అధికారిని అడగండి.",
+    "hi": "यह फोटो {name} जैसी दिखती है। फोटो का नतीजा गलत हो सकता है, इसलिए कोई भी दवा डालने से पहले कृषि अधिकारी से पूछें।",
+    "ta": "இந்தப் புகைப்படம் {name} போல் தெரிகிறது. புகைப்பட முடிவு தவறாக இருக்கலாம், எனவே எந்த மருந்தையும் பயன்படுத்தும் முன் வேளாண் அதிகாரியிடம் கேளுங்கள்.",
+    "kn": "ಈ ಫೋಟೋ {name} ಹಾಗೆ ಕಾಣುತ್ತಿದೆ. ಫೋಟೋ ಫಲಿತಾಂಶ ತಪ್ಪಾಗಿರಬಹುದು, ಆದ್ದರಿಂದ ಯಾವುದೇ ಔಷಧಿ ಬಳಸುವ ಮೊದಲು ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ.",
 }
 
 LOW_CONF_SUFFIX = {
@@ -69,13 +71,7 @@ class TranslationService:
         localized_guidance = guidance.model_copy(update={"name": localized_name})
 
         template = SPEECH_TEMPLATES.get(lang, SPEECH_TEMPLATES["en"])
-        first_treatment = guidance.treatments[0] if guidance.treatments else ""
-        speech_summary = template.format(
-            name=localized_name,
-            conf=int(round(confidence * 100)),
-            sev=guidance.severity,
-            treat=first_treatment,
-        )
+        speech_summary = template.format(name=localized_name)
         if low_confidence:
             speech_summary += LOW_CONF_SUFFIX.get(lang, LOW_CONF_SUFFIX["en"])
 

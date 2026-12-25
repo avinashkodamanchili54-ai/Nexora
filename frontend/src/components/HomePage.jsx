@@ -71,8 +71,8 @@ const readyModels = models.filter((m) => m.loaded).length;
 
           <div className="home-highlights">
             <div className="highlight-item">
-              <strong>{readyModels}/3 Specialist AI Models</strong>
-              <span>Rice UCI, PlantDoc (Field), PlantVillage (38-Class)</span>
+              <strong>{readyModels}/2 Leaf Photo AI Models</strong>
+              <span>Paddy, and 9 other crops</span>
             </div>
             <div className="highlight-item">
               <strong>5 Indian Languages + Neural Voice</strong>

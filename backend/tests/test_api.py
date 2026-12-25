@@ -5,6 +5,9 @@ import pytest
 
 from app.main import app
 from app.services.image_quality_service import InvalidImageError, image_quality_service
+from app.services.ml_service import ml_service
+
+from tests.conftest import needs_db
 
 client = TestClient(app)
 
@@ -17,9 +20,23 @@ def _img_bytes(color, size=(224, 224), spots=False) -> bytes:
         for x in range(20, size[0] - 20, 28):
             draw.line((x, 10, x + 15, size[1] - 10), fill=(30, 110, 30), width=3)
             draw.ellipse((x, 80, x + 14, 96), fill=(150, 80, 20))
+        # Per-pixel grain. A real photo of a leaf carries detail in every pixel, and
+        # without it this fixture is smooth enough to be refused as out of focus, which
+        # would make the quality tests pass for the wrong reason.
+        img = _grain(img)
     buf = io.BytesIO()
     img.save(buf, format="JPEG")
     return buf.getvalue()
+
+
+def _grain(img: Image.Image, amount: int = 26, seed: int = 7) -> Image.Image:
+    """Add fine noise, keeping each pixel's colour balance so foliage detection is unchanged."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    a = np.asarray(img, dtype=np.int16)
+    a += rng.integers(-amount, amount, size=a.shape, dtype=np.int16)
+    return Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
 
 
 # --- 1. ImageQualityService.assess() unit tests ---
@@ -76,12 +93,15 @@ def test_health_and_models_status():
     assert {item["key"] for item in m.json()["models"]} == {"plantvillage", "paddy_doctor"}
 
 
+@needs_db
 def test_weather_spray_windows_and_validation():
     res = client.get("/api/weather/alerts?location=Guntur&lat=16.3067&lon=80.4365")
     assert res.status_code == 200
     body = res.json()
-    assert len(body["threat_radar"]) >= 3
-    assert len(body["spray_windows"]) == 5
+    if body["available"]:  # live service; offline behaviour is covered in test_weather_honesty.py
+        assert len(body["spray_windows"]) == 5
+    else:
+        assert body["temperature_c"] is None
 
     bad = client.get("/api/weather/alerts?lat=999")
     assert bad.status_code == 422
@@ -100,7 +120,7 @@ def test_weather_spray_windows_and_validation():
     assert out.json()["location"] == "Tenali"
 
 
-def test_predict_corrupted_image_returns_400():
+def test_predict_corrupted_image_returns_400(signed_in):
     res = client.post(
         "/api/predict",
         files={"image": ("bad.jpg", b"corrupt-data", "image/jpeg")},
@@ -110,7 +130,18 @@ def test_predict_corrupted_image_returns_400():
     assert res.json()["error"]["code"] == "BAD_REQUEST"
 
 
-def test_multiframe_smart_scan_picks_best_frame():
+@needs_db
+def test_multiframe_smart_scan_picks_best_frame(monkeypatch, signed_in):
+    """Frame choice, quality scoring and the heatmap, with a model standing in.
+
+    This test used to pass with no model at all, because predict_disease then invented a
+    disease from the image hash. It is about which frame the scanner picks, not about the
+    classifier, so the classifier is stubbed here rather than faked inside the app.
+    """
+    monkeypatch.setattr(ml_service, "predict_disease",
+                        lambda *a, **k: ("brown_spot", 0.91, "stub-model-for-test"))
+    monkeypatch.setattr(ml_service, "predict_disease_top_k",
+                        lambda *a, **k: [("brown_spot", 0.91), ("blast", 0.06)])
     dark_blur = _img_bytes((10, 12, 10), size=(90, 90))
     sharp_leaf = _img_bytes((55, 145, 45), size=(256, 256), spots=True)
 
@@ -197,7 +228,8 @@ def test_assistant_and_voice_endpoints():
     assert tts_bad.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
-def test_farmer_and_history_lifecycle():
+@needs_db
+def test_farmer_and_history_lifecycle(signed_in):
     reg = client.post(
         "/api/farmers/register",
         json={
@@ -224,13 +256,26 @@ def test_farmer_and_history_lifecycle():
     assert client.get("/api/farmers/nonexistent-id").status_code == 404
 
 
-def test_supabase_auth_flow():
-    # Login with existing sample user
+def test_supabase_auth_flow(_rolled_back_database):
+    """Register, log in, read /me, update the profile.
+
+    The account is created by the test and rolled back afterwards. It used to log in as a sample
+    user that was expected to already exist in the database, which tied the test to one particular
+    Supabase project and failed everywhere else.
+    """
+    if _rolled_back_database is None:
+        pytest.skip("no database reachable")
+    signup = client.post("/api/auth/register", json={
+        "phone": "9876543210", "password": "password123", "name": "Ramesh Naidu",
+        "preferred_language": "te", "crop_type": "Paddy (Rice)", "crop_mode": "paddy",
+    })
+    assert signup.status_code in (201, 409), signup.text
+
     res = client.post(
         "/api/auth/login",
         json={"phone": "9876543210", "password": "password123"},
     )
-    assert res.status_code == 200
+    assert res.status_code == 200, res.text
     data = res.json()
     assert "token" in data
     assert data["user"]["phone"] == "9876543210"

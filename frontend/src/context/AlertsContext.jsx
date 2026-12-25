@@ -1,50 +1,89 @@
-import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { API_BASE } from "../constants";
+import { useTranslation } from "react-i18next";
+import { fetchFarmAlerts, saveAlertsRead } from "../api";
 import { useAuth } from "./AuthContext";
 
 const AlertsContext = createContext(null);
 
+const READ_KEY = "nexora_read_alerts";
+
+function readIds() {
+  try { return JSON.parse(localStorage.getItem(READ_KEY) || "[]"); } catch { return []; }
+}
+
+/** A farmer with no saved farm still gets weather alerts for the place in their profile. */
+async function profileAlerts(user, found) {
+  const farm = user.farm_profile || {};
+  if (!farm.center_lat && !farm.location) return { alerts: found, status: "noFarm" };
+  const params = new URLSearchParams({
+    crop: user.crop_type || "Paddy (Rice)",
+    ...(farm.center_lat ? { lat: farm.center_lat, lon: farm.center_lon } : {}),
+    ...(farm.location ? { location: farm.location } : {}),
+  });
+  const res = await fetch(`${API_BASE}/api/alerts?${params}`);
+  if (!res.ok) throw new Error("alerts");
+  const data = await res.json();
+  return { alerts: [...found, ...data.alerts], status: "noFarm" };
+}
+
 export function AlertsProvider({ children }) {
-  const { user, token } = useAuth();
+  const { user } = useAuth();
+  const { i18n } = useTranslation();
+  const lang = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
   const [alerts, setAlerts] = useState([]);
-  const [unreadCount, setUnreadCount] = useState(0);
+  const [unchecked, setUnchecked] = useState([]);
+  const [old, setOld] = useState([]); // weather saved earlier, because the service did not answer
+  const [status, setStatus] = useState("loading"); // loading | ready | noFarm | failed
+  const now = useRef(""); // a slow answer for another login or language must not replace this one's
+  const unreadCount = alerts.filter((a) => !a.read).length;
 
   const fetchAlerts = useCallback(async () => {
+    const mine = `${user?.user_id || ""}|${lang}`;
+    now.current = mine;
     if (!user) return;
-    const farm = user.farm_profile || {};
-    const params = new URLSearchParams({
-      crop: user.crop_type || "Paddy (Rice)",
-      growth_stage: farm.growth_stage || "Vegetative",
-      ...(farm.center_lat ? { lat: farm.center_lat, lon: farm.center_lon } : {}),
-      ...(farm.location ? { location: farm.location } : {}),
-    });
     try {
-      const res = await fetch(`${API_BASE}/api/alerts?${params}`);
-      if (res.ok) {
-        const data = await res.json();
-        const readIds = JSON.parse(localStorage.getItem("nexora_read_alerts") || "[]");
-        const enriched = data.alerts.map((a) => ({ ...a, read: readIds.includes(a.id) }));
-        setAlerts(enriched);
-        setUnreadCount(enriched.filter((a) => !a.read).length);
-      }
-    } catch { /* network unavailable, keep last state */ }
-  }, [user]);
+      const farms = await fetchFarmAlerts(lang);
+      const result = farms.farms ? { ...farms, status: "ready" } : await profileAlerts(user, farms.alerts);
+      if (mine !== now.current) return;
+      const seen = readIds();
+      setAlerts(result.alerts.map((a) => ({ ...a, read: a.read || seen.includes(a.id) })));
+      setUnchecked(result.unchecked || []);
+      setOld(result.old || []);
+      setStatus(result.status);
+    } catch {
+      if (mine === now.current) setStatus("failed"); // alerts already on screen stay
+    }
+  }, [user, lang]);
+
+  const userId = user?.user_id;
+  useEffect(() => { setAlerts([]); setUnchecked([]); setOld([]); setStatus("loading"); }, [userId]);
 
   useEffect(() => {
     fetchAlerts();
     const interval = setInterval(fetchAlerts, 5 * 60 * 1000); // poll every 5 min
-    return () => clearInterval(interval);
+    const onShow = () => document.visibilityState === "visible" && fetchAlerts(); // a phone stops timers in the background
+    window.addEventListener("nexora:farm-saved", fetchAlerts);
+    window.addEventListener("nexora:scan-done", fetchAlerts);
+    document.addEventListener("visibilitychange", onShow);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("nexora:farm-saved", fetchAlerts);
+      window.removeEventListener("nexora:scan-done", fetchAlerts);
+      document.removeEventListener("visibilitychange", onShow);
+    };
   }, [fetchAlerts]);
 
-  const markAllRead = () => {
-    const ids = alerts.map((a) => a.id);
-    localStorage.setItem("nexora_read_alerts", JSON.stringify(ids));
-    setAlerts((prev) => prev.map((a) => ({ ...a, read: true })));
-    setUnreadCount(0);
+  const markRead = (done) => {
+    if (!done.length) return;
+    localStorage.setItem(READ_KEY, JSON.stringify([...new Set([...readIds(), ...done])].slice(-200)));
+    saveAlertsRead(done).catch(() => {}); // this phone still remembers it
+    setAlerts((prev) => prev.map((a) => (done.includes(a.id) ? { ...a, read: true } : a)));
   };
+  const markAllRead = () => markRead(alerts.filter((a) => !a.read).map((a) => a.id));
 
   return (
-    <AlertsContext.Provider value={{ alerts, unreadCount, markAllRead, refetch: fetchAlerts }}>
+    <AlertsContext.Provider value={{ alerts, unreadCount, unchecked, old, status, markRead, markAllRead, refetch: fetchAlerts }}>
       {children}
     </AlertsContext.Provider>
   );

@@ -1,0 +1,707 @@
+Haryana~125050~Govt. Seed Farm, Distt. Fatehabad-125 050.
+Haryana~124103~Govt. Agricultural Farm, Bir Sunarwala, Distt. Jhajjar-124 103
+Haryana~125021~Govt. Seed Farm Kohlawas, Distt. Bhiwani-125 021
+Haryana~124001~Near Jat College, Distt. Rohtak-124 001
+Haryana~125055~Tehsil Road Distt. Sirsa-125 055
+Haryana~123029~Distt. Mahendergarh-123029
+Haryana~133104~Village Tepla, PO. Saha, Distt. Ambala-133 104
+Haryana~132104~Vill. Ujha, PO. Risalu, Distt. PanipAt.132 104
+Haryana~136027~New Peoda P.Box No.40, Distt. Kaithal-136027
+Haryana~126102~Vill. Pandu Pindara, Distt. Jind-126 102
+Haryana~136118~430/13, Urban Estate, Near Railway Station, Distt. Kurukshetra-136 118
+Haryana~121002~Vill. Bhopani, PO. Bhaskola, Jasana Road, Distt. Faridabad-121002
+Haryana~135001~Damla, Distt. Yamunanagar-135 001
+Haryana~131001~Jagdishpur, Rathdhana, Narela Road, PB No. 28, Distt. SonipAt.131 001
+Haryana~125052~Mandi Adampur, Vill.Sadalpur, Distt. Hisar-125 052
+Haryana~122001~IARI, Shikohpur, Distt. Gurgaon-122 001
+Haryana~123401~Shri B.B. Ashram, Rampura, Distt. Rewari-123 401
+Haryana~132001~NDRI, Distt. Karnal-132001
+Rajasthan~335001~Agricultural Research Station, Rajasthan Agricultural University Distt. Srigangangnagar-335 001
+Rajasthan~322230~Near PNB Bank, Station road, Hindon City, Distt. Karauli-322 230
+Rajasthan~303303~Khedla Khurd, Lalsot Road, Distt. Dausa-303 303
+Rajasthan~325502~Station Road, Anta, Distt. Baran-325 502
+Rajasthan~313342~Dhoinda, Distt. Rajsamand-313342
+Rajasthan~322001~Karmoda, Distt. Sawai Madhopur-322001
+Rajasthan~305001~Tabiji Farm, NH No.8, Distt. Ajmer-305001
+Rajasthan~328001~RIICO Industrial Area, Distt. Dhoulpur-328 001
+Rajasthan~301025~Navgaon, Distt. Alwar-301 025
+Rajasthan~345001~P.Box No.42, CAZRI Area, Distt. Jaisalmer-345001
+Rajasthan~341001~PO. No. 36, Athiyasan, Distt. Nagaur-341 001
+Rajasthan~314001~Badal Mahal, Shastri Colony, Distt. Dungarpur-314 001
+Rajasthan~312001~Rithola, Distt. Chittorgarh-312001
+Rajasthan~324001~PO. Borkhera Baran Road, Distt. Kota-324001
+Rajasthan~323001~P.Box. No.4 Nainwa Road, Distt. Bundi-323 001
+Rajasthan~326001~P.B. No.16, Kota Road, Distt. Jhalawar-326001
+Rajasthan~311001~P.Box No.56 Distt. Bhilwara-311001
+Rajasthan~306401~CAZRI (ICAR), Jodhpur Road, Distt. Pali-306 401
+Rajasthan~304022~Banasthali Vidyapeeth, PO. & Distt. Tonk-304022
+Rajasthan~303702~V.P. Tankadra, Chomu, Distt. Jaipur-303 702
+Rajasthan~331401~Sardar Shahar, Distt. Churu-331 401
+Rajasthan~334001~P.Box No.29, Danta, Distt. Barmer-334 001
+Rajasthan~333001~Abusar, P.Box No.4, Distt. Jhunjhunu-333 001
+Rajasthan~307004~P.Box No.15, Distt. Sirohi-307 004
+Rajasthan~335063~Sangaria, Distt. Hanumangarh-335 063
+Rajasthan~321001~Kumher, Distt. Bharatpur-321001
+Rajasthan~343001~Keshwana, Distt. Jalore-343 001
+Rajasthan~334006~Beechwal, Distt. Bikaner-334 006
+Rajasthan~327001~Borwat Farm, Dahod Road, Distt. Banswara-327001
+Rajasthan~342003~CAZRI (ICAR) Campus, Distt. Jodhpur-342003
+Rajasthan~313001~Badgaon, Distt. Udaipur-313001
+Rajasthan~332301~Fatehpur Shekhawati, Distt. Sikar-332 301
+Rajasthan~~Vill. -Gunta, Tehsil -Bansur, Alwar District
+Rajasthan~~Vill. Mauza- Maulasar, Tehsil-Didwana, Distt. Nagaur
+Rajasthan~~Vill. Kotputli, Distt. -Jaipur
+Rajasthan~~Vill. Thirpali Choti, Chandgothi, Distt. Churu
+Rajasthan~~Village - Phaldi, Distt. - Jodhpur
+Rajasthan~~Village- Chak-27-NTR, LRS, Nohar Distt. Hanumangarh
+Rajasthan~~Village Basad, Distt.- Pratapgarh
+Rajasthan~~Village- Guda Malani, Distt. -Barmer
+Rajasthan~~Vill.- Lunkaransar, Distt.-Bikaner
+Rajasthan~~Vill. -Pokaran, Distt.- Jaisalmer
+Rajasthan~~Mavli, Distt. Udaipur
+Rajasthan~~Shapura, Distt. Bhilwara
+Rajasthan~~Bamanwara, Distt. Jalore
+Rajasthan~~Raipur, Distt. Pali
+Rajasthan~~Arnia village, Distt. Sikar
+Uttar Pradesh~~Distt. Ambedkar Nagar
+Uttar Pradesh~~Distt. Sant Kabir Nagar
+Uttar Pradesh~~At Jau-Inyatpur, Sikandara-Rau Tehsil, Distt. Mahamaya Nagar
+Uttar Pradesh~~At village Malhana, Bhatpar Rani, Distt. Deoria
+Uttar Pradesh~~Distt. St. Ravidas Nagar
+Uttar Pradesh~~Vilalge Kamasin, Distt. Banda
+Uttar Pradesh~~Village Parwaha, Distt. Auraiya
+Uttar Pradesh~~Malak Moinuddin, The. Chayal, Distt. Kaushambi
+Uttar Pradesh~203207~Coat Gaon, SDO Office, Tehsil-Dadri Distt. Gautam Budha Nagar-203207
+Uttar Pradesh~222002~Krishi Bhavan (Politechnic Chauraha), Distt. Jaunpur-222002
+Uttar Pradesh~232104~Bichiya Agril Farm (Near Vikas Bhawan) Distt. Chandauli-232104
+Uttar Pradesh~271201~(Near Block Development Officers office) Block Pach Pedwa, Distt. Balrampur-271201
+Uttar Pradesh~210301~Govt. Agriculture Farm, Kurara, Distt. Hamirpur-210301
+Uttar Pradesh~285001~Govt. Agriculture Farm, Rura Mallu, PO. Shahjadpur, Distt. Jalaun-285001
+Uttar Pradesh~262802~Chandan Chauki, PO. Gola, Tehsil Paliya, Distt. Lakhimpur Kheri-262802
+Uttar Pradesh~284403~Govt. Agriculture Farm, Khiria Misra, PO. Bamourikala, Devgarh Road Distt. Lalitpur-284403
+Uttar Pradesh~205302~Krishi Bhawan, Lakula, Distt. Farrukhabad-205302
+Uttar Pradesh~241001~Tatyora (Near Polytechnic), Distt. Hardoi-241001
+Uttar Pradesh~221005~Vegetable Seed Production Farm, Sarghatia Distt. Kushinagar-221005
+Uttar Pradesh~261303~Amberpur, PO. Manva, Block Sidhauli, Distt. Sitapur-261303
+Uttar Pradesh~250609~Meerut Road, Distt. Baghpat-250 609
+Uttar Pradesh~202411~Rustamnagar, Bilari, Distt. Moradabad-202411
+Uttar Pradesh~224133~Crop Research Station, Masodha, PO. Dabha Semar, Distt. Faizabad -224133
+Uttar Pradesh~273011~Belipur, Distt. Gorakhpur-273011
+Uttar Pradesh~273153~Basuli, Distt. Maharajganj-273153
+Uttar Pradesh~231310~Tissuhi, At Crop Research Centre, PO. Marehan, Distt. Sonbhadra-231310
+Uttar Pradesh~276001~195-A,Singh Niketan Harbanshpur, Distt. Azamgarh-276001
+Uttar Pradesh~227301~Haidargarh (Near Haidargarh Railway Station), Lilhaura Nyay Panchayat, Distt. Barabanki-227301
+Uttar Pradesh~208001~Zonal Agricultural Research Station, Daleep Nagar, Distt. Kanpur Dehat-208001
+Uttar Pradesh~205001~Regional Research Station, Distt. Mainpuri-205001
+Uttar Pradesh~210423~Zonal Agricultural Research Station, Belatal, PO. Jaitpur, Distt. Mahoba-210423
+Uttar Pradesh~206001~Dr. B.R. Ambedkar Agricultural Engineering College Farm, Distt. Etawah-206001
+Uttar Pradesh~209722~C/o DAO, Distt. Kannauj-209 722
+Uttar Pradesh~283103~Hazaratpur, PO. Ussain, Distt. Firozabad-283103
+Uttar Pradesh~245404~Lakhaoti, Distt. Bulandshahar-245 404
+Uttar Pradesh~283105~R.B.S. College, Bichpuri, Distt. Agra-283105
+Uttar Pradesh~233002~P.G. College, Ravindrapuri, Distt. Gazipur-233 002
+Uttar Pradesh~209851~V.K.S. KVK, Virandra Nagar, Dhaura, Hasanganj, Distt. Unnao-209851
+Uttar Pradesh~229408~Raja Dinesh Singh KVK, Avadheshpuram Campus, PO. Lala Bajar, Kalakankar, Distt. Pratapgarh-229408
+Uttar Pradesh~262001~Distt. Rural Development Institute Near TV Tower, Work Road, Distt. Pilibhit-262001
+Uttar Pradesh~242001~Niyamatpur, Distt. Sahajahanpur-242 001
+Uttar Pradesh~251053~Baghara, Jalalpur, Distt. Muzaffarnagar-251 053
+Uttar Pradesh~202002~IISR, Raibareilly Road, Distt. Lucknow-202 002
+Uttar Pradesh~246762~Rice Research Station, Nagina, Distt. Bijnor-246762
+Uttar Pradesh~247001~Numaish Camp, New Gopal Nagar Distt. Saharanpur-247 001
+Uttar Pradesh~243639~Bara Pathar Farm, Ujhani, Distt. Badaun-243639
+Uttar Pradesh~201206~Behind Ordinance Factory, Muradnagar, Distt. Ghaziabad-201 206
+Uttar Pradesh~243701~Dhamaura, Post Dhamaura Distt. Rampur-243701
+Uttar Pradesh~250404~Swami Kalyan Dev KVK, Hastinapur, Distt. Meerut-250 404
+Uttar Pradesh~272192~Vill. & PO. Sohna, Distt. Siddharth Nagar-272192
+Uttar Pradesh~202001~Central Dairy Farm Complex, Anoopshahar Rd., Distt. Aligarh-202 001
+Uttar Pradesh~211007~C/o Allahabad Agricultural Deemed University, Distt. Allahabad-211007
+Uttar Pradesh~210206~Via Pahari, Ganiwan, Distt. Chitrakoot-210206
+Uttar Pradesh~221705~Pilkhi, PO. Haldhapur Distt. Mau-221705
+Uttar Pradesh~221307~Kallipur, PO. Mirzamurad, Distt. Varanasi-221 307
+Uttar Pradesh~272232~Banjariaya Farm, PO. Katiya, Distt. Basti-272 232
+Uttar Pradesh~284003~Bharari, PO. Bhojla, Distt. Jhansi-284 003
+Uttar Pradesh~212622~Tharion, PO.Tharion, Distt. Fatehpur-212622
+Uttar Pradesh~271125~Jai-prabha, Gram-Gopalgram, Distt. Gonda-271 125
+Uttar Pradesh~243122~IVRI, Izatnagar, Distt. Bareilly-243122
+Uttar Pradesh~277504~PO. Sohoan, Distt. Ballia-277 504
+Uttar Pradesh~281001~Dairy Farm, Veterinary College, Distt. Mathura-281001
+Uttar Pradesh~229405~Dariapur, PO. Munsiganj, Distt. Rai Bareli-229405
+Uttar Pradesh~231001~Barakachha Farm, PO. Belhara Institute of Agricultural Science, Distt. Mirzapur-231001
+Uttar Pradesh~271801~Crop Research Station, Near Kisan Degree College, Distt. Bahraich-271 801
+Uttar Pradesh~207301~R.B.S. College, Awagarh, Distt. Etah-207 301
+Uttar Pradesh~228118~C/o Kamla Nehru Memorial Trust, PO. KNI, Lal Diggi Civil Lines, Distt. Sultanpur-228118
+Uttar Pradesh~~Vill.-Katia, Post-Manpur, Block & Tehsil-Biswan, Distt. Sitapur
+Uttar Pradesh~~Distt. Gorakhpur
+Uttar Pradesh~~Village Rajkiya Krishi Prakshetra, Mohanpura Block, Tehsil Kasganj, Distt. Kasganj
+Uttar Pradesh~~Village & PO Kathora, Block Jagdishpur, Tehsil Musafirkhana, Distt. Amethi
+Uttar Pradesh~~Distt. Bahraich
+Uttar Pradesh~~Distt. Badaun
+Uttar Pradesh~~Distt. Sambhal
+Uttar Pradesh~~Babugarh Block Simbhaoli Distt. Hapur
+Uttar Pradesh~~Village Jalalpur, Pargana Shamli, Distt. Shamli
+Uttar Pradesh~~Village Maheba Nankar, Block & Tehsil- Manakpur, Distt. Gonda
+Uttar Pradesh~~Village Rajkiya Krishi Prakshetra, Tarapur, Block Gajraula, The. Dhanaura, Distt. Amroha
+Uttar Pradesh~~Village Varasin, Block-Dharpatganj, Distt. Sultanpur
+Uttar Pradesh~~Village Amhit, Block Kirakat, Distt. Jaunpur
+Uttar Pradesh~~Village Ankushpur, Block Karanda, Tehsil Ghazipur, Distt. Ghazipur
+Uttar Pradesh~~Village Chittaura, Block & Tehsil- Jansath, Distt. Muzaffarnagar
+Uttar Pradesh~~Village Maheva (Manjhra Farm), Pargana-Shrinagar, Distt. Lakhimpur Kheri
+Uttar Pradesh~~Rajkiya Krishi Prakshetra, Jaitpur, Block and Tehsil Sandila Distt. Hardoi
+Uttar Pradesh~~Rajkiya Krishi Prakshetra Malpura Block, Tehsil Thakurdwara, Distt. Moradabad
+Uttar Pradesh~~Village Gabbapur Kala, Block Sirsiya, Tehsil Bhinga, Distt. Shravasti
+Bihar~~Lalganj S.M. Farm, Distt. Buxar
+Bihar~843320~Village & PO. Chainpura via Janakpur Road, Distt. Sitamarhi-843320
+Bihar~841313~Agricultural Farm, Manjhi, Distt. Saran-841313
+Bihar~852111~Distt. Agricultural Farm Raghopur, Distt. Supaul-852111
+Bihar~823003~Seed Multiplication Farm, Manpur, Distt. Gaya-823003
+Bihar~843329~Rani Pokhar, Near Zero Mile, Distt. Sheohar-843329
+Bihar~824112~Sirish Agricultural Farm, Distt. Aurangabad-824112
+Bihar~811115~Seed Multiplication Farm, Halsi, Distt. Lakhisarai-811115
+Bihar~845401~Pipra Kothi, Distt. East Champaran-845401
+Bihar~854316~PO. Thakurganj, Distt. Kishanganj-854316
+Bihar~~Distt. Gopalganj
+Bihar~813210~Sabour, Distt. Bhagalpur-813210
+Bihar~802212~Bikramganj, Distt. Rohtas-802212
+Bihar~854311~Distt. Araria-854311
+Bihar~854327~Jalalgarh, Distt. Purnea-854327
+Bihar~854105~PO.Tingachhia Distt. Katihar-854105
+Bihar~848113~Birauli, Distt. Samastipur-848113
+Bihar~845454~Regional Research Station, Bhagabanpurhat, Distt. Siwan-845454
+Bihar~845454~Madhopur Distt. West Champaran-845454
+Bihar~852113~Distt. Madhepura-852113
+Bihar~843126~At+ PO. Saraya Distt. Muzaffarpur-843126
+Bihar~~Seed Multiplication Farm, Mussi, Makhdumpur, Distt. Jahanabad
+Bihar~847302~Jale, Distt. Darbhanga-847302
+Bihar~844101~Hariharpur, Rajauli Hajipur Farm, Distt. Vaishali-844101
+Bihar~811105~Ariari, Distt. Sheikhpura-811105
+Bihar~847102~S.K. Choudhary Educational Trust, Basaith, Vill. Chandpura, Distt. Madhubani-847102
+Bihar~802301~SCADA, PO. Ara, Distt. Bhojpur-802301
+Bihar~848202~Khodawandpur-848 202, Distt. Begusarai
+Bihar~803110~Harnaut Distt. Nalanda-803 110
+Bihar~803214~Agwanpur, Barh, Distt. Patna-803 214
+Bihar~821116~Adhura Distt. Kaimur-821116
+Bihar~813102~Vijay Nagar, Distt. Banka-813 102
+Bihar~811201~PO. Shankarpur, Distt. Munger-811201
+Bihar~852201~Agwanpur, Distt. Saharsa-852201
+Bihar~805116~Sarvodya Ashram, At+PO Sokhodeora Distt. Nawadah-805116
+Bihar~~Mural Block, Sadikpur Distt. Muzaffarpur
+Bihar~~Sub-divisional Farm Distt. Khagaria
+Bihar~~State Seed Multiplication Farm, Lada Distt. Samastipur
+Bihar~~State Seed Multiplication Farm, Suket Distt. Madhubani
+Bihar~~State Seed Multiplication Farm, Parsauni Distt. East Champaran
+Bihar~~State Seed Multiplication Farm, Narkatiyaganj, Distt. West Champaran
+Bihar~~State Seed Multiplication Farm, Amas, Distt. Gaya
+Bihar~~Village Garo, Nawada, Distt. Jamui
+Jharkhand~~Seed Multiplication Farm, Gamharia Distt. Saraikela-Kharsawan
+Jharkhand~~Seed Multiplication Farm, Bano, Distt. Simdega
+Jharkhand~~Seed Multiplication Farm, Balumath, Distt. Latehar
+Jharkhand~~Agricultural Farm, Bena, Distt. Jamtara
+Jharkhand~814133~Near Sub-Divisional Agricultural Office, Godda-Pirpaiti Road, Distt. Godda-814133
+Jharkhand~825324~Jainagar, Distt. Koderma-825324
+Jharkhand~814101~Zonal Agricultural Research Station, PO.Khutabandh, Distt. Dumka-814101
+Jharkhand~816016~PO.Maheshpur Farm Distt. Pakur-816 016
+Jharkhand~834006~Old D.K.G.K. Office, PO. Lohardanga Distt. Lohardanga-834006
+Jharkhand~815301~PO. Bengabad, Near Block Office, Distt. Giridih-815 301
+Jharkhand~829121~PO. Petawar, Distt. Bokaro-829 121
+Jharkhand~832304~Darisai, Vill-Barakhurshi, PO.Giridhi, Distt. East Singhbhum-832 304
+Jharkhand~816109~PO. Sahibganj Farm Distt. Sahibganj-816 109
+Jharkhand~~Seed Multiplication Farm Kullu, Distt. Chatra
+Jharkhand~822114~Sub-Divisional Agricultural Farm, Distt. Garwah-822114
+Jharkhand~835331~Vikas Bharati, Bishunpur, Distt. Gumla-835331
+Jharkhand~822113~Daltonganj, Chianki, Distt. Palamau-822 113
+Jharkhand~814152~Sujani, PO. Ghorlash, Distt. Deoghar-814152
+Jharkhand~825301~Holycross, Near Kanari Hill, Distt. Hazaribagh-825 301
+Jharkhand~833203~Jagannathpur, Distt. West Singhbhum-833203
+Jharkhand~834008~PO. Morabadi, Distt. Ranchi-834008
+Jharkhand~~Diyankel Village, Torpa Block Distt. Khunti
+Jharkhand~~Distt. Ramgarh
+Andaman and Nicobar Islands~~Auckchung, Distt. Nicobar
+Andaman and Nicobar Islands~744101~Port Blair-744101
+Andaman and Nicobar Islands~~Govindapur, Mayabunder Tehsil, Distt. North and Middle Andaman
+Odisha~~Rajendra Experimental Farm, Distt. Bolangir
+Odisha~764048~Mungalguda, Malkangiri, Distt. Malkangiri-764048
+Odisha~~At. Krishna Chranpur, PO. Gopapur, Via Baramba, Distt. Cuttack
+Odisha~~At/PO. Rasulgarh, Plot No. 99/980 Distt. Jharsuguda
+Odisha~~Vill Ampara, PO. Dasthati, PS. Gop Distt. Puri
+Odisha~754160~At.Nimkana, Po-Manijanga, ViaTirole, Distt. Jagatsinghpur-754160
+Odisha~761016~At/PO. R.Udayagiri, Distt. Gajapati-761016
+Odisha~765022~OUAT Agriculture Farm At/Po Gunupur, Distt. Rayagada-765022
+Odisha~766105~At/PO/Distt. Nuapada-766 105
+Odisha~762014~At.Po-Butupali Distt. Boudh-762 014
+Odisha~757049~At/PO. Shyamakhunta Distt. Mayurbhanj-757 049
+Odisha~767017~Agricultural Farm PO. Bolangir Road Distt. Sonepur-767 017
+Odisha~756111~At/ PO Ranital, Distt. Bhadrak-756 111
+Odisha~764073~At/PO, Badakumari, Umerkote, Distt. Nabarangpur-764 073
+Odisha~770073~PO Kirei, Distt. Sundergarh-770 073
+Odisha~752070~At Panipoila, PO. Balugaon, Distt. Nayagarh-752 070
+Odisha~768025~RRTTS Campus, Chiplima, Distt. Sambalpur-768 025
+Odisha~754081~At PO. Barachana, Distt. Jajpur-754 081
+Odisha~754211~At Jajanga, PO. Kapaleshwar, Distt. Kendrapara-754 211
+Odisha~759001~RRTTS Campus, PO Mahisapet, Distt. Dhenkanal-759 001
+Odisha~759123~259, Vikash Nagar, PO. PTC, Distt. Angul-759 123
+Odisha~768102~At.Gambhirpalli, PO. Larambha, Distt. Bargarh-768102
+Odisha~766001~At/PO.Bhawanipatna, Distt. Kalahandi-766 001
+Odisha~754022~Ucchapada, Via Kota Sahi, Distt. Cuttack-754 022
+Odisha~761126~At Benakunda, PO. Dihapadhala via Bhanjanagar Distt. Ganjam-761 126
+Odisha~756023~At/PO. Devog, Baliapal, Distt. Balasore-756023
+Odisha~763002~P.Box No-10, Sunabeda, Distt. Koraput-763002
+Odisha~758002~Regional Research Station, Judia Farm, Distt. Keonjhar-758 002
+Odisha~762100~PO. Udyagiri, Distt. Kandhamal-762100
+Odisha~751002~CIFA at PO. Kausalayaganga, via Khurda, Distt. Khurda-751 002
+Odisha~~Vill.- Ankushpur, Tehsil- Berhampur, Distt. Ganjam
+Odisha~~Vill.- Angarapada, Tehsil- Jashipur, Distt. Mayurbhanj
+Odisha~~Vill.- Rourkela Town Unit No.-2, Tehsil- Rourkela, Distt. Sundergarh
+West Bengal~742135~Village Milebasa, PO.Kalukhali, P.S. Bhagwangola, Distt. Murshidabad-742135
+West Bengal~733216~Block Seed Farm Chopra, Distt. Uttar Dinajpur-733216
+West Bengal~711408~PO.Jagatballavpur, Distt. Howrah-711408
+West Bengal~712101~PO.Chinsurah, Distt. Hooghly-712101
+West Bengal~743222~812/1-Ashoknagar Distt. North 24 Parganas-743222
+West Bengal~713403~Central Research Inst. For Jute & Allied Fibre Bud Bud, Distt. Bardhaman-713 403
+West Bengal~736165~Pundibari, Distt. Coochbehar-736165
+West Bengal~732205~Block Seed Farm PO.Ratua, Distt. Malda-732 205
+West Bengal~733133~Regional Research Station Majhihan, Patiram Distt. Dakshin Dinajpur-733 133
+West Bengal~741234~PO.Gayeshpur, Distt. Nadia-741 234
+West Bengal~731236~Rathindra KVK, Palli Siksha Bhavan, PO.Sri Niketan, Distt. Birbhum-731236
+West Bengal~734301~Kalimpong, Distt. Darjeeling-734301
+West Bengal~723147~Kalayan, Vill-Bongabari, Vivekananda Nagar, Distt. Purulia-723 147
+West Bengal~735219~PO.Ramsha via Lataguri, Distt. Jalpaiguri-735219
+West Bengal~722207~WBCADC, Sonamukhi, Distt. Bankura-722207
+West Bengal~743338~C/O.Sri Ramkrishna Ashram, PO. Nimpith Ashram, Distt. South 24 Parganas-743338
+West Bengal~721505~Seva Bharati, Kapgari, Distt. West Medinipur-721505
+West Bengal~~Vill.-Arapanch, Mouza-Natagachi, Distt. South 24 Parganas
+West Bengal~~Distt. Malda
+West Bengal~~Distt. North 24 Parganas
+West Bengal~~North Farm of the ICAR-CRIJAF, Distt. North 24 Parganas
+West Bengal~~Eastern Regional Station (NDRI) Kalyani Distt. Nadia
+West Bengal~742408~Sargachi, PS Beldanga Distt. Murshidabad-742408
+Assam~~Distt. Hailakandi
+Assam~~Romai village, Distt. Dibrugarh
+Assam~~Gelaidingi Village, Distt. Darrang
+Assam~~Kaliapani near Teok, Distt. Jorhat
+Assam~~Dudhnoi, Distt. Goalpara
+Assam~~Chirakuta, Distt. Dhubri
+Assam~~Silagaon (Silapathar) Distt. Dhemaji
+Assam~781337~Sariahtoli, Distt. Nalbari-781337
+Assam~781316~Howly, Distt. Barpeta-781316
+Assam~783385~Bongaigaon, Distt. Bongaigaon-783385
+Assam~782460~Regional Agril. Research Station, Diphu Distt. Karbi Anglong-782460
+Assam~781017~Kahikuchi, Guwahati Distt. Kamrup-781017
+Assam~787032~RARS, North Lakhimpur Distt. Lakhimpur-787032
+Assam~782001~P.Box No.33, Shillongani, RARS, Distt. Nagaon-782001
+Assam~786125~Citrus Research Station, Gellapukhuri, Distt. Tinsukia-786125
+Assam~788710~RARS, Distt. Karimganj-788710
+Assam~785685~Nazira, SDAO Campus, Distt. Sibsagar-785685
+Assam~788025~Silchar, Distt. Cachar-788025
+Assam~~Khumtai, Distt. Golaghat
+Assam~783360~Gossaigaon, Telipara, Distt. Kokrajhar-783360
+Assam~784028~Napam, Tezpur, Distt. Sonitpur-784028
+Assam~~Sarbaherua under Pub Dalgaon, Distt. Udalguri
+Assam~~Distt. Bongaigaon
+Assam~~Distt. Morigaon
+Assam~~Vill.-Dhepargaon, Goreswar Revenue Circle Distt. Baksa
+Assam~~Village Sarvagram, P.S. Haflong, Distt. Dima Hasao
+Arunachal Pradesh~~Distt. Lohit
+Arunachal Pradesh~~Distt. Upper Subansiri
+Arunachal Pradesh~~Jachhapa, Yachuli, Distt. Lower Subansiri
+Arunachal Pradesh~~Karsingsa Animal Husbandry Farm, Distt. Papumpare
+Arunachal Pradesh~~Korak, Geku township, Distt. Upper Siang
+Arunachal Pradesh~~Pampoli, PO. Seppa, Distt. East Kameng
+Arunachal Pradesh~~Distt. Tawang
+Arunachal Pradesh~791102~College of Horticulture & Forestry, CAU, Pasighat-791102, Distt. East Siang
+Arunachal Pradesh~~Dirang, Distt. West Kameng
+Arunachal Pradesh~786629~PO.Deomali, Distt. Tirap-786629
+Arunachal Pradesh~~Distt. Agril. Officer, Roing, Distt. Lower Dibang Valley
+Arunachal Pradesh~790051~Basar, Distt. West Siang-790051
+Arunachal Pradesh~~Jairampur, Distt. Changlang
+Arunachal Pradesh~~Metengliang Village, Hayuliang P.O., Distt. Anjaw
+Arunachal Pradesh~~Niaunu vill. P.S Longding, Distt. Longding
+Arunachal Pradesh~~Village Chomi, PS Koloriang, Distt. Kurung Kumey
+Arunachal Pradesh~~Village Anini Town, Distt. Dibang Valley
+Sikkim~~Geba near Geyzing, Distt. West Sikkim
+Sikkim~~Namthang, Distt. South Sikkim
+Sikkim~737402~Tadong, Gangtok, Distt. North Sikkim-737402
+Manipur~~Hundung village, Distt. Ukhrul
+Manipur~~Monsdang Pantha Village, Distt. Chandel
+Manipur~~Pearsonmun village, Distt. Churachandpur
+Manipur~~Charoi-Chagotlong Village Distt. Tamenglong
+Manipur~~Andro village, Distt. Imphal East
+Manipur~~Wangbal Rice Research Station, Distt. Thoubal
+Manipur~785134~Utlou, PO. Nambol Distt. Bishnupur-785134
+Manipur~795129~Sylvan KVK, Hengbung, PO. Kangpokpi Distt. Senapati-795129
+Manipur~795004~ICAR Manipur Centre, Lamphelpat, Distt. Imphal West-795004
+Meghalaya~793001~Fruits Garden, Dhankheti, Shillong, Distt. Jaintia Hills-793001
+Meghalaya~793001~Fruits Garden, Dhankheti, Shillong Distt. East Khasi Hills-793001
+Meghalaya~793001~Fruits Garden, Dhankheti, Shillong, Distt. West Khasi Hills-793001
+Meghalaya~793103~Umroi Road, Barapani Distt. Ri-bhoi-793103
+Meghalaya~794005~Sangsanggiri Dobasipara, Tura, Distt. West Garo Hills-794005
+Meghalaya~~Distt. East Garo Hills
+Meghalaya~~Distt. South Garo Hills
+Mizoram~796001~Chhatla, Aizawl, Distt. Chhimtuipui-796001
+Mizoram~~Sihtlangpuiram Chhung, Distt. Lawngtlai
+Mizoram~~Lengpui, Distt. Mamit
+Mizoram~~N. Vanlaiphai, Distt. Serchhip
+Mizoram~796007~College of Vet. Sciences & Animal Husbandry, Distt. Aizawl-796007
+Mizoram~~Distt. Champhai
+Mizoram~796701~KVK Hnathial, Distt. Lunglei-796701
+Mizoram~796081~KVK Kolasib, PO. Kolasib Distt. Kolasib-796081
+Nagaland~~Longasachung Village at Satlsuphen, Distt. Wokha
+Nagaland~~Aboi, Distt. Mon
+Nagaland~~Tesophenyu, Distt. Kohima
+Nagaland~~Kuthur Seed Farm, Distt. Tuensang
+Nagaland~~Lumami, Distt. Zunheboto
+Nagaland~797106~Pfutsero, Distt. Phek-797 106
+Nagaland~798601~KVK Yisemyong, SARS, P.Box No.23, Distt. Mokokchung-798601
+Nagaland~797106~Jharnapani, Distt. Dimapur-797 106
+Nagaland~~Naga Kaho Junction, Kukphang Village, Distt. Longleng
+Nagaland~~Village Jalukie Town, Distt. Peren
+Nagaland~~Longtroktrok, Distt. Kiphire
+Tripura~~Salema Model Orchard, Distt. Dhalai
+Tripura~~Panisagar Progeny Orchard, Distt. North Tripura
+Tripura~799144~Birchandra Manu, Manpathar Distt. South Tripura-799 144
+Tripura~799207~Divyodaya, Chebri, Distt. West Tripura-799207
+Tripura~~Vill. Belbari, Jirnia at Champaknagar Town, Distt. West Tripura
+Tripura~~Rangkang Farm, Amarpur, Distt. Gomati
+Tripura~~Chantail Orchard, Kailasahar, Distt. Unakoti
+Tripura~~Village Latiacharra under Bishramganj, Distt. Sepahijala
+Maharashtra~~Distt. Buldana
+Maharashtra~~Distt. Beed
+Maharashtra~~Village Sisa (Udegaon), Taluka & Distt. Akola
+Maharashtra~410504~Gramonnati Mandal, Village Narayangaon, Tal.Junnar Distt. Pune-410504
+Maharashtra~~Distt. Satara
+Maharashtra~~Distt. Jalgaon
+Maharashtra~413512~Chincholirao Wadi, C/o Abhinav College, MIDC, Distt. Latur-413512
+Maharashtra~445001~Waghapur Road, PO. & Distt. Yavatmal-445001
+Maharashtra~441614~Hiwara, Post Ratnara, Distt. Gondia-441614
+Maharashtra~442605~PO. Sonapur, Distt. Gadchiroli-442 605
+Maharashtra~413601~Ausa Road, PO.Tuljapur Distt. Osmanabad-413601
+Maharashtra~410201~PO. Karjat-410201, Distt. Raigarh
+Maharashtra~441802~PO. Sakoli, Distt. Bhandara-441802
+Maharashtra~431701~Tondapur, PO. Waranga Tal. Kalamnuri, Distt. Hingoli-431 701
+Maharashtra~425412~At & PO. Kolde, Distt. Nandurbar-425412
+Maharashtra~441222~PO. Sindewahi, Distt. Chandrapur-441222
+Maharashtra~444602~Madhuban Colony, Camp, Distt. Amravati-444 602
+Maharashtra~444701~PO.Badnera (Durgapur) Distt. Amravati-444 701
+Maharashtra~416616~PO. Kirol, Tal. Malvan Distt. Sindhudurg-416 616
+Maharashtra~440010~Post Box No. 2, Post Shankar Nagar, Distt. Nagpur-440 010
+Maharashtra~422222~Dnyanagangotri, Near Gangapur Dam, Distt. Nashik-422 222
+Maharashtra~431401~P.B.No. 33, Jitur Road, Distt. Parbhani-431401
+Maharashtra~416112~PO. Talasade, Tal.Hathkangale Distt. Kolhapur-416 112
+Maharashtra~443402~PO. Jalgaon, Jamod, Distt. Buldana-443402
+Maharashtra~431602~Pokharni Phata Purana Road, PO. Limbgaon, Distt. Nanded-431602
+Maharashtra~413001~At: Khed, PO. Kegaon, Barshi Road, Distt. Solapur-413001
+Maharashtra~444506~PO. Risod, Loni Road Distt. Washim-444 506
+Maharashtra~431517~Post Box No:28, PO. Ambajogai Distt. Beed-431 517
+Maharashtra~415110~PO. Kalwade, Tal. Karad, Distt. Satara-415110
+Maharashtra~413115~Sharda Nagar, Malegaon Colony, PO. Baramati, Distt. Pune-413115
+Maharashtra~413737~PO Babhleshwar, Tal. Rahata, Distt. Ahmednagar-413 737
+Maharashtra~416306~PO. Kanchanpur, Tal. Miraj Distt. Sangli-416 306
+Maharashtra~431203~Kharpudi Post Box No: 45, Distt. Jalna-431 203
+Maharashtra~425508~PO. Pal, Tal. Raver Distt. Jalgaon-425 508
+Maharashtra~431005~Paithan Road, Distt. Aurangabad-431 005
+Maharashtra~415629~PO.Shirgaon, Distt. Ratnagiri-415 629
+Maharashtra~424004~Parola Road, Distt. Dhule-424004
+Maharashtra~422001~PO. Selsura, Distt. Wardha-422 001
+Maharashtra~401703~PO. Kosbad Hill, Distt. Thane-401703
+Maharashtra~~Vadel, Taluka Malegaon Distt. Nashik
+Maharashtra~~Agricultural Research Station, Mohol, Distt. Solapur
+Maharashtra~~Village Gandheli, Tq. & Distt. Aurangabad
+Maharashtra~~Village Sagroli, Taluka Biloli Distt. Nanded
+Maharashtra~~Dahigaon Village, Shevgaon Taluka, Distt. Ahmednagar
+Maharashtra~~Vill. Sangvi (Railway) Tq. Darwha, Distt. Yavatmal
+Maharashtra~~Village Badnapur, Tq. Badnapur, Distt. Jalna
+Maharashtra~~Distt. Kolhapur
+Maharashtra~~Village Tadsar, Tq. Kadegaon, Distt. Sangli
+Maharashtra~~Village Dudhbardi, Tq. Kalmeshwar, Distt. Nagpur
+Gujarat~~Village Sansora, Distt. Bhavnagar
+Gujarat~~Kodinar Taluka, Distt. Junagadh
+Gujarat~396450~Navsari NAU Campus, Distt. Navsari-396 450
+Gujarat~~Seed Multiplication Farm, Dediyapada, Distt. Narmada
+Gujarat~363520~Nanakanthasar, Ta.-Chotila, Distt. Surendranagar-363520
+Gujarat~378210~Dethali, Distt. Kheda-378210
+Gujarat~389340~CIAH Vejalpur (Godhra) Distt. Panchmahal-389340
+Gujarat~382711~Kherva, Distt. Mehsana-382711
+Gujarat~383255~Khedbrahma, Distt. Sabarkantha-383255
+Gujarat~382230~Arnej, Ta-Dholka, Distt. Ahmedabad-382 230
+Gujarat~394650~Regional Rice Research Station, Vyara, Distt. Tapi-394650
+Gujarat~365601~Agril. Research Farm, Keria Road, Distt. Amreli-365601
+Gujarat~~Main Dry Farming Research Station, Targhadia, Distt. Rajkot
+Gujarat~361006~Air Force Road, Distt. Jamnagar-361006
+Gujarat~360579~Khapat, Distt. Porbandar-360579
+Gujarat~393130~Po-Chaswad, Ta.Valiya, Distt. Bharuch-393130
+Gujarat~391125~Gola Gamdi, PO-Bahadarpur, Distt. Vadodara-391125
+Gujarat~396191~Ta. Kaparada, Distt. Valsad-396191
+Gujarat~384130~Samoda, Ganwada Tal. Sidhpur, Distt. Patan-384130
+Gujarat~370421~Ta. Mundra, PO. Sadau, Distt. Kutch-370 421
+Gujarat~387240~Anand Devataj Sojitra Distt. Anand-387240
+Gujarat~382620~Randheja, Distt. Gandhinagar-382620
+Gujarat~385535~Deesa, Distt. Banaskantha-385535
+Gujarat~389380~Devgarh Baria, Distt. Dahod-389380
+Gujarat~~RRS Kukma, Bhuj Distt. Kutch
+Gujarat~~Cotton Research Station, Athwaline Distt. Surat
+Gujarat~~TDS Farm, Pipalia, Ta. Dhoraji, Distt. Rajkot
+Gujarat~~Distt. Banaskantha
+Gujarat~~Distt. Morbi
+Goa~~Panaji, Distt. South Goa
+Goa~403402~ICAR Research Complex for Goa, Ela, Old Goa Taluka Tiswadi, Distt. North Goa-403 402
+Chhattisgarh~~At Dumerbahar (Pathalgaon), Distt. Jashpur
+Chhattisgarh~~Vill. Singarbhata, Distt. Kanker
+Chhattisgarh~~Government Farm at Surgi, Distt. Rajnandgaon
+Chhattisgarh~~Distt. Korba
+Chhattisgarh~~Kendriya Vidyalaya, Distt. Dantewada
+Chhattisgarh~493118~Bhapradih Irrigation Colony Balodabazar Road, Distt. Balodabazar-493 118
+Chhattisgarh~495668~Near district Panchayat, Janjgir, Distt. Janjgir-Champa-495668
+Chhattisgarh~496001~Distt. Raigarh-496001
+Chhattisgarh~493773~Polytechnic Campus, Rudri, Distt. Dhamtari-493773
+Chhattisgarh~~Trimurty Colony, Distt. Mahasamund
+Chhattisgarh~~P.Box No.03, Ajirma Farm, Ambikapur Distt. Surguja
+Chhattisgarh~491001~P.Box. No. 6, Anjora, Distt. Durg-491001
+Chhattisgarh~494005~Kumharwand Farm, Jagdalpur, Distt. Bastar-494 005
+Chhattisgarh~~Sarkanda Farm, Distt. Bilaspur
+Chhattisgarh~~Village Jaber, Balrampur Tehsil, Distt. Surguja
+Chhattisgarh~~Govt. Agricultural Farm, Kerlapal, Distt. Narayanpur
+Chhattisgarh~~Village Kokdi, Gariyaband Block, Distt. Gariyaband
+Chhattisgarh~~Vill. Panarapura, Distt. Bijapur
+Chhattisgarh~~Distt. Raipur
+Chhattisgarh~~Distt. Surguja
+Chhattisgarh~~Village Jhal, Distt. Bemetara
+Chhattisgarh~~Village Gidhpuri & Chatarkhar, Distt. Mungeli
+Chhattisgarh~~Tropical Fruit Research Station, Keshra, Mainpat, Distt. Surguja
+Chhattisgarh~~Village Araud, Distt. Balod
+Chhattisgarh~~Village Murtonda, Distt. Sukma
+Chhattisgarh~~Village Purvi Borgaon, Distt. Kondagaon
+Madhya Pradesh~~Village Hamirpur, Distt. Datia
+Madhya Pradesh~~Village Aawari, Distt. Ashoknagar
+Madhya Pradesh~~Village Shankarpura Khurd, Distt. Burhanpur
+Madhya Pradesh~~Near Subha Motor, Katla, Distt. Mandla
+Madhya Pradesh~~Bataggakhurd, Distt. Badwani
+Madhya Pradesh~~Vill. Darbrohatrict, Distt. Umaria
+Madhya Pradesh~~MP State Seeds and Farm Development Corporation, Vill-Baroda, Distt. Sheopur
+Madhya Pradesh~455111~Balgarh Farm, PO. Balgarh, Distt. Dewas-455111
+Madhya Pradesh~~PO. Katangi Kala, Village Padaria, Distt. Katni
+Madhya Pradesh~472001~Nowgaon, Pan Research Centre, Distt. Chhatarpur-472001
+Madhya Pradesh~~Fatehpur, Distt. Shivpuri
+Madhya Pradesh~461110~Powarkheda, Distt. Hoshangabad-461 110
+Madhya Pradesh~476001~PO. Jaura Khurd, AB Road, Distt. Morena-476001
+Madhya Pradesh~470002~Zonal Agriculture Research Station, Bamhori, PO. Rajaua, Distt. Sagar-470 002
+Madhya Pradesh~451001~Zonal Agricultural Research Station, Distt. Khargone-451 001
+Madhya Pradesh~465001~Girwar Farm, Distt. Shajapur-465001
+Madhya Pradesh~458001~College of Horticulture, Distt. Mandsaur-458001
+Madhya Pradesh~482004~Distt. Jabalpur-482 004
+Madhya Pradesh~~Distt. Harda
+Madhya Pradesh~470661~Jaisawal Quarters, Civil Ward No.2, Distt. Damoh-470661
+Madhya Pradesh~~Shashtri Bhawan, Station Gunj Area, Distt. Narsinghpur
+Madhya Pradesh~466551~Near Village Naktara, PO.Bankhedi, Raisen Sagar Road, Distt. Raisen-466551
+Madhya Pradesh~481880~Tribal Agricultural Research Station, Distt. Dindori-481 880
+Madhya Pradesh~474002~College of Agriculture, Distt. Gwalior-474002
+Madhya Pradesh~486001~Kuthulia Farm, Distt. Rewa-486 001
+Madhya Pradesh~460004~Betul Bazar, Distt. Betul-460004
+Madhya Pradesh~488001~Laxmipur, Distt. Panna-488001
+Madhya Pradesh~454001~Post Box No.18, Distt. Dhar-454 001
+Madhya Pradesh~462043~CRDE, Vill-Sewania Ichhwar, Distt. Sehore-462043
+Madhya Pradesh~477001~Etawa Road, Distt. Bhind-477001
+Madhya Pradesh~452020~Kasturbagram, Khandwa Road, Distt. Indore-452 020
+Madhya Pradesh~450001~College of Agriculture, Jaswadi Road, Distt. Khandwa-450 001
+Madhya Pradesh~472001~Kundeshwar, Distt. Tikamgarh-472001
+Madhya Pradesh~480661~Block Office Compound, Distt. Seoni-480 661
+Madhya Pradesh~465661~Kothi Bagh, Biaora, Distt. Rajgarh-465 661
+Madhya Pradesh~473101~Raghogarh Naka Aron Distt. Guna-473 101
+Madhya Pradesh~457339~Shiksha Samiti, Kalukheda, Distt. Ratlam-457339
+Madhya Pradesh~486661~Karaundia Distt. Sidhi-486 661
+Madhya Pradesh~484001~Technical School Campus, Rewa Road, Distt. Shahdol-484 001
+Madhya Pradesh~481115~Badgaon, PO. Pala Distt. Balaghat-481115
+Madhya Pradesh~464228~Sri Malwa Mahila Vikas Samiti PO. Sirjon, Distt. Vidisha-464228
+Madhya Pradesh~485331~Majhgaon, Distt. Satna-485 331
+Madhya Pradesh~457661~JNKVV Farm, Rajgarh Naka, Distt. Jhabua-457661
+Madhya Pradesh~480001~Chandangaon, Distt. Chhindwara-480001
+Madhya Pradesh~462038~Berasia Road, Distt. Bhopal-462 038
+Madhya Pradesh~~Deora Tehsil, Distt. Singrauli
+Madhya Pradesh~~Vill.Borekhed, Distt. Alirajpur
+Madhya Pradesh~~Vill.Jagpura, Distt. Agar Malwa
+Madhya Pradesh~~Village Deora, Distt. Singrauli
+Madhya Pradesh~~Vill.Manawar-Semalda, Distt. Dhar
+Madhya Pradesh~~Village Bijora, Tehsil Devori, Distt. Sagar
+Madhya Pradesh~~Village Bijora, Tehsil Devori, Distt. Chhindwara
+Tamil Nadu~~Distt. Ariyalur
+Tamil Nadu~636809~State Seed Farm, Papparappatty, Pennagaram Tk Distt. Dharmapuri-636 809
+Tamil Nadu~626107~Regional Research Station, Kovilangulam, Aruppukottai Distt. Virudhunagar-626107
+Tamil Nadu~623313~Puluderi, Kulithalai, Distt. Karur-623313
+Tamil Nadu~621115~Valikandapuram, Distt. Perambalur-621 115
+Tamil Nadu~622303~National Pulse Research Centre, Vamban Colony, Distt. Pudukottai-622303
+Tamil Nadu~623503~Coastal Saline Research Centre, Distt. Ramanathapuram-623503
+Tamil Nadu~629161~Horticultural Research Station, Pechiparai, Distt. Kanyakumari-629161
+Tamil Nadu~625104~Agricultural College & Research Institute, Distt. Madurai-625 104
+Tamil Nadu~604001~Oilseeds Research Station, Tindivanam, Distt. Villupuram-604 001
+Tamil Nadu~632104~Virinjipuram, Distt. Vellore-632 104
+Tamil Nadu~602025~Tirur, Distt. Thiruvallur-602 025
+Tamil Nadu~614404~Needamangalam Distt. Tiruvarur-614 404
+Tamil Nadu~611108~Sikkal, Distt. Nagapattinam-611 108
+Tamil Nadu~637001~Veterinary College & Research Institute, Distt. Namakkal-637 001
+Tamil Nadu~630206~Kundrakudi, Distt. Sivagangai-630 206
+Tamil Nadu~613402~Usilampatti, Manyeripatti, Distt. Thanjavur-613 402
+Tamil Nadu~628102~Vegaikulam, Mudivithanedal Post, Distt. Tuticorin-628102
+Tamil Nadu~636203~Sandhiyur Mallur via, Distt. Salem-636 203
+Tamil Nadu~625520~Kamatchipuram, Distt. Theni-625 520
+Tamil Nadu~627852~Urmelalagian, Ayikudi PO. Tenkasi, Distt. Tirunelveli-627 852
+Tamil Nadu~635120~Mallinayanapalli PO. Elumichangiri-635120 Distt. Krishnagiri
+Tamil Nadu~604410~Kilnelli Village, Chithathur Post Cheyyar TK, Distt. Tiruvannamalai-604 410
+Tamil Nadu~638452~57, Bharathi Street, Gobichettipalayam, Distt. Erode-638 452
+Tamil Nadu~624302~Gandhigram, Distt. Dindigul-624 302
+Tamil Nadu~606001~Vridhachalam, Distt. Cuddalore-606 001
+Tamil Nadu~603203~Kattankulathur Post Kattupakkam, Distt. Kancheepuram-603 203
+Tamil Nadu~643101~UPASI KVK, Glenview, Coonoor, Distt. Nilgiris-643101
+Tamil Nadu~641113~PO. Vivekanandapuram, Seeliyur, Karamadai Block, Distt. Coimbatore-641 113
+Tamil Nadu~639115~Sirugamani, Distt. Tiruchirappalli-639115
+Tamil Nadu~~Kural, Chinnasalem, Distt. Villupuram
+Tamil Nadu~~State Seed Farm Pongalur, Palladam Taluk, Distt. Tiruppur
+Tamil Nadu~~HRS Woodhouse farm, Ooty, Distt. Nilgiris
+Puducherry~605009~Kurambapet, Distt. Puducherry-605 009
+Puducherry~609607~Madur, Distt. Karaikal-609 607
+Puducherry~~Village Mettacur, Distt. Yanam
+Andhra Pradesh~515001~DCMS Building, Kamalanagar, Distt. Anantapur-515001
+Andhra Pradesh~515761~ANGRAU, Jainagar Colony Kalyandurg, Distt. Anantapur-515761
+Andhra Pradesh~517520~Karakambadi post, Renigunta mandal, Distt. Chittoor-517 520
+Andhra Pradesh~517234~Kalikiri, Distt. Chittoor-517234
+Andhra Pradesh~533297~Central Tobacco Research Institute, Kalavacharla, Rajanagaram Mandal, Distt. East Godavari-533 297
+Andhra Pradesh~~Garudapuram Village, Kalyandurg Mandal, Distt. Anantapur
+Andhra Pradesh~522309~Vinayashram, Cherukupalli Mandal, Distt. Guntur-522 309
+Andhra Pradesh~522034~Lam, Distt. Guntur-522034
+Andhra Pradesh~516003~Utukur, Distt. Kadapa-516003
+Andhra Pradesh~521133~Agricultural Research Station, Ghantasala-521 133, Distt. Krishna
+Andhra Pradesh~518360~Upstairs Andhra Bank, Yemmiganur-518360, Distt. Kurnool
+Andhra Pradesh~524004~Mini By Pass Road, Distt. Nellore-524004
+Andhra Pradesh~523247~Agril. Research Station PO: Darsi, Distt. Prakasam-523247
+Andhra Pradesh~523105~CTRI Premises, Kandukur-523 105, Distt. Prakasam
+Andhra Pradesh~532185~Amadalavalasa, Distt. Srikakulam-532 185
+Andhra Pradesh~531061~BCT KVK, Haripuram, Rambilli Mandal, Distt. Visakhapatnam-531061
+Andhra Pradesh~535523~PO: Rastakuntubai, Distt. Vizianagaram-535523
+Andhra Pradesh~517501~PO. Karakambadi Vanasthali, Tirupathi, Distt. Chittoor-517501
+Andhra Pradesh~534101~Dr.Y.S.R.Horticultural University, Venkataramannagudem, Distt. West Godavari-534 101
+Andhra Pradesh~534199~Undi-534 199, Distt. West Godavari
+Andhra Pradesh~~Distt. Nellore
+Andhra Pradesh~~Vonipenta village, Mydukur Mandal, Distt. Kadapa
+Telangana~504001~Ramnagar, Distt. Adilabad-504001
+Telangana~505122~Jaya Prakashnagar, Jammikunta, Distt. Karimnagar-505122
+Telangana~505212~Ramagirikhilla, Ratnapur Kamanpur, Distt. Karimnagar-505212
+Telangana~507165~Wyra, Distt. Khammam-507 165
+Telangana~509110~Youth For Action, Madanapuram Kothakota Mandal, Distt. Mahabubnagar-509110
+Telangana~502220~DDS KVK, PO.Box No.214, Didigi Village, Zaheerabad, Distt. Medak-502220
+Telangana~508201~Gaddipally Village Garedepally Mandal, Distt. Nalgonda-508 201
+Telangana~508207~Kampasagar, Babusaipet Post-508 207, Distt. Nalgonda
+Telangana~503188~Rudrur, Distt. Nizamabad-503188
+Telangana~501505~Hayathnagar Research Farm, Distt. Rangareddy-501 505
+Telangana~~Malyal, Mahabubabad, Distt. Warangal
+Telangana~506166~LRS, Mamnoor, Distt. Warangal-506166
+Telangana~~Village Tuniki, Kowdipally Mandal, Distt. Medak
+Karnataka~560065~Chandurayanghalli, Distt. Ramanagara-560065
+Karnataka~~Distt. Tumkur
+Karnataka~561205~Hadonahalli Village, Doddaballapur Taluk, Distt. Bangalore Rural-561 205
+Karnataka~587101~Agricultural Research Station, Distt. Bagalkot-587101
+Karnataka~580005~Saidapur Farm, Distt. Dharwad-580 005
+Karnataka~583227~ARS Campus, Kanakagiri Road Gangavati, Distt. Koppal-583 227
+Karnataka~585101~Agricultural Research Station, Aland Road, Distt. Gulbarga-585101
+Karnataka~586101~Regional Agricultural Research Station, PO. & Distt. Bijapur-586101
+Karnataka~581401~Banvasi Road, Sirsi, Distt. Uttara Kannada-581401
+Karnataka~571405~VC Farm, Distt. Mandya-571 405
+Karnataka~577204~Zonal Agricultural Research Station, Navile, Distt. Shimoga-577204
+Karnataka~572202~Zonal Agricultural Research Station, Konehally, Tiptur-572202, Distt. Tumkur
+Karnataka~576213~Zonal Agricultural Research Station, Brahmavar, Distt. Udupi-576213
+Karnataka~572143~Babbur Farm, Hiriyur, Distt. Chitradurga-572143
+Karnataka~575002~Agricultural Research Station, Kankanady Mangalore, Distt. Dakshina Kannada-575 002
+Karnataka~571313~Seed Farm, Hardanahally, Distt. Chamarajanagar-571313
+Karnataka~577004~Anubhava Mantap, P.B.No.303 Distt. Davanagere-577 004
+Karnataka~584101~P.B.No. 24, Distt. Raichur-584 101
+Karnataka~583138~Hagari, Distt. Bellary-583 138
+Karnataka~571129~Suttur, Nanjangud Taluk, Distt. Mysore-571 129
+Karnataka~573217~Kandail, Distt. Hassan-573 217
+Karnataka~585401~Post Box No.58, Distt. Bidar-585 401
+Karnataka~577132~Agricultural Research Station, Mudigere, Distt. Chikmagalur-577132
+Karnataka~582205~Hulkoti, Distt. Gadag-582 205
+Karnataka~581135~Hanumanmatti, Ranebennur, Distt. Haveri-581 135
+Karnataka~571213~Gonikoppal, Distt. Kodagu-571213
+Karnataka~~Mattikipp Village, Bailhongal Taluk, Distt. Belgaum
+Karnataka~~Village Raddewadgi, Taluk-Jewargi, Distt. Gulbarga
+Karnataka~~Tamka Farm, Distt. Kolar
+Karnataka~~Distt. Bijapur
+Karnataka~~Distt. Yadgir
+Kerala~686566~Regional Agricultural Research Station, Kumarakom, Distt. Kottayam-686566
+Kerala~670142~Panniyur, PO. Kanhirangad, Taliparamba Distt. Kannur-670142
+Kerala~679573~Kelappaji College of Agriculture Engineering & Technology, Tavanur, Distt. Malappuram-679 573
+Kerala~680656~Vellanikkara Distt. Thrissur-680 656
+Kerala~690533~CPCRI Regional Station, PO. Krishnapuram, Kayamkulam, Distt. Alappuzha-690 533
+Kerala~691550~Sadanandapuram, Distt. Kollam-691550
+Kerala~685619~Santhanpara, Distt. Idukki-685 619
+Kerala~689545~Kolabhagon, Thadiyoor, Distt. Pathanamthitta-689 545
+Kerala~671124~PO. Kudlu, Distt. Kasaragod-671124
+Kerala~673528~Peruvannamuzhi, Distt. Kozhikode-673 528
+Kerala~673593~Ambalavayal, Distt. Wayanad-673593
+Kerala~679306~Pattambi, Distt. Palakkad-679 306
+Kerala~695543~Mitraniketan, Vellanad, Distt. Thiruvananthapuram-695 543
+Kerala~682505~Narakkal, Distt. Ernakulam-682505
+Lakshadweep~682558~PO. Kiltan Island, Distt. Lakshadweep-682 558
+Himachal Pradesh~175142~RRS, Kukumseri, Distt. Lahaul and Spiti-175 142
+Himachal Pradesh~174029~Research Sub Station, Berthin, Distt. Bilaspur-174 029
+Himachal Pradesh~173215~PO. & Teh. Kandaghat, Distt. Solan-173215
+Himachal Pradesh~176001~Doonga Bazar, Kangra, Distt. Kangra-176 001
+Himachal Pradesh~172107~Reckong Peo, Distt. Kinnaur-172 107
+Himachal Pradesh~171207~Near Petrol Pump, Rohru, Distt. Shimla-171 207
+Himachal Pradesh~174303~Rampur, Distt. Una-174 303
+Himachal Pradesh~174402~Sundernagar, Distt. Mandi-174 402
+Himachal Pradesh~176310~VPO. Saru, Distt. Chamba-176 310
+Himachal Pradesh~177044~Bara, Distt. Hamirpur-177 044
+Himachal Pradesh~175125~Bajaura, Distt. Kullu-175 125
+Himachal Pradesh~173001~Regional Research Station, Dhaulakuan, Distt. Sirmaur-173 001
+Himachal Pradesh~~Village Tabo, Distt. Lahaul and Spiti
+Jammu and Kashmir~~Vill. Tanda Dera Baba Bahadur Singh, Teh. Reasi, Distt. Udhampur
+Jammu and Kashmir~193502~Putshee, Distt. Bandipora-193 502
+Jammu and Kashmir~193222~Gushee, Distt. Kupwara-193 222
+Jammu and Kashmir~~Pombay, Distt. Kulgam
+Jammu and Kashmir~185131~Regional Research Station, VPO. Tandwal, Distt. Rajouri-185 131
+Jammu and Kashmir~182221~Gwari, Bhaderwah, Distt. Doda-182 221
+Jammu and Kashmir~190001~Shuhama, P.Box No.1277, GPO, Distt. Ganderbal-190 001
+Jammu and Kashmir~191111~Old Airport, P.Box No.91, GPO Srinagar Distt. Srinagar-191 111
+Jammu and Kashmir~184104~Kalibari, Distt. Kathua-184104
+Jammu and Kashmir~181102~R.S. Pura, Distt. Jammu-181102
+Jammu and Kashmir~190001~Malangpura, PB. No. 1228, GPO Srinagar Distt. Pulwama-190 001
+Jammu and Kashmir~~Vill. Balpora, Distt. Shopian
+Jammu and Kashmir~~Vill. Kreri & Nowpora, Tehsil Dooru, Distt. Anantnag
+Jammu and Kashmir~~Vill. Hamchipora, Distt. Budgam
+Jammu and Kashmir~~Vill. Hardubani, Lalpura, Tangmarg Tehsil, Distt. Baramulla
+Jammu and Kashmir~~Pulse Research Sub-station, Arazi, Distt. Samba
+Jammu and Kashmir~~Dawar, Gurez Tehsil, Distt. Bandipora
+Ladakh~~SKUAST (K), P.Box No.146, Choglam Road, Housing Colony, Distt. Leh
+Ladakh~~SKUAST (K), Distt. Kargil
+Ladakh~~Nyoma (Changthang), Distt. Leh
+Ladakh~~Village Padam, Tehsil Zanskar, Distt. Kargil
+Punjab~144039~Opp. DIPS School Nakodar Road, Noor Mahal, Distt. Jalandhar-144039
+Punjab~142001~VPO. Budh Singh Wala, Distt. Moga-142 001
+Punjab~140001~PAU RRS, Haveli Kalan, Distt. Roopnagar-140001
+Punjab~141114~Samrala, Distt. Ludhiana-141 114
+Punjab~143001~Usman, Distt. Amritsar-143 001
+Punjab~152026~Goneana, Distt. Muktsar-152 026
+Punjab~~Shamsher Nagar, Sirhind, Distt. Fatehgarh Sahib
+Punjab~151203~PAU Regional Research Station, Distt. Faridkot-151 203
+Punjab~148001~Kheri, Distt. Sangrur-148 001
+Punjab~144516~VPO Langroya, Distt. Nawanshahr-144 516
+Punjab~151001~Dabwali Road, Near Kheti Bhawan, Distt. Bathinda-151 001
+Punjab~147001~Post Box No.22, Distt. Patiala-147 001
+Punjab~152001~Mallewal Road, Distt. Ferozepur-152 001
+Punjab~146105~Vill. Bahowal, PO. Mahilpur, Distt. Hoshiarpur-146 105
+Punjab~144620~J.J. Farm, Sultanpur Road, PO. Sheikhupur, Distt. Kapurthala-144 620
+Punjab~143521~PAU Research Station, Distt. Gurdaspur-143 521
+Punjab~~Majra, Distt. Sahibzada Ajit Singh Nagar
+Punjab~~Panchayat Booh, Distt. Tarn Taran
+Punjab~~Handitya, Distt. Barnala
+Punjab~~Distt. Fazilka
+Uttarakhand~~Distt. Bageshwar
+Uttarakhand~263135~Jeolikote, Distt. Nainital-263135
+Uttarakhand~246441~Gwaldam, Distt. Chamoli-246441
+Uttarakhand~249404~Dhanauri Distt. Haridwar-249404
+Uttarakhand~263651~Chaubatia, Ranikhet, Distt. Almora-263651
+Uttarakhand~246123~VCSGCH, Bharsar, Via Chipalghat Distt. Pauri Garhwal-246123
+Uttarakhand~246439~Jakhdhar, Via Guptakashi Distt. Rudraprayag-246439
+Uttarakhand~244713~Sugarcane Research Centre, Bajpur Road, Kashipur, Distt. Udham Singh Nagar-244713
+Uttarakhand~262501~PO. Gaina Ancholi, Distt. Pithoragarh-262501
+Uttarakhand~248001~Dhakrani, PO. Herbertpur, Distt. Dehradun-248001
+Uttarakhand~249196~Chinyalisaur, Distt. Uttarkashi-249196
+Uttarakhand~262524~PO. Gulchora, Lohaghat, Distt. Champawat-262524
+Uttarakhand~249199~GBPUAT Hill Campus, Ranichauri, Distt. Tehri Garhwal-249199
