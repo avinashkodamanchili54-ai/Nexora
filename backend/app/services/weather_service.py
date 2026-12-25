@@ -1,13 +1,17 @@
-"""Live weather from Open-Meteo.
+"""Live weather from Open-Meteo, or from MET Norway when Open-Meteo does not answer (its free limit is per day).
 
 Rule for this file: never invent a value. If the place is unknown or the weather
 cannot be fetched, return available=False with a message instead of numbers.
 """
 
-from datetime import date, timedelta
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
 import json
-from typing import List, NamedTuple, Optional
+import logging
+import time
+from typing import Dict, List, NamedTuple, Optional
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -20,6 +24,11 @@ MESSAGES = {
     WEATHER_UNAVAILABLE: "Weather is not available right now. Please try again later.",
 }
 SOURCE = "Open-Meteo"
+BACKUP_SOURCE = "MET Norway"
+KEEP_SECONDS = 1200   # the same address is not asked again within 20 minutes
+PAUSE_SECONDS = 900   # after "limit exceeded", that server is left alone for a while
+INDIA = timezone(timedelta(hours=5, minutes=30))
+log = logging.getLogger("weather")
 SCOUTING_ADVICE = (
     "We do not estimate disease risk from weather yet. "
     "Check your plants regularly and scan any spotted leaves."
@@ -55,13 +64,85 @@ def _round(value: Optional[float]) -> Optional[float]:
     return None if value is None else round(value, 1)
 
 
+def _from_met_norway(data: Optional[dict]) -> Optional[dict]:
+    """MET Norway's answer in Open-Meteo's shape. It gives no chance of rain, so that stays empty."""
+    series = ((data or {}).get("properties") or {}).get("timeseries") or []
+    if not series:
+        return None
+    days: Dict[str, dict] = defaultdict(lambda: {"temp": [], "wind": [], "rain": [], "hours": 0})
+    hourly: Dict[str, list] = {"time": [], "precipitation": []}
+    for step in series:
+        when = datetime.fromisoformat(step["time"].replace("Z", "+00:00")).astimezone(INDIA)
+        now, day = step["data"]["instant"]["details"], days[when.date().isoformat()]
+        day["temp"].append(now.get("air_temperature"))
+        day["wind"].append(None if now.get("wind_speed") is None else now["wind_speed"] * 3.6)   # m/s to km/h
+        hours = 1 if "next_1_hours" in step["data"] else 6 if "next_6_hours" in step["data"] else 0   # never both, or rain counts twice
+        if hours:
+            rain = step["data"][f"next_{hours}_hours"].get("details", {}).get("precipitation_amount")
+            day["rain"].append(rain)
+            day["hours"] += hours
+            if hours == 1:
+                hourly["time"].append(when.strftime("%Y-%m-%dT%H:%M"))
+                hourly["precipitation"].append(rain)
+    today = datetime.now(INDIA).date().isoformat()
+    # A later day counts only when nearly all of it is covered. Today is the rest of today.
+    kept = [(d, v) for d, v in sorted(days.items()) if d == today or (d > today and v["hours"] >= 18)]
+
+    def of(values: list, how):
+        return None if not values or None in values else how(values)
+
+    first = series[0]["data"]["instant"]["details"]
+    wind = first.get("wind_speed")
+    return {
+        "source": BACKUP_SOURCE,
+        "current": {"temperature_2m": first.get("air_temperature"), "relative_humidity_2m": first.get("relative_humidity"),
+                    "precipitation": None, "wind_speed_10m": None if wind is None else round(wind * 3.6, 1)},
+        "daily": {"time": [d for d, _ in kept],
+                  "temperature_2m_max": [of(v["temp"], max) for _, v in kept], "temperature_2m_min": [of(v["temp"], min) for _, v in kept],
+                  "precipitation_sum": [of(v["rain"], sum) for _, v in kept], "wind_speed_10m_max": [of(v["wind"], max) for _, v in kept]},
+        "hourly": hourly,
+    }
+
+
 class WeatherService:
+    def __init__(self) -> None:
+        self._kept: Dict[str, tuple] = {}
+        self._paused: Dict[str, float] = {}
+
+    def _forecast(self, place: "Place", query: str) -> Optional[dict]:
+        data = self._fetch_json(f"https://api.open-meteo.com/v1/forecast?latitude={place.lat}&longitude={place.lon}{query}")
+        if data:
+            return data
+        # MET Norway asks for at most four decimals. Two (about a kilometre) is enough, and does not give away the farm.
+        return _from_met_norway(self._fetch_json(
+            f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={place.lat:.2f}&lon={place.lon:.2f}"))
+
     def _fetch_json(self, url: str, timeout: float = 5.0) -> Optional[dict]:
+        host, now = urllib.parse.urlsplit(url).netloc, time.monotonic()
+        kept = self._kept.get(url)
+        if kept and now - kept[0] < KEEP_SECONDS:
+            return kept[1]
+        if now < self._paused.get(host, 0):
+            return None
+        data = self._ask(url, timeout, host)
+        if data is not None:
+            if len(self._kept) > 200:
+                self._kept.clear()
+            self._kept[url] = (now, data)
+        return data
+
+    def _ask(self, url: str, timeout: float, host: str) -> Optional[dict]:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "KrishiSakhiAI/1.0"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
-        except Exception:
+        except urllib.error.HTTPError as exc:
+            log.warning("weather source refused host=%s status=%s", host, exc.code)
+            if exc.code == 429:
+                self._paused[host] = time.monotonic() + PAUSE_SECONDS
+            return None
+        except Exception as exc:
+            log.warning("weather source failed host=%s error=%s", host, type(exc).__name__)
             return None
 
     def _geocode(self, location: str) -> Place:
@@ -135,8 +216,8 @@ class WeatherService:
     ) -> WeatherAlert:
         try:
             place = self._resolve(location, lat, lon)
-            data = self._fetch_json(
-                f"https://api.open-meteo.com/v1/forecast?latitude={place.lat}&longitude={place.lon}"
+            data = self._forecast(
+                place,
                 "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m"
                 "&daily=temperature_2m_max,precipitation_sum,wind_speed_10m_max&forecast_days=5&timezone=auto"
             )
@@ -158,7 +239,7 @@ class WeatherService:
             location=place.label,
             lat=round(place.lat, 4),
             lon=round(place.lon, 4),
-            source=SOURCE,
+            source=data.get("source", SOURCE),
             humidity_percent=round(humidity),
             temperature_c=temp,
             precipitation_mm=rain,
@@ -204,8 +285,8 @@ class WeatherService:
     ) -> dict:
         try:
             place = self._resolve(location, lat, lon)
-            data = self._fetch_json(
-                f"https://api.open-meteo.com/v1/forecast?latitude={place.lat}&longitude={place.lon}"
+            data = self._forecast(
+                place,
                 "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,"
                 "precipitation_probability_max,wind_speed_10m_max"
                 "&hourly=precipitation,precipitation_probability&forecast_days=7&timezone=auto"
@@ -289,7 +370,7 @@ class WeatherService:
             },
             "weekly_forecast": week,
             "summary": summary,
-            "source": SOURCE,
+            "source": data.get("source", SOURCE),
         }
 
 

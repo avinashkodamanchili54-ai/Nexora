@@ -1,0 +1,92 @@
+{
+  "en": {
+    "hello": "Hello, this is Krishi Sakhi, a computer assistant. I am calling about your farm.",
+    "news": "First, there is news about your farm.",
+    "ask": "You can ask me a question after the beep. To stop these calls, press 9.",
+    "stopped": "Okay. You will not get alert calls again.",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "alerts": {
+      "heavy_rain": "About {{rain}} mm of rain expected today or tomorrow. Check that field drains are open.",
+      "moderate_rain": "About {{rain}} mm of rain expected today or tomorrow. Do not spray now; rain can wash it off.",
+      "high_humidity": "Humidity is {{humidity}}%. Leaves may stay wet for long. Check the crop for new spots.",
+      "heat_stress": "Up to {{temp}}°C. If the crop needs water, give it early in the morning or in the evening.",
+      "high_wind": "Wind up to {{wind}} km/h expected today or tomorrow. Do not spray.",
+      "greenness_falling": "The satellite image of {{date}} is less green than 3 to 8 weeks earlier. This is normal when a crop ripens. If yours is still growing, go and check the field.",
+      "rain_ahead": "About {{rain}} mm of rain is forecast on {{date}}. Plan harvest and spraying around it.",
+      "photo_result": "The photo of {{date}} looks like {{disease}}. The computer can be wrong. Check the crop and ask an expert before using medicine."
+    }
+  },
+  "te": {
+    "hello": "నమస్తే, నేను కృషి సఖిని, కంప్యూటర్ సహాయకురాలిని. మీ పొలం గురించి చెప్పడానికి కాల్ చేశాను.",
+    "news": "ముందుగా మీ పొలం గురించి ఒక ముఖ్యమైన విషయం.",
+    "ask": "బీప్ తర్వాత మీరు నన్ను ప్రశ్న అడగవచ్చు. ఈ కాల్స్ వద్దంటే 9 నొక్కండి.",
+    "stopped": "సరే. ఇకపై మీకు హెచ్చరిక కాల్స్ రావు.",
+    "months": [
+      "జనవరి",
+      "ఫిబ్రవరి",
+      "మార్చి",
+      "ఏప్రిల్",
+      "మే",
+      "జూన్",
+      "జూలై",
+      "ఆగస్టు",
+      "సెప్టెంబర్",
+      "అక్టోబర్",
+      "నవంబర్",
+      "డిసెంబర్"
+    ],
+    "alerts": {
+      "heavy_rain": "ఈరోజు లేదా రేపు సుమారు {{rain}} మి.మీ. వర్షం పడే అవకాశం ఉంది. పొలంలో నీరు బయటకు పోయే కాలువలు తెరిచి ఉన్నాయో చూడండి.",
+      "moderate_rain": "ఈరోజు లేదా రేపు సుమారు {{rain}} మి.మీ. వర్షం పడే అవకాశం ఉంది. ఇప్పుడు మందు పిచికారీ చేయకండి; వర్షానికి కొట్టుకుపోవచ్చు.",
+      "high_humidity": "గాలిలో తేమ {{humidity}}% ఉంది. ఆకులు ఎక్కువసేపు తడిగా ఉండవచ్చు. కొత్త మచ్చలు ఉన్నాయేమో పంటను చూడండి.",
+      "heat_stress": "{{temp}}°C వరకు వేడి. పంటకు నీరు అవసరమైతే ఉదయాన్నే లేదా సాయంత్రం పెట్టండి.",
+      "high_wind": "ఈరోజు లేదా రేపు గంటకు {{wind}} కి.మీ. వరకు గాలి వీచే అవకాశం ఉంది. మందు పిచికారీ చేయకండి.",
+      "greenness_falling": "{{date}} నాటి ఉపగ్రహ చిత్రంలో 3 నుండి 8 వారాల క్రితం కంటే పచ్చదనం తక్కువగా ఉంది. పంట పండేటప్పుడు ఇది సహజం. పంట ఇంకా పెరుగుతుంటే పొలానికి వెళ్లి చూడండి.",
+      "rain_ahead": "{{date}} న సుమారు {{rain}} మి.మీ. వర్షం పడవచ్చని అంచనా. కోత, పిచికారీ పనులు దాన్ని బట్టి చేసుకోండి.",
+      "photo_result": "{{date}} నాటి ఫోటో {{disease}} లాగా కనిపిస్తోంది. కంప్యూటర్ పొరపాటు పడవచ్చు. పంటను చూసి, మందు వాడే ముందు నిపుణుడిని అడగండి."
+    }
+  },
+  "hi": {
+    "hello": "नमस्ते, मैं कृषि सखी हूँ, एक कंप्यूटर सहायक। आपके खेत के बारे में बताने के लिए कॉल किया है।",
+    "news": "पहले आपके खेत के बारे में एक ज़रूरी बात।",
+    "ask": "बीप के बाद आप मुझसे सवाल पूछ सकते हैं। ये कॉल बंद करने के लिए 9 दबाएँ।",
+    "stopped": "ठीक है। अब आपको अलर्ट कॉल नहीं आएँगे।",
+    "months": [
+      "जनवरी",
+      "फ़रवरी",
+      "मार्च",
+      "अप्रैल",
+      "मई",
+      "जून",
+      "जुलाई",
+      "अगस्त",
+      "सितंबर",
+      "अक्टूबर",
+      "नवंबर",
+      "दिसंबर"
+    ],
+    "alerts": {
+      "heavy_rain": "आज या कल लगभग {{rain}} मिमी बारिश हो सकती है। देख लें कि खेत की नालियाँ खुली हैं।",
+      "moderate_rain": "आज या कल लगभग {{rain}} मिमी बारिश हो सकती है। अभी छिड़काव न करें; बारिश में दवा धुल सकती है।",
+      "high_humidity": "नमी {{humidity}}% है। पत्ते देर तक गीले रह सकते हैं। फसल में नए धब्बे देखें।",
+      "heat_stress": "तापमान {{temp}}°C तक। फसल को पानी चाहिए तो सुबह जल्दी या शाम को दें।",
+      "high_wind": "आज या कल {{wind}} किमी/घंटा तक हवा चल सकती है। छिड़काव न करें।",
+      "greenness_falling": "{{date}} की उपग्रह तस्वीर में 3 से 8 हफ्ते पहले से कम हरियाली है। फसल पकते समय यह सामान्य है। फसल अभी बढ़ रही है तो खेत जाकर देखें।",
+      "rain_ahead": "{{date}} को लगभग {{rain}} मिमी बारिश का अनुमान है। कटाई और छिड़काव उसी हिसाब से करें।",
+      "photo_result": "{{date}} की फोटो {{disease}} जैसी दिखती है। कंप्यूटर गलत हो सकता है। फसल देखें और दवा डालने से पहले विशेषज्ञ से पूछें।"
+    }
+  }
+}

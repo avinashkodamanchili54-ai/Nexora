@@ -88,7 +88,7 @@ def test_the_router_refuses_instead_of_guessing():
     """The whole point: a blocked photo produces 422 and no disease name anywhere."""
     import app.routers.predict as predict
 
-    for reason in ("too_small", "blurry", "not_crop"):
+    for reason in ("too_small", "blurry", "not_leaf", "not_crop"):
         assert reason in predict.CAPTURE_HINTS, f"no farmer-facing hint for {reason}"
         assert predict.CAPTURE_HINTS[reason].strip()
 
@@ -97,3 +97,67 @@ def test_the_router_refuses_instead_of_guessing():
     assert "status_code=422" in src
     # the model call must sit after the gate, never before it
     assert src.index("if not passing:") < src.index("ml_service.predict_disease")
+
+
+def test_a_refused_photo_reaches_the_app_as_words_and_a_reason(signed_in):
+    """The app shows the message and picks its own translation from the reason. Raw code must never reach a farmer."""
+    import io
+
+    from fastapi.testclient import TestClient
+    from PIL import Image
+
+    from app.main import app
+
+    photo = io.BytesIO()
+    Image.new("RGB", (100, 60), "grey").save(photo, "JPEG")
+    answer = TestClient(app).post("/api/predict", files={"images": ("leaf.jpg", photo.getvalue(), "image/jpeg")})
+    body = answer.json()
+    assert answer.status_code == 422 and body["detail"]["reason"] == "too_small"
+    assert body["error"]["message"] == body["detail"]["message"] and "{" not in body["error"]["message"]
+
+
+# --- is it a leaf at all? -----------------------------------------------------------------
+
+def _white_paper() -> bytes:
+    a = np.full((480, 640, 3), 245.0)
+    a[::4, :, :] = 20.0
+    a[:, ::4, :] = 20.0
+    return _png(a)
+
+
+@pytest.mark.parametrize("paddy", [True, False])
+def test_a_green_thing_that_is_not_a_leaf_is_refused(monkeypatch, paddy):
+    """A green bottle on a wooden table passed the colour check and was given a rice disease."""
+    from app.services import leaf_check
+    monkeypatch.setattr(leaf_check, "leaf_score", lambda raw: 0.02)
+    report = leaf_check.judge(b"", image_quality_service.assess(_leafy()), paddy)
+    assert report.block_reason == "not_leaf" and not report.is_usable and not report.is_leaf_likely
+
+
+def test_a_real_leaf_on_a_plain_background_passes_except_for_paddy(monkeypatch):
+    from app.services import leaf_check
+    monkeypatch.setattr(leaf_check, "leaf_score", lambda raw: 0.98)
+    before = image_quality_service.assess(_white_paper())
+    assert before.block_reason == "not_crop"
+    other = leaf_check.judge(b"", before, paddy=False)
+    assert other.block_reason is None and other.is_usable and other.is_leaf_likely
+    assert leaf_check.judge(b"", before, paddy=True).block_reason == "not_crop"
+
+
+def test_without_the_leaf_model_the_colour_check_still_decides(monkeypatch):
+    from app.services import leaf_check
+    monkeypatch.setattr(leaf_check, "leaf_score", lambda raw: None)
+    assert leaf_check.judge(b"", image_quality_service.assess(_white_paper()), paddy=False).block_reason == "not_crop"
+
+
+def test_a_leaf_does_not_excuse_a_blurred_photo(monkeypatch):
+    from app.services import leaf_check
+    monkeypatch.setattr(leaf_check, "leaf_score", lambda raw: 1.0)
+    flat = np.zeros((480, 640, 3)); flat[:, :, 1] = 160  # noqa: E702
+    assert leaf_check.judge(b"", image_quality_service.assess(_png(flat)), paddy=False).block_reason == "blurry"
+
+
+def test_the_real_leaf_model_refuses_a_picture_of_nothing():
+    from app.services import leaf_check
+    assert leaf_check.PATH.exists(), "models/leaf_check/leaf_check.pt belongs in git"
+    assert leaf_check.leaf_score(_white_paper()) < 0.5

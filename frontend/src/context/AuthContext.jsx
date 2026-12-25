@@ -11,13 +11,20 @@ export function AuthProvider({ children }) {
   // On mount, verify the stored token
   useEffect(() => {
     if (!token) { setLoading(false); return; }
-    fetch(`${API_BASE}/api/auth/me`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((r) => r.ok ? r.json() : Promise.reject())
-      .then((u) => setUser(u))
-      .catch(() => { localStorage.removeItem("nexora_token"); setToken(null); })
-      .finally(() => setLoading(false));
+    let retry, active = true;
+    const check = () => fetch(`${API_BASE}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(async (r) => {
+        if (!active) return;
+        if (r.ok) setUser(await r.json());
+        else if (r.status < 500) { localStorage.removeItem("nexora_token"); setToken(null); }
+        else throw new Error("server not ready");
+        setLoading(false);
+      })
+      .catch(() => { if (active) retry = setTimeout(check, 3000); });   // the server is down, which is no reason to sign out
+    check();
+    // A page that was refused asks again who is signed in. An ended login then leads to the login page, not to errors.
+    window.addEventListener("nexora:check-login", check);
+    return () => { active = false; clearTimeout(retry); window.removeEventListener("nexora:check-login", check); };
   }, [token]);
 
   const login = (tok, userData) => {

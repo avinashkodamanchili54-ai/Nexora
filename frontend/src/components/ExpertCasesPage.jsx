@@ -63,7 +63,7 @@ function CaseView({ number, onBack }) {
           <dl className="case-facts">
             <dt>Symptoms</dt><dd>{item.symptoms}</dd>
             <dt>Place</dt><dd>{item.place || "Not given"}</dd>
-            <dt>Phone</dt><dd>{item.caller || "Not sent by the phone company"}</dd>
+            <dt>Phone</dt><dd>{item.from_app ? "Sent from the app, which will show your answer" : item.caller || "Not sent by the phone company"}</dd>
             {item.weather && <><dt>Weather</dt><dd>{item.weather.advisory}</dd></>}
           </dl>
           {item.possible_causes.length > 0 && (
@@ -90,7 +90,7 @@ function CaseView({ number, onBack }) {
                 ))}
               </fieldset>
               <label htmlFor="case-text">{ACTIONS[kind].hint} Write in {LANGUAGE[item.language]}. It is read out exactly as written, so do not name a pesticide or an amount.</label>
-              <textarea id="case-text" rows={4} minLength={5} maxLength={500} required value={text} lang={item.language} onChange={(e) => setText(e.target.value)} />
+              <textarea id="case-text" className="case-text" rows={4} minLength={5} maxLength={500} required value={text} lang={item.language} onChange={(e) => setText(e.target.value)} />
               <button type="submit" className="primary-btn" disabled={sending || text.trim().length < 5}>{sending ? "Sending…" : "Send to farmer"}</button>
             </form>
           )}
@@ -118,7 +118,7 @@ export default function ExpertCasesPage() {
       <div className="section-head">
         <div>
           <h2>Farmer cases</h2>
-          <p className="muted">Opened by phone. Urgent and waiting cases come first.</p>
+          <p className="muted">Sent by phone or from the app. Urgent and waiting cases come first.</p>
         </div>
         <button type="button" className="secondary-btn" onClick={load}>Refresh</button>
       </div>

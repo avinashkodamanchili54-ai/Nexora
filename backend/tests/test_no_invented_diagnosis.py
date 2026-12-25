@@ -20,6 +20,8 @@ from app.main import app
 from app.services import ml_service as ml_module
 from app.services.ml_service import ModelUnavailableError, ml_service
 
+from tests.conftest import needs_db
+
 client = TestClient(app)
 
 
@@ -106,6 +108,7 @@ def test_a_refused_scan_is_not_written_to_history(no_models, signed_in):
     assert after == before, "a refused scan changed the history"
 
 
+@needs_db
 def test_a_loaded_model_still_answers(no_models, monkeypatch, signed_in):
     """The guard must only fire when there is no model. Otherwise it would break the real path."""
     monkeypatch.setattr(ml_service, "predict_disease",

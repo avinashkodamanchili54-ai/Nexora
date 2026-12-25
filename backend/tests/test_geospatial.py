@@ -26,7 +26,7 @@ def square(half_m, lat=LAT, lon=LON):
     return [(lon - dx, lat - dy), (lon + dx, lat - dy), (lon + dx, lat + dy), (lon - dx, lat + dy)]
 
 
-def make_scene(folder, day, tile="A", red=1000, nir=5000, swir=3000, cloud=0.0, offset=0):
+def make_scene(folder, day, tile="A", red=1000, nir=5000, swir=3000, cloud=0.0, offset=0, blue=None):
     """A 4 km fake image. `cloud` is the share of rows, from the top of the field box, that are cloudy."""
     (x,), (y,) = transform("EPSG:4326", CRS, [LON], [LAT])
     west, north = round(x / 20) * 20 - 2000, round(y / 20) * 20 + 2000
@@ -34,7 +34,7 @@ def make_scene(folder, day, tile="A", red=1000, nir=5000, swir=3000, cloud=0.0, 
     if cloud:
         scl[: 95 + int(10 * cloud)] = 9
     bands = {}
-    for name, size, data in (("red", 10, red), ("nir", 10, nir), ("swir", 20, swir), ("scl", 20, scl)):
+    for name, size, data in (("blue", 10, red // 2 - offset // 2 if blue is None else blue), ("red", 10, red), ("nir", 10, nir), ("swir", 20, swir), ("scl", 20, scl)):
         n = 4000 // size
         path = folder / f"{day}_{tile}_{name}.tif"
         values = data if isinstance(data, np.ndarray) else np.full((n, n), data, "uint16")
@@ -88,9 +88,16 @@ def test_cloud_is_not_reported_as_a_reading(tmp_path, monkeypatch):
     assert result["latest"] is None and result["readings"] == []
 
 
+def test_thin_haze_missed_by_the_cloud_mask_is_not_a_reading(tmp_path, monkeypatch):
+    hazy = make_scene(tmp_path, ago(3), red=2000, nir=4000, blue=1900)
+    assert service(monkeypatch, [hazy]).field_health(boundary=square(50))["reason"] == "no_clear_view"
+    bright_soil = make_scene(tmp_path, ago(4), red=2600, nir=3200, blue=1500)  # as much blue, but far more red
+    assert service(monkeypatch, [bright_soil]).field_health(boundary=square(50))["available"]
+
+
 def test_offline_and_broken_images_are_not_called_cloud(tmp_path, monkeypatch):
     assert service(monkeypatch).field_health(boundary=square(50))["reason"] == "satellite_unavailable"
-    broken = Scene(ago(2), "A", dict.fromkeys(("red", "nir", "swir", "scl"), str(tmp_path / "missing.tif")), 0)
+    broken = Scene(ago(2), "A", dict.fromkeys(("red", "nir", "blue", "swir", "scl"), str(tmp_path / "missing.tif")), 0)
     assert service(monkeypatch, [broken]).field_health(boundary=square(50))["reason"] == "satellite_unavailable"
 
 
@@ -117,13 +124,14 @@ def test_trend_needs_enough_recent_images():
         n = len(values)
         return [{"date": ago(last + 10 * (n - 1 - i)), "ndvi": v} for i, v in enumerate(values)]
 
-    assert summarise_trend(rows([0.3, 0.3, 0.6, 0.6])) == "rising"
-    assert summarise_trend(rows([0.7, 0.7, 0.4, 0.4])) == "falling"
-    assert summarise_trend(rows([0.5, 0.5, 0.55, 0.52])) == "steady"
+    assert summarise_trend(rows([0.3, 0.3, 0.45, 0.6, 0.6])) == "rising"
+    assert summarise_trend(rows([0.7, 0.7, 0.55, 0.4, 0.4])) == "falling"
+    assert summarise_trend(rows([0.5, 0.5, 0.52, 0.55, 0.52])) == "steady"
     assert summarise_trend(rows([0.3, 0.6, 0.7])) == "unknown"
+    assert summarise_trend(rows([0.6, 0.6, 0.6, 0.6, 0.45])) == "steady"  # one low image does not make a fall
     assert summarise_trend(rows([0.50, 0.44, 0.38, 0.33, 0.28])) == "falling"  # a slow fall is still a fall
     assert summarise_trend([]) == "unknown"
-    assert summarise_trend(rows([0.3, 0.3, 0.6, 0.6], last=45)) == "unknown"
+    assert summarise_trend(rows([0.3, 0.3, 0.45, 0.6, 0.6], last=45)) == "unknown"
 
 
 def test_area_matches_a_known_square():

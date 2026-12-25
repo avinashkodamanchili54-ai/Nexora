@@ -43,6 +43,7 @@ class Hit:
     similarity: float
     state: str = ""  # the states it was written for, or "" when it is for the whole country or not known
     elsewhere: bool = False  # written for another state than the farmer's
+    full: str = ""  # a state guide's text with its pesticide amounts, for a caller that checks what is said against it
 
     @property
     def source(self) -> str:
@@ -196,9 +197,10 @@ class KnowledgeService:
                         "SELECT text FROM chunks WHERE seq = (SELECT seq + 1 FROM chunks WHERE id = ?) AND title = ? AND section = ?", (i, title, section))])
                 if name == "kcc" and (pests or not _amounts_are_safe(text)):
                     text = without_amounts(text)
+                full = text if name == "state_guide" else ""
                 if name == "state_guide":
                     text = without_pesticide_amounts(text)
-                hits.append(Hit(name, title, section, text, page, round(similarity.get(i, 0.0), 3), state))
+                hits.append(Hit(name, title, section, text, page, round(similarity.get(i, 0.0), 3), state, full=full))
                 if len(seen) == limit:
                     break
         return hits

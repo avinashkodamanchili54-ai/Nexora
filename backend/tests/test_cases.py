@@ -3,6 +3,8 @@ import asyncio
 import json
 import re
 
+from contextlib import contextmanager
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -279,9 +281,18 @@ def test_keys_and_caller_number_on_a_live_call(phone, path):  # noqa: F811
 
 
 def test_database_down_is_not_called_a_wrong_password(monkeypatch):
+    """An outage must read as an outage. Telling a farmer their password is wrong when the database
+    is simply unreachable sends them to reset a password that was never the problem.
+
+    The outage is simulated at _cursor, the point where every query actually reaches the database,
+    so this still holds however the connection is obtained underneath.
+    """
+    @contextmanager
     def down():
-        raise user_store.psycopg2.OperationalError("down")
-    monkeypatch.setattr(user_store, "_get_pool", down)
+        raise user_store.DatabaseUnavailable("down")
+        yield  # pragma: no cover - never reached, keeps this a generator
+
+    monkeypatch.setattr(user_store, "_cursor", down)
     result = client.post("/api/auth/login", json={"phone": "9000000001", "password": "whatever"})
     assert result.status_code == 503 and "database" in result.json()["error"]["message"]
 

@@ -13,11 +13,12 @@ import psycopg2
 
 ENV = Path(__file__).resolve().parent.parent / ".env"
 
-address = input("Paste the Session pooler address from Supabase (Connect > Session pooler):\n> ").strip().strip("\"'")
-found = re.match(r"postgres(?:ql)?://(postgres\.[a-z0-9]+):.*@([\w.-]+\.pooler\.supabase\.com):(\d+)/(\w+)", address)
+address = (sys.argv[1] if len(sys.argv) > 1 else input("Paste the Session pooler address from Supabase (Connect > Session pooler):\n> ")).strip().strip("\"'")
+found = re.match(r"postgres(?:ql)?://(postgres\.[a-z0-9]+):.*@(aws-\d-[a-z0-9-]+\.pooler\.supabase\.com):(\d+)/(\w+)", address)
 if not found:
     sys.exit("This is not a Session pooler address. It starts with postgresql://postgres. and contains pooler.supabase.com")
 user, host, port, name = found.groups()
+print(f"Project: {user.removeprefix('postgres.')}")
 password = getpass.getpass("Database password (nothing appears while you type): ")
 if not password:
     sys.exit("No password typed. Nothing was changed.")

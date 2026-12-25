@@ -1,4 +1,4 @@
-"""Cases farmers opened by phone. Only agriculture experts may see or answer them."""
+"""Cases farmers opened by phone or in the app. Only agriculture experts may see or answer them."""
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -39,6 +39,8 @@ def open_case(number: str, _user: dict = Depends(_expert)):
     weather = weather_service.get_alert(location=case["place"]) if case["place"] else None
     return {
         **case,
+        "caller": "" if case["caller"].startswith(case_store.WEB) else case["caller"],
+        "from_app": case["caller"].startswith(case_store.WEB),
         "possible_causes": [{"name": m["name"], "symptoms": m["symptoms"]} for m in found],  # the computer's guess, kept apart
         "weather": weather.model_dump() if weather and weather.available else None,
     }

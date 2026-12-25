@@ -74,6 +74,9 @@ class LoginRequest(BaseModel):
     password: str
 
 
+LAND_FIELDS = ("district", "mandal", "village", "survey_number", "subdivision")
+
+
 class UpdateProfileRequest(BaseModel):
     name: Optional[str] = None
     email: Optional[str] = None
@@ -83,6 +86,18 @@ class UpdateProfileRequest(BaseModel):
     farm_profile: Optional[dict] = None
 
     validate_email = field_validator("email")(RegisterRequest.validate_email.__func__)
+
+    @field_validator("farm_profile")
+    @classmethod
+    def validate_land(cls, farm: Optional[dict]) -> Optional[dict]:
+        """Land details are what the farmer told us, not a land record, and never a way to log in."""
+        if not farm or "land" not in farm:
+            return farm
+        land = farm["land"] if isinstance(farm["land"], dict) else {}
+        clean = {key: " ".join(str(land.get(key) or "").split()) for key in LAND_FIELDS}
+        if any(len(value) > 60 for value in clean.values()):
+            raise ValueError("Each land detail can have at most 60 letters.")
+        return {**farm, "land": {key: value for key, value in clean.items() if value}}
 
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -196,6 +211,9 @@ def update_profile(req: UpdateProfileRequest, current_user: dict = Depends(_get_
             raise HTTPException(status_code=409, detail="Email already in use by another account")
 
     if isinstance(updates.get("farm_profile"), dict):
+        land = (current_user.get("farm_profile") or {}).get("land")
+        if land and "land" not in updates["farm_profile"]:  # the map page does not know about these
+            updates["farm_profile"]["land"] = land
         # Derived from the sowing date here, so a stale page cannot store a stage that
         # contradicts the date saved next to it.
         updates["farm_profile"] = growth_stage.applied_to(updates["farm_profile"])

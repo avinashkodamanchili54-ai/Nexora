@@ -11,7 +11,7 @@ RATE = 8000
 FRAME_MS = 20
 FRAME_BYTES = RATE * 2 * FRAME_MS // 1000
 QUIET_LEVEL = 250  # a phone line's own hiss is below this
-START_MS, END_MS, BEFORE_MS, MAX_MS = 100, 900, 300, 25_000
+START_MS, END_MS, BEFORE_MS, MAX_MS = 100, 1600, 300, 25_000  # people stop to think in the middle of a question; the transcriber takes under 30 s
 
 
 class Ear:

@@ -4,6 +4,7 @@ The main app must not: it has login, history and database routes. From the backe
     ../.venv/bin/python -m uvicorn app.phone_main:app --port 8100
 """
 
+import logging
 import threading
 from contextlib import asynccontextmanager
 
@@ -12,6 +13,12 @@ from fastapi import FastAPI
 from app.routers import exotel_live, exotel_phone, phone, twilio_phone, vobiz_phone, web_call
 from app.services import call_tools
 
+
+# Times and outcomes of each call, never the farmer's words or number. Only our own log: others would print web addresses.
+_lines = logging.StreamHandler()
+_lines.setFormatter(logging.Formatter("%(asctime)s CALL %(message)s", "%H:%M:%S"))
+logging.getLogger("call_agent").addHandler(_lines)
+logging.getLogger("call_agent").setLevel(logging.INFO)
 
 _guide_ready = threading.Event()
 

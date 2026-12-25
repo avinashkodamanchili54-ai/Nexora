@@ -55,9 +55,9 @@ class WebCall(Call):
         await self.send("thinking")
         await super().reply_to(sound)
 
-    async def say(self, text: str) -> None:
+    async def say(self, text: str, answer: bool = False) -> None:
         await self.send("caption", text=text)
-        await super().say(text)
+        await super().say(text, answer)
 
     def hear(self, payload: str) -> None:
         if len(payload) <= MAX_MESSAGE:

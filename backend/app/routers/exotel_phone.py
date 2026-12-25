@@ -149,6 +149,7 @@ async def _answer(sid: str, call: Call, url: str) -> None:
         call.over = call.silences >= MAX_SILENCES
         return await _speak(call, TEXT["not_heard"][call.language])
     call.silences = 0
+    call.language = getattr(heard, "language", "") or call.language   # answer in the language just spoken
     await _speak(call, await call_agent_service.phone_reply(sid, call.language, heard[:1000]))
 
 

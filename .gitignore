@@ -26,6 +26,8 @@ processed/
 .DS_Store
 modelsweb/
 *.pt
+!models/leaf_check/leaf_check.pt
+models/krishi_sakhi_v4/*.keras
 
 # RAG source material: inputs we downloaded, not our work. ragsource/sources.json is
 # tracked, so where each one came from stays in git.
@@ -36,3 +38,8 @@ modelsweb/
 #            people's contact details permanently. Keep it local; re-download if needed.
 ragsource/**/*.pdf
 ragsource/*.csv
+
+# Timestamped .env backups - these hold live API keys
+backend/.env.bak*
+*.env.bak*
+.env.bak*

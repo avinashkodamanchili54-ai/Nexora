@@ -1,4 +1,4 @@
-"""Incoming phone calls through Exotel's Voicebot step, using live audio.
+"""Phone calls through Exotel's Voicebot step, using live audio.
 
 This only translates Exotel's messages. The call itself is the shared code in vobiz_phone.
 """
@@ -6,15 +6,24 @@ This only translates Exotel's messages. The call itself is the shared code in vo
 import asyncio
 import hmac
 import json
+import logging
+import os
+import re
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from app.routers.exotel_phone import path_secret
+from app.data import alert_call_store
+from app.data.store import DatabaseUnavailable
 from app.routers.vobiz_phone import Call, run
+from app.services import alert_calls
+from app.services.call_agent_service import TEXT, call_agent_service
 
 router = APIRouter(prefix="/exotel", tags=["Exotel"])
 
-CALL_SECONDS = 300
+log = logging.getLogger("call_agent")
+CALL_SECONDS = 600
+LOOK_SECONDS = 3  # to find out whether we made this call
 MAX_CALLS = 3  # protects the Sarvam credit and this small server
 live: set = set()
 
@@ -55,6 +64,43 @@ class ExotelSocket:
 
 class ExotelCall(Call):
     chunk = 3200  # 200 ms; Exotel's two guides ask for at least 1,600 or 3,200 bytes
+    alert: dict = {}   # set when we rang the farmer about an alert
+    asked = False
+
+    async def open(self) -> None:
+        if alert_calls.switched_on():
+            try:
+                self.alert = await asyncio.wait_for(asyncio.to_thread(alert_call_store.answered, self.id), LOOK_SECONDS) or {}
+            except (DatabaseUnavailable, asyncio.TimeoutError) as exc:
+                log.warning("alert call not looked up error=%s", type(exc).__name__)
+        if self.alert:
+            self.language, self.caller = self.alert["language"], self.alert["phone"]
+            call_agent_service.begin_with(self.id, self.language, self.caller, self.alert["words"])
+            await self.say(self.alert["words"], answer=True)
+            return
+        ours = re.sub(r"\D", "", os.getenv("EXOTEL_NUMBER", ""))[-10:]
+        if ours and re.sub(r"\D", "", self.caller)[-10:] == ours:
+            self.caller = ""  # our own number is not a farmer: nothing may be saved under it
+        await super().open()
+
+    async def reply_to(self, sound: bytes) -> None:
+        self.asked = True
+        await super().reply_to(sound)
+
+    def key(self, digit: str) -> None:
+        if digit == "9" and self.alert and not self.asked:   # later, a 9 can be part of an answer
+            self.do(self._no_more_calls())
+            return
+        super().key(digit)
+
+    async def _no_more_calls(self) -> None:
+        await self.send("clearAudio")
+        try:
+            await asyncio.to_thread(alert_call_store.set_agreed, self.alert["user_id"], False)
+        except DatabaseUnavailable:
+            await self.say(TEXT["unavailable"][self.language])
+            return
+        await self.say(alert_calls.TEXT[self.language]["stopped"])
 
 
 @router.websocket("/{secret}/stream")

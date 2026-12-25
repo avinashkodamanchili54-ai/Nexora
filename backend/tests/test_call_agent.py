@@ -237,7 +237,7 @@ def test_symptoms_force_a_look_in_the_crop_guide(model, text, tool):
 @pytest.mark.parametrize("rain,wind,words", [
     (0.0, 5.0, "No heavy rain"), (0.0, 14.3, "be careful"), (3.0, 5.0, "better to wait"), (0.0, 25.0, "better to wait")])
 def test_code_answers_the_spraying_question(model, monkeypatch, rain, wind, words):
-    async def run(name, arguments):
+    async def run(name, arguments, **_):
         return json.dumps({"place": "Tenali, Andhra Pradesh", "days": [{"day": "today", "rain_mm": rain, "wind_kmh": wind}]})
     monkeypatch.setattr(call_tools, "run", run)
     model.replies = [use("get_weather", place="Tenali")]
@@ -383,18 +383,25 @@ def test_guide_searches_only_the_guides(monkeypatch):
 
 
 @pytest.mark.parametrize("text", [
-    "Mix cow dung. Spray mancozeb.", "Add 10 g of powder", "Spray 1% Bordeaux mixture", "Use tobacco decoction", "Apply 50 kg urea",
+    "Mix cow dung. Spray monocrotophos.", "Dust endosulfan on the leaves", "Use streptomycin 1 g",
 ])
-def test_guide_drops_the_whole_risky_passage(monkeypatch, text):
+def test_guide_drops_a_passage_with_a_banned_product(monkeypatch, text):
     _guide(monkeypatch, text)
     result = _run_guide(question="how to control pests", crop="chilli")
     assert result["passages"] == [] and "Kisan Call Centre" in result["what_to_do"]
 
 
+@pytest.mark.parametrize("text", ["Mix cow dung. Spray mancozeb.", "Spray 1% Bordeaux mixture", "Apply 50 kg urea"])
+def test_guide_keeps_medicines_and_fertiliser(monkeypatch, text):
+    """The reply is checked against the passage instead (test_medicine_and_weather)."""
+    _guide(monkeypatch, text)
+    assert _run_guide(question="how to control pests", crop="chilli")["passages"][0]["text"] == text
+
+
 @pytest.mark.parametrize("section, text, kept", [
     ("sowing time of chilli", "The sowing time of chilli is October to November.", True),
-    ("flower dropping in cotton", "Spray of Planofix (amount removed) per litre of water", False),
-    ("maize fertilizer application", "Recommended potash is 50 kg per acre for maize", False),
+    ("flower dropping in cotton", "Spray of Planofix (amount removed) per litre of water", True),
+    ("maize fertilizer application", "Recommended potash is 50 kg per acre for maize", True),
     ("ask drip irrigation", "I suggest that a 50% subsidy is available", False),
     ("ask about drip", "give information", False),
 ])
@@ -404,7 +411,7 @@ def test_past_call_centre_answers_are_filtered(monkeypatch, section, text, kept)
     monkeypatch.setattr(call_tools.knowledge_service, "search", lambda q, crop="", only=(), state="": asked.append(only) or [hit])
     passages = _run_guide(question="a farming question")["passages"]
     assert bool(passages) == kept and asked == [("state_guide", "guide", "kcc", "report")]  # never the pesticide register
-    assert not kept or "may be old" in passages[0]["source"]
+    assert not kept or ("may be old" in passages[0]["source"] and "50 kg" not in passages[0]["text"])   # an old amount is never passed on
 
 
 def test_guide_wants_english_and_does_not_hang(monkeypatch):

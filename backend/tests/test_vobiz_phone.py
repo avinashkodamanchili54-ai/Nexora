@@ -93,7 +93,7 @@ def spoke(ws):
 
 
 def talk(ws, sound=None):
-    sound = sound or tone(600) + hiss(1200)
+    sound = sound or tone(600) + hiss(1900)
     for i in range(0, len(sound), 320):
         ws.send_json({"event": "media", "media": {"payload": base64.b64encode(sound[i:i + 320]).decode()}})
 
@@ -153,8 +153,8 @@ def test_silence_ends_the_call(phone, monkeypatch):
     monkeypatch.setattr(vobiz_phone, "SILENCE_SECONDS", 0.05)
     with phone.websocket_connect(path(phone)) as ws:
         start(ws)
-        spoke(ws)
-        spoke(ws)
+        for _ in range(vobiz_phone.MAX_SILENCES):
+            spoke(ws)
         assert ws.receive_json()["event"] == "stop"
     assert phone.spoken[-1][1] == TEXT["not_heard"]["te"]
 
@@ -187,12 +187,12 @@ def test_only_vobiz_gets_in_and_each_ticket_works_once(phone, monkeypatch):
 def test_ear():
     ear = Ear()
     assert ear.feed(hiss(3000)) is None and not ear.hearing
-    said = ear.feed(tone(800) + hiss(300) + tone(400) + hiss(1000))
-    assert said and 2200 < len(said) / 16 < 2900  # one utterance, short pause kept
-    assert ear.feed(tone(60) + hiss(1500)) is None  # a click is not speech
+    said = ear.feed(tone(800) + hiss(300) + tone(400) + hiss(1700))
+    assert said and 2900 < len(said) / 16 < 3600  # one utterance, short pause kept
+    assert ear.feed(tone(60) + hiss(1900)) is None  # a click is not speech
     noisy = Ear()  # a steady fan must not count as talking for ever
     noisy.feed(hiss(6000, 200))
-    assert noisy.feed(tone(800, 6000) + hiss(1200, 200))
+    assert noisy.feed(tone(800, 6000) + hiss(1900, 200))
     assert Ear().feed(tone(26_000))  # someone who never stops is still answered
 
 

@@ -24,6 +24,7 @@ class RootCauseService:
         humidity_percent: int | None = None,
         language: str = "en",
         answers: Dict[str, str] | None = None,
+        explain: bool = True,
     ) -> RootCauseInvestigation:
         answers = answers or {}
         inv_id = str(uuid.uuid4())[:8]
@@ -173,7 +174,7 @@ class RootCauseService:
             humidity_percent=humidity_percent,
             uncertainty=uncertainty,
             language=language,
-        )
+        ) if explain else None
 
         return RootCauseInvestigation(
             investigation_id=inv_id,

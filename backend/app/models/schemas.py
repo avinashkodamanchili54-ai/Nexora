@@ -29,12 +29,17 @@ class FarmerRegisterRequest(BaseModel):
     center_lat: Optional[float] = None
     center_lon: Optional[float] = None
     boundary_coords: List[LatLonPoint] = Field(default_factory=list)
+    daily_check: bool = False   # the farmer agreed to a daily satellite check of this field
 
 
 class FarmerProfile(FarmerRegisterRequest):
     farmer_id: str
     days_after_sowing: Optional[int]   # None when the sowing date is not known
     growth_stage: str
+    # What the farmer said about the paperwork, and the acres only when they were given.
+    village: str = ""
+    survey_number: str = ""
+    saved_acres: Optional[float] = None
 
 
 class ImageQualityReport(BaseModel):
@@ -46,7 +51,7 @@ class ImageQualityReport(BaseModel):
     foliage_ratio: float = 1.0
     warnings: List[str]
     resolution: str
-    # Set when the photo cannot be diagnosed at all: "too_small", "blurry" or "not_crop".
+    # Set when the photo cannot be diagnosed at all: "too_small", "blurry", "not_leaf" or "not_crop".
     # None means the photo passed the capture checks. Only the reason is stored; the
     # farmer-facing wording is chosen in the frontend so it can be translated.
     block_reason: Optional[str] = None

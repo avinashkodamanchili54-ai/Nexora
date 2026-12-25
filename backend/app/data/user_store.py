@@ -17,6 +17,8 @@ from psycopg2.extras import RealDictCursor
 from app.config import SUPABASE_DB_URL
 
 _pool: Optional[ThreadedConnectionPool] = None
+_last_used: dict = {}  # connection -> when it was given back
+IDLE_SECONDS = 20
 
 
 def _get_pool() -> ThreadedConnectionPool:
@@ -27,19 +29,49 @@ def _get_pool() -> ThreadedConnectionPool:
             maxconn=10,
             dsn=SUPABASE_DB_URL,
             connect_timeout=6,
+            keepalives_idle=30,
+            tcp_user_timeout=10000,
         )
     return _pool
 
 
 class DatabaseUnavailable(Exception):
-    """The account database cannot be reached. This is not the same as a wrong password."""
+    """The database cannot be reached. This is not the same as a wrong password."""
+
+
+def get_pool() -> ThreadedConnectionPool:
+    """The one connection pool for this process. app.data.store shares it, so the whole app
+    opens a single set of connections to Supabase rather than one set per store."""
+    return _get_pool()
+
+
+def borrow():
+    """(pool, a connection that works). One left unused for a while may have been closed by the database or the
+    network, so it is checked first and replaced. Without this the first request after a quiet spell fails."""
+    pool = _get_pool()
+    conn = pool.getconn()
+    now = time.monotonic()
+    if now - _last_used.pop(id(conn), now) > IDLE_SECONDS and conn.info.transaction_status == 0:
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT 1")
+            conn.rollback()
+        except psycopg2.Error:
+            pool.putconn(conn, close=True)
+            conn = pool.getconn()
+    return pool, conn
+
+
+def give_back(pool, conn, broken: bool = False) -> None:
+    if not broken:
+        _last_used[id(conn)] = time.monotonic()
+    pool.putconn(conn, close=broken)
 
 
 @contextmanager
 def _cursor():
     try:
-        pool = _get_pool()
-        conn = pool.getconn()
+        pool, conn = borrow()
     except psycopg2.Error as exc:
         raise DatabaseUnavailable(type(exc).__name__) from exc
     broken = False
@@ -54,7 +86,7 @@ def _cursor():
         conn.rollback()
         raise
     finally:
-        pool.putconn(conn, close=broken)
+        give_back(pool, conn, broken)
 
 
 def _format_row(row: dict) -> dict:

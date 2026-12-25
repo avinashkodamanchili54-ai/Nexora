@@ -11,6 +11,8 @@ import re
 import unicodedata
 from typing import Iterable, Optional, Set
 
+from app.services.knowledge_terms import restricted_in
+
 KISAN_CALL_CENTRE = "1800-180-1551"
 ALLOWED_PHONES = {"18001801551"}
 
@@ -127,7 +129,16 @@ _MONEY = re.compile(
     rf"(?:₹|\brs\.?|రూ\.?|रु\.?) ?({_NUMBER})|({_NUMBER}) ?(?:rupees?|రూపాయ|रुपय|रुपए|रुपये|लाख|లక్ష|వేల|हजार|हज़ार)"
 )
 _PHONE = re.compile(r"\d[\d\- ]{5,}\d")
-_SCRIPT = {"te": re.compile(r"[\u0C00-\u0C7F]"), "hi": re.compile(r"[\u0900-\u097F]")}
+# The script each language must actually be written in. A reply in the wrong one is unreadable to
+# the farmer it was meant for, and a model asked for Telugu does sometimes answer in English.
+# Tamil and Kannada are here because the web agent runs in all five languages; without them the
+# check silently passed for two of them.
+_SCRIPT = {
+    "te": re.compile(r"[\u0C00-\u0C7F]"),
+    "hi": re.compile(r"[\u0900-\u097F]"),
+    "ta": re.compile(r"[\u0B80-\u0BFF]"),
+    "kn": re.compile(r"[\u0C80-\u0CFF]"),
+}
 
 
 def names_fertiliser(text: str) -> bool:
@@ -157,12 +168,115 @@ def numbers_in(texts: Iterable[str]) -> Set[str]:
     return found
 
 
-def problem_with(reply: str, language: str, known_numbers: Set[str]) -> Optional[str]:
+_UNITS = {
+    "g": r"gms?\b|grams?\b|g\b|గ్రా|ग्राम|கிராம்|ಗ್ರಾಂ", "ml": r"ml\b|millilit\w*|మి\.? ?లీ|మిల్లీ ?లీ|मि\.? ?ली|मिली ?ली|மி\.? ?லி|மில்லி|ಮಿ\.? ?ಲೀ|ಮಿಲಿ",
+    "kg": r"kgs?\b|kilos?\b|kilograms?\b|కిలో|కేజీ|किलो|கிலோ|ಕೆಜಿ|ಕಿಲೋ", "l": r"lit(?:re|er)s?\b|lts?\b|ltrs?\b|l\b|లీటర్|लीटर|லிட்டர்|ಲೀಟರ್",
+    "%": r"%|per ?cent|శాతం|प्रतिशत|சதவீத|ಶೇಕಡ"}
+_AREAS = {"acre": r"\bac(?:re)?s?\b|ఎకర|एकड़|एकड़|ஏக்கர|ಎಕರೆ", "hectare": r"\bha\b|hectare|హెక్టార|हेक्टेयर|ஹெக்டேர|ಹೆಕ್ಟೇರ"}
+_UNITS = {k: re.compile(rf"({_NUMBER}) ?(?:{unicodedata.normalize('NFC', v)})") for k, v in _UNITS.items()}
+_AREAS = {k: re.compile(unicodedata.normalize("NFC", v)) for k, v in _AREAS.items()}
+
+
+_ANY_FERTILISER = _any(_FERTILISER)
+_PER = _any(r"\bac(re)?s?\b|\bha\b|hectare|\bcents?\b|\bplants?\b|\btrees?\b|\bpits?\b|\blit(re|er)|\bsq|metre|meter", r"ఎకర|హెక్టార|సెంట|మొక్క|చెట్|గుంత|లీటర|మీటర",
+            r"एकड़|एकड़|हेक्टेयर|पौध|पेड़|पेड़|गड्ढ|लीटर|मीटर", r"ஏக்கர|ஹெக்டேர|செடி|மரம்|மரத்|குழி|லிட்டர்|மீட்டர்", r"ಎಕರೆ|ಹೆಕ್ಟೇರ|ಗಿಡ|ಮರ|ಗುಂಡಿ|ಲೀಟರ್|ಮೀಟರ್")
+
+
+def fertiliser_amount(text: str) -> bool:
+    """A fertiliser and an amount anywhere in the reply, however far apart."""
+    clean = normalise(text)
+    return bool(_ANY_FERTILISER.search(clean)) and any(_UNITS[u].search(clean) for u in ("kg", "g"))
+
+
+# Names as the model writes them in Telugu and Hindi, so they can be compared with the English guides. A name that is
+# not here cannot be compared, and the reply is not spoken.
+_IN_ENGLISH = {re.compile(unicodedata.normalize("NFC", k)): v for k, v in {
+    r"(?:మ్యా|మా|మం|మ)ం?కోజె?బ్|मैं?न्?कोजे[बव]|मैंकोज़ेब": "mancozeb", r"కాపర్ ?ఆక్సీ?ి? ?క్లోరైడ్|कॉपर ?ऑक्सी ?क्लोराइड": "copper oxychloride",
+    r"కార్బెం?డ[ాి]?జి[మం]్?|కార్బండిజం|कार्बे?न्?ं?डाजि?म": "carbendazim", r"బోర్డో|बोर्डो|बोर्डेक्स": "bordeaux", r"ఇమిడాక్లోప్రి?డ్|इमिडाक्लोप्रिड": "imidacloprid",
+    r"థయామి?థాక్సా?మ్|थायमेथोक्साम|थियामेथोक्साम": "thiamethoxam", r"ఎసిఫేట్|एसीफेट": "acephate", r"ఫిప్రోని?ల్|फिप्रोनिल": "fipronil",
+    r"ప్రొ?ఫెనోఫాస్|प्रोफेनोफॉस": "profenofos", r"ట్రైసైక్ల[ాజ]జో?ల్|ट्राइसाइक्लाजोल": "tricyclazole", r"ప్రోపి?కొ?నజో?ల్|प्रोपिकोनाजोल": "propiconazole",
+    r"హెక్సా?కొ?నజో?ల్|हेक्साकोनाजोल": "hexaconazole", r"స్పినోసా?డ్|स्पिनोसैड": "spinosad", r"డైమి?థోయేట్|डाइमेथोएट": "dimethoate",
+    r"క్లోరాంట్రానిలిప్రోల్|क्लोरेंट्रानिलिप्रोल": "chlorantraniliprole", r"ఇమామెక్టిన్|इमामेक्टिन": "emamectin"}.items()}
+_WORD_NUMBERS = {"ఒకటిన్నర": "1.5", "రెండున్నర": "2.5", "ఒకటి": "1", "ఒక": "1", "రెండు": "2", "మూడు": "3", "నాలుగు": "4", "ఐదు": "5", "అయిదు": "5", "ఆరు": "6", "పది": "10",
+                 "डेढ़": "1.5", "ढाई": "2.5", "एक": "1", "दो": "2", "तीन": "3", "चार": "4", "पांच": "5", "पाँच": "5", "दस": "10",
+                 "half a": "0.5", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "ten": "10"}
+_WORD_NUMBERS = {unicodedata.normalize("NFC", k): v for k, v in _WORD_NUMBERS.items()}
+_WORD_BEFORE_UNIT = re.compile(r"(?<!\S)(" + "|".join(map(re.escape, _WORD_NUMBERS)) + r")(?= (?:" + "|".join(unicodedata.normalize("NFC", u) for u in (
+    r"grams?|gms?|ml|milli|kilos?|kgs?|lit(?:re|er)|per ?cent", r"గ్రా|మి\.? ?లీ|మిల్లీ|కిలో|కేజీ|లీటర|శాతం", r"ग्राम|मि\.? ?ली|मिली|किलो|लीटर|प्रतिशत")) + r"))")
+_ONE_LITRE = re.compile(r"(?<![\d.])1 ?(?=lit(?:re|er)|l\b|లీటర|लीटर)")
+
+
+def _comparable(reply: str) -> str:
+    text = normalise(reply)
+    for name, english in _IN_ENGLISH.items():
+        text = name.sub(f" {english} ", text)
+    text = _WORD_BEFORE_UNIT.sub(lambda m: _WORD_NUMBERS[m[1]], text)
+    return _ONE_LITRE.sub("", text)   # "in 1 litre" is what the guides call "per litre"
+
+
+def gives_treatment(reply: str) -> bool:
+    """A medicine, a dose or a fertiliser amount, in any spelling this file knows."""
+    clean = normalise(reply)
+    return (mentions_chemical_advice(clean) or fertiliser_amount(clean) or names_pesticide(_comparable(clean))
+            or any(name.search(clean) for name in _IN_ENGLISH))
+
+
+# "0.5 acres" is the size of the farmer's land. "per acre" and "1 acre" say what a dose is for.
+_PLOT = re.compile(unicodedata.normalize("NFC", rf"(?<![\d.])(?!1(?:\.0+)? ?[^\d.])({_NUMBER}) ?(?:acres?\b|ఎకర|एकड़|एकड़|ஏக்கர|ಎಕರೆ)"))
+_HALF_ACRE = re.compile(unicodedata.normalize("NFC", r"(?:\bhalf(?: an?)?|అర|आधा|आधे|அரை|ಅರ್ಧ) ?(?=acre|ఎకర|एकड़|एकड़|ஏக்கர|ಎಕರೆ)"))
+
+
+def _land_amounts_fit(clean: str, sources: Iterable[str]) -> bool:
+    """An amount said for "your 0.5 acres" must be the one worked out for 0.5 acres, not the one for a hectare."""
+    pieces = [normalise(p) for s in sources for p in re.split(r'"|\\n|\n|(?<=[.;])\s', s)]
+    for sentence in re.split(r"(?<=[.!?।])\s+", clean):
+        plots = {f"{float(n.replace(',', '')):g}" for n in _PLOT.findall(sentence)}
+        said = {(u, n) for u in ("g", "ml", "kg", "l") for n in _UNITS[u].findall(sentence)}
+        if not plots or not said:
+            continue
+        right = {(u, n) for p in pieces if plots & {f"{float(n.replace(',', '')):g}" for n in _PLOT.findall(p)}
+                 for u in ("g", "ml", "kg", "l") for n in _UNITS[u].findall(p)}
+        both = any(area.search(_PLOT.sub(" ", sentence)) for area in _AREAS.values())   # "40 kg a hectare, 8 kg for your 0.5 acres"
+        if not (said & right if both else said <= right):
+            return False
+    return True
+
+
+def copied_from(reply: str, sources: Iterable[str]) -> bool:
+    """True when every medicine, number, unit and 'per acre' in the reply stands in what the tools returned.
+
+    A name in Telugu or Hindi letters must be in _IN_ENGLISH, because no other spelling can be compared.
+    """
+    sources = list(sources)
+    clean = _HALF_ACRE.sub("0.5 ", _comparable(re.sub(r"1800[- ]?180[- ]?1551", " ", reply)))
+    source = _ONE_LITRE.sub("", normalise(" ".join(sources)))
+    if not source or restricted_in(reply) or restricted_in(clean):
+        return False
+    names = [m[0] for m in _PESTICIDE.finditer(clean)]
+    if any(not n.isascii() or n not in source for n in names):
+        return False
+    if _SMALL_DOSE.search(clean) and not names and not _ANY_FERTILISER.search(clean) and _PESTICIDE.search(source):
+        return False   # an amount of something this list does not recognise
+    if fertiliser_amount(reply) and not _PER.search(clean):
+        return False   # "0.75 kg of urea" means nothing without "per acre"
+    known = numbers_in([source])
+    if any(n.replace(",", "") not in known for n in re.findall(_NUMBER, clean)):
+        return False
+    if _SMALL_DOSE.search(clean) and not re.search(r"\d", clean):
+        return False   # an amount in words cannot be compared
+    for unit in _UNITS.values():
+        if not {n.replace(",", "") for n in unit.findall(clean)} <= {n.replace(",", "") for n in unit.findall(source)}:
+            return False
+    printed, spoken = _PLOT.sub(" ", source), _PLOT.sub(" ", clean)
+    return _land_amounts_fit(clean, sources) and all(area.search(printed) for area in _AREAS.values() if area.search(spoken))
+
+
+def problem_with(reply: str, language: str, known_numbers: Set[str], sources: Iterable[str] = ()) -> Optional[str]:
     """Why this reply must not be spoken, or None when no check objects."""
     clean = normalise(reply)
     if not clean.strip():
         return "empty"
-    if mentions_chemical_advice(clean):
+    if gives_treatment(clean) and not copied_from(reply, sources):
         return "chemical"
     for match in _PHONE.findall(clean):
         digits = re.sub(r"\D", "", match)
@@ -172,6 +286,8 @@ def problem_with(reply: str, language: str, known_numbers: Set[str]) -> Optional
         return "number"
     if any((a or b).replace(",", "") not in known_numbers for a, b in _MONEY.findall(clean)):
         return "number"
+    if language == "en" and sum(c.isascii() for c in clean if c.isalpha()) < 0.6 * sum(c.isalpha() for c in clean):
+        return "language"
     script = _SCRIPT.get(language)
     if script and len(script.findall(clean)) < 0.4 * sum(c.isalpha() for c in clean):
         return "language"

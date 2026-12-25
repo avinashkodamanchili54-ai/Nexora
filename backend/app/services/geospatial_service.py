@@ -25,7 +25,9 @@ MIN_CLEAR = 0.8  # share of the field that must be free of cloud and shadow
 CLEAR_CLASSES = (4, 5, 6)  # plants, bare soil, water (flooded paddy)
 RECENT_DAYS = 30
 TREND_CHANGE = 0.10  # smaller NDVI changes are reported as steady
-TREND_GAP_DAYS = (20, 60)  # compare with images this much older than the latest one
+TREND_NOW_DAYS = 12  # images this close to the latest one describe the field now
+TREND_GAP_DAYS = (25, 60)  # compare with images this much older than the latest one
+MAX_HAZE = 0.06  # blue light minus half the red. Thin haze that the cloud mask misses adds blue; bright soil adds red
 AREA_HALF_M = 100  # half-width of the area view when there is no outline
 INDIA = (6.0, 68.0, 37.5, 97.5)  # south, west, north, east
 
@@ -54,7 +56,7 @@ class GeoError(Exception):
 class Scene(NamedTuple):
     day: str
     tile: str
-    bands: dict  # red, nir, swir, scl -> address
+    bands: dict  # red, nir, blue, swir, scl -> address
     offset: int  # correction added to the raw band value
 
 
@@ -96,16 +98,21 @@ def _inside(corners: list, box, shape: Tuple[int, int]) -> np.ndarray:
 
 
 def summarise_trend(readings: List[dict], today: Optional[date] = None) -> str:
-    """rising, falling, steady or unknown. Uses two images on each side, never a single one."""
+    """rising, falling, steady or unknown. Needs the latest image and at least two earlier ones.
+
+    The limits were chosen on 14 outlines and checked on 20 others: scripts/geo_accuracy.py.
+    """
     today = today or date.today()
     if not readings:
         return "unknown"
     last = date.fromisoformat(readings[-1]["date"])
     near, far = TREND_GAP_DAYS
-    earlier = [r for r in readings[:-2] if near <= (last - date.fromisoformat(r["date"])).days <= far][-2:]
+    age = [(last - date.fromisoformat(r["date"])).days for r in readings]
+    now = [r["ndvi"] for r, days in zip(readings, age) if days <= TREND_NOW_DAYS][-3:]
+    earlier = [r["ndvi"] for r, days in zip(readings, age) if near <= days <= far][-3:]
     if len(earlier) < 2 or (today - last).days > RECENT_DAYS:
         return "unknown"
-    change = median(r["ndvi"] for r in readings[-2:]) - median(r["ndvi"] for r in earlier)
+    change = median(now) - median(earlier)
     if abs(change) < TREND_CHANGE:
         return "steady"
     return "rising" if change > 0 else "falling"
@@ -143,17 +150,26 @@ class GeospatialService:
                 Scene(
                     p["datetime"][:10],
                     p.get("grid:code", ""),
-                    {"red": a["red"]["href"], "nir": a["nir"]["href"], "swir": a["swir16"]["href"], "scl": a["scl"]["href"]},
+                    {"red": a["red"]["href"], "nir": a["nir"]["href"], "blue": a["blue"]["href"], "swir": a["swir16"]["href"], "scl": a["scl"]["href"]},
                     0 if p.get("earthsearch:boa_offset_applied") else -1000,
                 )
             )
         return scenes
 
+    def newest_image(self, lon: float, lat: float) -> Optional[date]:
+        """Date of the newest image in the catalogue, cloudy or not. None when it cannot be asked."""
+        today = date.today()
+        try:
+            days = [s.day for s in self._earth_search(lon, lat, today - timedelta(days=RECENT_DAYS), today)]
+        except Exception:
+            return None
+        return date.fromisoformat(max(days)[:10]) if days else None
+
     def _planetary(self, *where) -> List[Scene]:
         """Backup source. Its values are not offset-corrected, so 1000 is subtracted."""
         features = self._json(PLANETARY, self._query(*where))["features"]
         token = self._json(PLANETARY_TOKEN)["token"]
-        names = {"red": "B04", "nir": "B08", "swir": "B11", "scl": "SCL"}
+        names = {"red": "B04", "nir": "B08", "blue": "B02", "swir": "B11", "scl": "SCL"}
         return [
             Scene(
                 f["properties"]["datetime"][:10],
@@ -178,6 +194,7 @@ class GeospatialService:
             GDAL_HTTP_TIMEOUT="20",
             GDAL_HTTP_MAX_RETRY="2",
             GDAL_CACHEMAX=32,
+            GDAL_INGESTED_BYTES_AT_OPEN="65536",  # the whole header in one request
         ):
             with rasterio.open(scene.bands["scl"]) as src:  # 20 m grid
                 xs, ys = transform("EPSG:4326", src.crs, [p[0] for p in ring], [p[1] for p in ring])
@@ -205,11 +222,13 @@ class GeospatialService:
 
             fine = Window(2 * c0, 2 * r0, shape[1], shape[0])
             band = {}
-            for name, window in (("red", fine), ("nir", fine), ("swir", coarse)):
+            for name, window in (("blue", fine), ("red", fine), ("nir", fine), ("swir", coarse)):
                 with rasterio.open(scene.bands[name]) as src:
                     raw = src.read(1, window=window, out_shape=shape, resampling=Resampling.nearest).astype(float)
                 clear &= raw > 0  # 0 means no data
                 band[name] = np.maximum(raw + scene.offset, 1)
+                if name == "red" and clear.any() and np.median((band["blue"] - 0.5 * band["red"])[clear]) > 10000 * MAX_HAZE:
+                    return None
         if clear.sum() < MIN_CLEAR * total:
             return None
         red, nir, swir = band["red"], band["nir"], band["swir"]

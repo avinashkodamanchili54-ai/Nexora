@@ -180,25 +180,11 @@ export default function ProfilePage({ onNavigate }) {
               <select id="p-crop" name="crop_type" value={form.crop_type} onChange={handleChange}>
                 {CROP_PRESETS.map((c) => (
                   <option key={c.value} value={c.value}>
-                    {c.icon || "🌱"} {c.label} ({c.mode === "paddy" ? "Paddy Model" : "PlantVillage Multi-Crop"})
+                    {c.icon || "🌱"} {c.label}
                   </option>
                 ))}
               </select>
             </div>
-          </div>
-          <div style={{
-            marginTop: "12px",
-            padding: "8px 12px",
-            borderRadius: "8px",
-            background: form.crop_mode === "paddy" ? "#f0fdf4" : "#eff6ff",
-            border: `1px solid ${form.crop_mode === "paddy" ? "#86efac" : "#bfdbfe"}`,
-            fontSize: "0.8125rem",
-            color: form.crop_mode === "paddy" ? "#166534" : "#1e40af"
-          }}>
-            <strong>🧠 Conditional Probability Diagnosis:</strong>{" "}
-            {form.crop_mode === "paddy"
-              ? "Paddy Doctor Specialist engages 10 rice conditions with P(Disease | Paddy)."
-              : `PlantVillage 38-class AI evaluates P(Disease | ${form.crop_type}) specifically across ${form.crop_type} diseases.`}
           </div>
         </section>
 
@@ -218,6 +204,23 @@ export default function ProfilePage({ onNavigate }) {
           </div>
           <div className="map-container" ref={mapRef} aria-label="Farm location map" />
           <p className="map-hint">Click on the map or drag the pin to set your exact farm location.</p>
+        </section>
+
+        {/* What the farmer says about the land. It is not checked with land records. */}
+        <section className="profile-section">
+          <h3>{t("land.title")}</h3>
+          <p className="muted">{t("land.note")}</p>
+          <div className="form-row">
+            {["district", "mandal", "village", "survey_number", "subdivision"].map((field) => (
+              <div className="form-group" key={field}>
+                <label htmlFor={`p-${field}`}>{t(`land.${field}`)}</label>
+                <input id={`p-${field}`} maxLength={60} value={form.farm_profile?.land?.[field] || ""} onChange={(e) => {
+                  const { value } = e.target;
+                  setForm((f) => ({ ...f, farm_profile: { ...f.farm_profile, land: { ...f.farm_profile?.land, [field]: value } } }));
+                }} />
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Farm details section */}

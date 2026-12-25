@@ -41,7 +41,7 @@ def test_speech_request(monkeypatch):
     sent = []
     service = service_answering(monkeypatch, 200, {"request_id": "1", "transcript": " నమస్తే ", "language_code": "te-IN"}, sent)
     assert asyncio.run(service.transcribe(b"abc", "audio/webm", "te")) == "నమస్తే"
-    assert b"te-IN" in sent[0].content and b"saaras:v4" in sent[0].content and b"audio/webm" in sent[0].content
+    assert b"unknown" in sent[-1].content and b"saaras:v4" in sent[-1].content and b"audio/webm" in sent[-1].content
 
 
 @pytest.mark.parametrize("status", [402, 403, 422])

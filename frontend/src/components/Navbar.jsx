@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LANGUAGES, TABS } from "../constants";
+import { LANGUAGES, MORE_TABS, TABS } from "../constants";
 import { useAuth } from "../context/AuthContext";
 import { useAlerts } from "../context/AlertsContext";
 import i18n from "../i18n";
@@ -51,11 +52,12 @@ const STEP_ICONS = {
 
 const SHORT_LANG = { en: "EN", te: "తె", hi: "हि", ta: "த", kn: "ಕ" };
 
-export default function Navbar({ activeTab, onSelectTab, models, currentLang, onSelectLanguage, onOpenAlerts, onOpenProfile }) {
+export default function Navbar({ activeTab, onSelectTab, currentLang, onSelectLanguage, onOpenAlerts, onOpenProfile }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { unreadCount } = useAlerts();
-  const readyCount = models.filter((m) => m.loaded).length;
+  const [moreOpen, setMoreOpen] = useState(false);
+  const more = user?.is_expert ? [...MORE_TABS, { id: "cases" }] : MORE_TABS;
   const initials = (user?.name || "F").slice(0, 2).toUpperCase();
   const activeLanguage = currentLang || i18n.language || "en";
 
@@ -71,19 +73,13 @@ export default function Navbar({ activeTab, onSelectTab, models, currentLang, on
           </div>
           <div>
             <div className="title-row">
-              <h1>KRISHI SAKHI AI</h1>
-              <span className="hero-chip">Predictive Crop Health · RootCause AI</span>
+              <h1>{t("tabs.assistant")}</h1>
             </div>
             <p className="hero-tagline">{t("tagline")}</p>
           </div>
         </div>
 
         <div className="header-controls">
-          <div className="glass-pill" title="AI Engine Status">
-            <span className={`dot ${readyCount > 0 ? "dot-live" : "dot-warn"}`} />
-            <span>{readyCount}/2 Models · {user?.crop_type || "Paddy"}</span>
-          </div>
-
           {/* Language selector */}
           <div className="lang-pill-group" role="group" aria-label="Language Switch">
             {LANGUAGES.map((l) => (
@@ -127,18 +123,24 @@ export default function Navbar({ activeTab, onSelectTab, models, currentLang, on
           <button key={tab.id} type="button"
             className={`step-pill ${activeTab === tab.id ? "active" : ""}`}
             aria-current={activeTab === tab.id ? "page" : undefined}
-            onClick={() => onSelectTab(tab.id)}
+            onClick={() => { setMoreOpen(false); onSelectTab(tab.id); }}
           >
             {STEP_ICONS[tab.id]}
             <span>{t(`tabs.${tab.id}`)}</span>
           </button>
         ))}
-        {user?.is_expert && (
-          <button type="button" className={`step-pill ${activeTab === "cases" ? "active" : ""}`}
-            aria-current={activeTab === "cases" ? "page" : undefined} onClick={() => onSelectTab("cases")}>
-            <span>Farmer cases</span>
-          </button>
-        )}
+        <div className="more-menu" onKeyDown={(e) => e.key === "Escape" && setMoreOpen(false)}>
+          <button type="button" className={`step-pill ${more.some((tab) => tab.id === activeTab) ? "active" : ""}`}
+            aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)}>{t("tabs.more")} ▾</button>
+          {moreOpen && (
+            <div className="more-list">
+              {more.map((tab) => (
+                <button key={tab.id} type="button" aria-current={activeTab === tab.id ? "page" : undefined}
+                  onClick={() => { setMoreOpen(false); onSelectTab(tab.id); }}>{t(`tabs.${tab.id}`)}</button>
+              ))}
+            </div>
+          )}
+        </div>
       </nav>
     </header>
   );

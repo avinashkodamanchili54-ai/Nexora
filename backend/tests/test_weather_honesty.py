@@ -11,6 +11,8 @@ from app.routers import weather as weather_router
 from app.services import rootcause_service as rootcause_module
 from app.services.weather_service import WeatherError, weather_service
 
+from tests.conftest import needs_db
+
 client = TestClient(app)
 NUMBERS = ("humidity_percent", "temperature_c", "precipitation_mm", "wind_kmh", "lat", "lon")
 
@@ -98,12 +100,15 @@ def test_missing_history_is_not_filled_in(monkeypatch):
     assert all(body["recent"][k] is None for k in ("avg_max_temp_c", "total_rain_mm", "temp_change_c"))
 
 
-def test_no_sample_outbreaks():
-    assert client.get("/api/weather/outbreaks").json() == []
-    weather_router.OUTBREAKS_FILE.write_text(json.dumps([{
-        "signal_id": "demo-01", "location": "X", "crop": "Y", "symptom_summary": "Z",
-        "severity": "High", "reported_at": "2026-01-01"}]))
-    assert client.get("/api/weather/outbreaks").json() == []
+def test_no_sample_outbreaks(_rolled_back_database):
+    """A fabricated report is never shown as a real one, even if a row for it exists."""
+    run = _rolled_back_database
+    if run is None:
+        pytest.skip("no database reachable")
+    run("""INSERT INTO public.outbreaks (signal_id, location, crop, symptom_summary, severity)
+           VALUES ('demo-01', 'X', 'Y', 'Z', 'High') ON CONFLICT (signal_id) DO NOTHING""")
+    shown = client.get("/api/weather/outbreaks").json()
+    assert all(o["signal_id"] != "demo-01" for o in shown)
 
 
 @pytest.mark.parametrize("humidity", [None, 82])
@@ -119,6 +124,7 @@ def test_humidity_is_evidence_only_when_measured(monkeypatch, humidity):
     assert ("humidity" in text) is (humidity is not None)
 
 
+@needs_db
 def test_farmer_without_location_is_not_placed_in_guntur(signed_in):
     body = client.post("/api/farmers/register", json={"name": "Test", "phone": "0000000000"}).json()
     assert (body["location"], body["center_lat"], body["center_lon"]) == ("", None, None)

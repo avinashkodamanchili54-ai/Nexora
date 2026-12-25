@@ -150,8 +150,8 @@ label:focus-visible {
   max-width: 1200px;
   margin: 16px auto 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
   padding-bottom: 12px;
 }
 
@@ -1909,7 +1909,7 @@ label:focus-visible {
 }
 
 .case-list li + li,
-.case-history li + li {
+.case-history > li + li {
   border-top: 1px solid var(--border);
 }
 
@@ -1930,7 +1930,7 @@ label:focus-visible {
   background: #f1f8f2;
 }
 
-.case-history li {
+.case-history > li {
   padding: 10px 0;
 }
 
@@ -1972,7 +1972,24 @@ label:focus-visible {
   font-weight: 700;
 }
 
-#case-text {
+.case-check {
+  display: block;
+  margin: 10px 0;
+}
+
+.case-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.case-history .from-expert {
+  padding: 12px;
+  background: #f1f8f2;
+}
+
+.case-text {
   display: block;
   width: 100%;
   margin: 8px 0 12px;
@@ -1981,3 +1998,152 @@ label:focus-visible {
   border-radius: 10px;
   font: inherit;
 }
+
+/* The database banner: one honest line when the records cannot be reached, instead of every
+   page failing on its own with a different message. */
+.db-banner {
+  padding: 0.5rem 1rem;
+  background: #fef2f2;
+  color: #991b1b;
+  border-bottom: 1px solid #fecaca;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Find a field by its old survey number */
+.plot-finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; margin: 10px 0; border: 1px solid #cfe3d3; border-radius: 12px; }
+.plot-kind { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.plot-kind label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; }
+.plot-kind input { width: auto; }
+.plot-finder .input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.plot-finder .input-row input { flex: 1 1 180px; min-width: 0; }
+.plot-finder .btn-group { flex-wrap: wrap; }
+.plot-result { display: grid; gap: 8px; scroll-margin-top: 12px; }
+/* Keeps Leaflet's own high z-indexes inside the map, so the voice assistant stays on top of it. */
+.leaflet-map-box { isolation: isolate; }
+
+/* Weather and guide texts beside a scan result */
+.scan-evidence h4 { margin: 1rem 0 0.4rem; }
+.scan-evidence li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+.evidence-scroll { overflow-x: auto; }
+.scan-evidence table { border-collapse: collapse; }
+.scan-evidence :is(th, td) { padding: 0.4rem 1rem 0.4rem 0; text-align: left; border-bottom: 1px solid #e5e7eb; font-variant-numeric: tabular-nums; }
+
+/* Krishi Sakhi: the chat page, the photo card, and the button on other pages */
+.sakhi { display: flex; flex-direction: column; gap: 10px; max-width: 760px; height: 100%; margin: 0 auto; }
+.sakhi-head { display: flex; align-items: center; gap: 14px; }
+.sakhi-head h2 { margin: 0 auto 0 0; }
+.sakhi-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 12px; }
+.sakhi-msg { margin: 0; max-width: 85%; padding: 11px 15px; border-radius: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sakhi-agent { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.sakhi-farmer { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.sakhi-heard { opacity: 0.6; }
+.sakhi-note { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.sakhi-welcome { margin: auto 0; display: grid; gap: 10px; justify-items: start; }
+.sakhi-welcome p { margin: 0 0 6px; font-size: 1.25rem; font-weight: 600; }
+.sakhi-welcome button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); color: var(--primary-dark); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.sakhi-welcome button:hover { border-color: var(--primary); }
+.sakhi-card { align-self: flex-start; display: grid; gap: 12px; width: min(100%, 420px); padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.sakhi-card img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; }
+.sakhi-card p { margin: 0; }
+.sakhi-result { font-size: 1.2rem; margin-top: -8px; }
+.sakhi-crop { display: flex; align-items: center; gap: 10px; }
+.sakhi-crop select { flex: 1; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font: inherit; }
+.sakhi-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sakhi-buttons :is(.primary-btn, .secondary-btn) { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; }
+.sakhi-buttons label:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sakhi-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
+.sakhi-input { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 28px; background: var(--surface); }
+.sakhi-input input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; font: inherit; color: var(--text); }
+.sakhi-input .primary-btn { min-height: 44px; border-radius: 22px; }
+.sakhi-round { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg); font-size: 1.15rem; cursor: pointer; }
+.sakhi-mic { background: var(--primary); color: #fff; }
+.sakhi-mic.live { background: #b91c1c; }
+.sakhi-round:disabled { opacity: 0.45; cursor: not-allowed; }
+.sakhi-welcome .sakhi-start { min-height: 60px; padding: 14px 26px; border: 0; border-radius: 30px; background: var(--primary); color: #fff; font-size: 1.15rem; }
+.sakhi-camera { position: relative; }
+.sakhi-camera video { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 42vh; border-radius: 10px; background: #111; object-fit: contain; }
+@media (max-width: 600px) { .sakhi-camera video { max-height: 24vh; } }
+.sakhi-card .sakhi-camera p { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.72); color: #fff; font-weight: 600; text-align: center; }
+.sakhi-card .sakhi-camera p.good { background: var(--primary); }
+.sakhi-buttons .sakhi-big { width: 100%; min-height: 64px; justify-content: center; font-size: 1.15rem; }
+.sakhi-voice { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid var(--primary); border-radius: 16px; background: var(--surface); }
+.sakhi-voice > div { flex: 1; min-width: 0; }
+.sakhi-voice small { display: block; color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.sakhi-voice button { flex: none; min-height: 44px; }
+.sakhi-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); }
+.sakhi-voice.listening .sakhi-dot { background: #b91c1c; animation: sakhi-pulse 1.2s ease-in-out infinite; }
+@keyframes sakhi-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .sakhi-voice.listening .sakhi-dot { animation: none; } }
+.sakhi-strip .sakhi-voice { flex-wrap: wrap; padding: 0; border: 0; }
+.sakhi-open, .sakhi-strip { position: fixed; right: 16px; bottom: 16px; z-index: 1000; box-shadow: 0 6px 20px rgba(17, 36, 21, 0.22); }
+.sakhi-open { min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.sakhi-strip { width: min(360px, calc(100vw - 32px)); padding: 14px 16px; border-radius: 16px; background: var(--surface); }
+.sakhi-strip p { margin: 0 0 10px; max-height: 8rem; overflow-y: auto; }
+
+.ask-sakhi { display: flex; align-items: center; gap: 16px; width: 100%; margin-bottom: 16px; padding: 20px; border: 2px solid var(--primary); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.ask-sakhi > span:first-child { font-size: 1.8rem; }
+.ask-sakhi strong { display: block; font-size: 1.2rem; color: var(--primary-dark); }
+.ask-sakhi small { font-size: 0.95rem; color: var(--muted); }
+.more-menu { position: relative; }
+.more-list { position: absolute; top: calc(100% + 6px); left: 0; z-index: 1100; display: grid; min-width: 200px; padding: 6px; border-radius: 12px; background: var(--surface); box-shadow: 0 10px 28px rgba(17, 36, 21, 0.25); }
+.more-list button { min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.more-list button:is(:hover, [aria-current]) { background: var(--bg); }
+.result-photo { display: block; width: min(100%, 360px); margin-top: 14px; border-radius: 12px; }
+.check-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.check-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+.check-list li > span:first-child { flex: 1 1 200px; display: grid; }
+/* On the chat page only the messages scroll, so the text box always stays in view. */
+.app-shell:has(.sakhi) { display: flex; flex-direction: column; height: 100dvh; }
+.app-shell:has(.sakhi) > .main-content { flex: 1; min-height: 0; width: 100%; padding-bottom: 14px; }
+@media (max-width: 640px) {
+  .hero-header { padding: 10px 14px 0; }
+  .hero-inner { gap: 8px; }
+  .hero-tagline, .brand-emblem, .step-pill svg { display: none; }
+  .stepper-nav { gap: 6px; margin-top: 8px; padding-bottom: 10px; }
+  .step-pill { padding: 9px 11px; font-size: 0.84rem; }
+  .main-content { padding-inline: 14px; }
+}
+.daily-check { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; cursor: pointer; }
+.daily-check input { width: 20px; height: 20px; flex: none; }
+
+/* Farm alerts on a phone: full width, and buttons big enough for a thumb. */
+.alerts-note { margin: 0.75rem 0.75rem 0; padding: 0.75rem 1rem; border-radius: 8px; background: #fffbeb; color: #92400e; font-size: 0.875rem; }
+.alert-farm { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.alerts-empty p { text-align: center; }
+@media (max-width: 640px) {
+  .alerts-panel { max-width: none; height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .alerts-header .icon-btn, .alerts-header .link-btn, .alert-action-btn, .icon-btn-nav { min-width: 44px; min-height: 44px; }
+  .alert-title { font-size: 1rem; }
+  .alert-body { font-size: 0.9375rem; }
+}
+
+.new-alert { display: flex; align-items: stretch; margin: 12px 14px 0; border-radius: 10px; border-left: 5px solid #d97706; background: #fffbeb; color: var(--text); }
+.new-alert-high { border-color: #ea580c; background: #fff7ed; }
+.new-alert-critical { border-color: #dc2626; background: #fef2f2; }
+.new-alert button { background: none; border: none; color: inherit; font: inherit; cursor: pointer; min-height: 48px; }
+.new-alert-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 12px; text-align: left; }
+.new-alert-open small { display: block; }
+.new-alert-more { margin-left: auto; font-weight: 700; }
+.new-alert-close { width: 48px; flex: none; }
+.alert-calls { padding: 0 1.25rem; border-bottom: 1px solid var(--border); }
+.alert-calls .alerts-note { margin: 0 0 0.75rem; }
+
+.alert-advice { margin: 4px 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.7); font-size: 0.9375rem; line-height: 1.55; overflow-wrap: anywhere; }
+.alert-advice strong { display: block; }
+.land-advice { line-height: 1.6; overflow-wrap: anywhere; }
+.alert-buttons { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.alerts-old { margin: 0.75rem; }
+.alerts-old summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+
+/* One answer for one photo and one farm */
+.one-check h4 { margin: 1rem 0 0.4rem; }
+.one-check-farm { display: grid; gap: 6px; font-weight: 600; margin-bottom: 12px; }
+.one-check-farm select { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 8px 10px; font: inherit; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.one-check-result { padding: 12px 14px; border-radius: 10px; background: #f3f4f6; }
+.one-check-result.good { background: #e7f5ea; color: #14532d; }
+.one-check-result.warn { background: #fff4e0; color: #7c2d12; }
+.one-check-question { margin-bottom: 14px; }
+.one-check-question p { margin: 0 0 8px; }
+.one-check .btn-group { flex-wrap: wrap; }
+.one-check button { min-height: 44px; }

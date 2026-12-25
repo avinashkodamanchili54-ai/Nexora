@@ -51,7 +51,8 @@ Checked in `ImageQualityService.assess`, in this order, with the thresholds in
 |---|---|---|
 | shorter side | `MIN_IMAGE_SIDE_PX` = 160 px | `too_small` |
 | sharpness | `MIN_IMAGE_SHARPNESS` = 150 | `blurry` |
-| foliage ratio | `MIN_FOLIAGE_RATIO` = 0.80 | `not_crop` |
+| is it a crop leaf | `LEAF_LIMIT` = 0.5 | `not_leaf` |
+| foliage ratio, **paddy only** | `MIN_FOLIAGE_RATIO` = 0.80 | `not_crop` |
 
 A photo with a reason never reaches the model. `POST /api/predict` returns **422** with
 `{"code": "IMAGE_NOT_DIAGNOSABLE", "reason": ...}`, and the frontend turns the reason into
@@ -70,6 +71,29 @@ false rejects: 0
 
 The thresholds sit inside a real gap, not on a knife edge: the lowest foliage ratio among
 accepted photos is 0.842 and the highest among rejected is 0.704, with the bound at 0.80.
+
+## Is it a leaf? (added 25 December 2026)
+
+The colour check counts green and brown, nothing more. A drawn green bottle on a wooden table passed and was given a rice
+disease, and 99 of 215 real leaf photos of other crops were refused because of their background. `services/leaf_check.py`
+looks at what is in the photo: MobileNetV3-small with one trained layer, 3.8 MB, `models/leaf_check/leaf_check.pt` (in git).
+Made and tested by `training/leaf_check.py`. None of these photos were used to train it:
+
+| Test photos | Accepted as a leaf |
+|---|---|
+| Other crops, field photos | 246 of 247 |
+| Paddy leaves | 500 of 500 |
+| Lab leaves | 300 of 300 |
+| Everyday photos (COCO) | 6 of 1,125 |
+| Close-ups of one object | 6 of 1,551 |
+| Bottles filling the photo | 0 of 45 |
+| Plain walls, patterns, printed pages (drawn by code) | 0 of 150 |
+
+Whole check, on 215 field photos of other crops: 181 pass (83 before), and v4 is right on 138 of them (66 before). When the app
+calls the result sure: 106 of 113 right. On the 30 paddy web photos: 21 pass, 20 right; one good photo is now refused that passed before.
+
+If the file cannot be loaded, the colour check decides alone, for every crop, as before.
+A leaf that is not a crop, such as a weed or a house plant, can still pass. So can a plant part such as a flower.
 
 ## What it does not do
 

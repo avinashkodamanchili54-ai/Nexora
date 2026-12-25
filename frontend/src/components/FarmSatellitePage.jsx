@@ -1,8 +1,10 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { registerFarmer, saveMyProfile, searchPlaces } from "../api";
 import FieldHealthPanel from "./FieldHealthPanel";
+import PlotFinder from "./PlotFinder";
 import { useAuth } from "../context/AuthContext";
 import { CROP_PRESETS, DISTRICT_PRESETS, INDIA_CENTER, INDIAN_STATES, UI_STRINGS, farmCenter } from "../constants";
 
@@ -28,10 +30,13 @@ export default function FarmSatellitePage({
   onFarmUpdated,
   onSaveFarm,
   uiLanguage,
+  plotRequest = null,
+  onPlotAnswer,
 }) {
   const mapRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const layerGroupRef = useRef(null);
+  const plotLayerRef = useRef(null); // plots found by survey number, before the farmer picks one
   const baseLayerRef = useRef(null);
   const labelsLayerRef = useRef(null);
 
@@ -59,9 +64,11 @@ export default function FarmSatellitePage({
     lat: Number(farmProfile.center_lat ?? farmProfile.lat ?? INDIA_CENTER.lat),
     lon: Number(farmProfile.center_lon ?? farmProfile.lon ?? INDIA_CENTER.lon),
   });
+  const { t } = useTranslation();
   const { token, updateProfile } = useAuth();
   const placeRef = useRef(center); // the place the location name belongs to
   const [saving, setSaving] = useState(false);
+  const [dailyCheck, setDailyCheck] = useState(false);   // off until the farmer agrees
   const [saveMsg, setSaveMsg] = useState("");
 
   const strings = UI_STRINGS[uiLanguage] || UI_STRINGS.en;
@@ -84,6 +91,7 @@ export default function FarmSatellitePage({
     baseLayerRef.current = sat;
     labelsLayerRef.current = labels;
     layerGroupRef.current = group;
+    plotLayerRef.current = L.featureGroup().addTo(map);
 
     map.on("click", (e) => {
       if (!selectingRef.current) return;
@@ -209,6 +217,27 @@ export default function FarmSatellitePage({
       // Jump, not fly: an interrupted flight would leave the map at a different place than the label.
       mapInstanceRef.current.setView([lat, lon], zoom, { animate: false });
     }
+  };
+
+  const showPlots = (plots, selected) => {
+    const layer = plotLayerRef.current;
+    if (!layer) return;
+    layer.clearLayers();
+    plots.forEach((p) => {
+      const chosen = selected?.id === p.id;
+      L.polygon(p.boundary.map((c) => [c.lat, c.lon]), {
+        color: chosen ? "#f97316" : "#38bdf8", weight: chosen ? 4 : 2.5, fillOpacity: chosen ? 0.25 : 0.1,
+      }).bindTooltip(p.label).addTo(layer);
+    });
+    const target = selected ? L.latLngBounds(selected.boundary.map((c) => [c.lat, c.lon])) : layer.getBounds();
+    if (plots.length) mapInstanceRef.current.fitBounds(target, { padding: [40, 40], maxZoom: 18, animate: false });
+  };
+
+  const usePlot = (plot, place) => {
+    setSelectingPoints(false);
+    // One point only. A survey number covers many people's land, so its outline and size are not the farmer's.
+    navigateMap(plot.lat, plot.lon, [place.village, place.mandal, place.district].join(", "), 16);
+    setGeoStatus("");
   };
 
   const choosePlace = (place) => {
@@ -346,6 +375,7 @@ export default function FarmSatellitePage({
         center_lat: center.lat,
         center_lon: center.lon,
         boundary_coords: boundary,
+        daily_check: dailyCheck,
       });
       if (onFarmUpdated) onFarmUpdated(profile);
       if (onSaveFarm) onSaveFarm(profile);
@@ -364,7 +394,7 @@ export default function FarmSatellitePage({
       <section className="panel-card">
         <div className="section-head">
           <div>
-            <h2>Satellite Field Selector &amp; Live Location</h2>
+            <h2>{t("tabs.farm")}</h2>
             <p className="muted">
               Search any city/village, use Live GPS, or tap corners on the satellite map to outline your farm.
             </p>
@@ -491,6 +521,8 @@ export default function FarmSatellitePage({
 
         {geoStatus ? <p className="muted" style={{ marginBottom: "8px" }}>{geoStatus}</p> : null}
 
+        <PlotFinder token={token} request={plotRequest} onShow={showPlots} onConfirm={usePlot} onAnswer={onPlotAnswer} />
+
         {/* Leaflet adds its own classes to the inner box, so the changing classes stay on the outer one. */}
         <div className={`leaflet-map-box ${largeMap ? "satellite-xlarge" : "satellite-tall"} ${selectingPoints ? "selecting-cursor" : ""}`}>
           <div ref={mapRef} className="leaflet-map-inner" aria-label="Satellite Field Selector Map" />
@@ -498,9 +530,7 @@ export default function FarmSatellitePage({
 
         <div className="map-stats-bar">
           <span>Location: <strong>{location}</strong></span>
-          <span>Boundary Corners: <strong>{boundary.length}</strong></span>
-          <span>Calculated Area: <strong>{acreage} acres</strong></span>
-          <span>GPS: <code>{center.lat.toFixed(4)}, {center.lon.toFixed(4)}</code></span>
+          <span>Area: <strong>{acreage} acres</strong></span>
         </div>
       </section>
 
@@ -570,6 +600,11 @@ export default function FarmSatellitePage({
               )}
             </div>
           </div>
+
+          <label className="daily-check">
+            <input type="checkbox" checked={dailyCheck} onChange={(e) => setDailyCheck(e.target.checked)} />
+            <span>{t("field.dailyCheck")}</span>
+          </label>
 
           <button type="submit" className="primary-btn full-btn" disabled={saving}>
             {saving ? "Saving Farm..." : strings.saveFarm}

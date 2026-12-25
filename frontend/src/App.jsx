@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // What the server sends when the farmer has given no sowing date.
@@ -11,15 +11,18 @@ import {
   fetchRegionalResource,
   fetchWeatherAlert,
   predictLeafScan,
-  refineRootCause,
+  fetchDatabaseHealth,
 } from "./api";
 import AlertsPanel from "./components/AlertsPanel";
-import AssistantChatPanel from "./components/AssistantChatPanel";
+import NewAlertBanner from "./components/NewAlertBanner";
 import CallAgentPage from "./components/CallAgentPage";
+import SakhiAgent from "./components/SakhiAgent";
 import CropHistoryPanel from "./components/CropHistoryPanel";
+import DiseaseLibrary from "./components/DiseaseLibrary";
 import ExpertCasesPage from "./components/ExpertCasesPage";
 import { farmCenter } from "./constants";
 import FarmSatellitePage from "./components/FarmSatellitePage";
+import MyCasesPage from "./components/MyCasesPage";
 import Navbar from "./components/Navbar";
 import RiskRadarPage from "./components/RiskRadarPage";
 import RootCausePanel from "./components/RootCausePanel";
@@ -27,11 +30,12 @@ import SmartLeafScannerPanel from "./components/SmartLeafScannerPanel";
 import HomeDashboard from "./pages/HomeDashboard";
 import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
+import SavedFarms from "./components/SavedFarms";
 import RegisterPage from "./pages/RegisterPage";
 
 // ─── Page routing ─────────────────────────────────────────────────────────────
 const AUTH_PAGES = new Set(["login", "register"]);
-const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "cases", "profile"]);
+const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "mycases", "library", "cases", "profile"]);
 
 function getPageFromHash() {
   const raw = window.location.hash.replace(/^#\/?/, "").trim();
@@ -67,6 +71,7 @@ function AppShell() {
     window.location.hash = `#/${p}`;
     setPageState(p);
     setAlertsOpen(false);
+    if (p !== "mycases") setCaseText("");
   };
 
   useEffect(() => {
@@ -85,6 +90,24 @@ function AppShell() {
     if (user && AUTH_PAGES.has(page)) setPage("dashboard");
   }, [user, loading, page]);
 
+  // A plot the voice agent found, waiting for the farmer's yes or no on the farm page.
+  const [plotRequest, setPlotRequest] = useState(null);
+  const plotAnswer = useRef(null);
+  const answerPlot = useCallback((answer) => {
+    plotAnswer.current?.(answer);
+    plotAnswer.current = null;
+    setPlotRequest(null);
+  }, []);
+  const confirmPlot = (details) => new Promise((resolve) => {
+    plotAnswer.current?.({ cancelled: true });
+    plotAnswer.current = resolve;
+    setPlotRequest(details);
+    setPage("farm");
+  });
+  useEffect(() => {
+    if (page !== "farm") answerPlot({ cancelled: true });
+  }, [page, answerPlot]);
+
   // Farm profile from user
   const farmProfile = {
     farmer_id: user?.user_id || "local-01",
@@ -102,32 +125,36 @@ function AppShell() {
     growth_stage: user?.farm_profile?.growth_stage || STAGE_UNKNOWN,
   };
 
-  const [models, setModels] = useState([]);
   const [weatherAlert, setWeatherAlert] = useState(null);
   const [regionalResource, setRegionalResource] = useState(null);
   const [outbreaks, setOutbreaks] = useState([]);
-  const [history, setHistory] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("krishi_sakhi_history") || "[]"); } catch { return []; }
-  });
+  // Scan history lives in the database, not in this browser. A copy here went stale as soon as the
+  // farmer used another phone, and it outlived signing out on a shared one.
+  const [history, setHistory] = useState([]);
+  // One honest banner when the records cannot be reached, instead of each page failing on its own
+  // with a different message. Checked once on load; the pages still report their own errors.
+  const [dbDown, setDbDown] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetchDatabaseHealth()
+      .then((health) => { if (active) setDbDown(health?.ok === false); })
+      .catch(() => { if (active) setDbDown(true); });
+    return () => { active = false; };
+  }, []);
+
   const [scanLoading, setScanLoading] = useState(false);
   const [scanError, setScanError] = useState("");
   const [scanResult, setScanResult] = useState(null);
   const [scanPreviewUrl, setScanPreviewUrl] = useState("");
-  const [refining, setRefining] = useState(false);
+  const [caseText, setCaseText] = useState(""); // what a leaf scan passes on to a new expert case
   const [selectedScanCrop, setSelectedScanCrop] = useState(farmProfile.crop || "Paddy (Rice)");
-  const [cropMode, setCropMode] = useState(() => {
-    const isPaddy = (farmProfile.crop || "").toLowerCase().includes("paddy") || (farmProfile.crop || "").toLowerCase().includes("rice");
-    return isPaddy ? "paddy" : "general";
-  });
 
   useEffect(() => {
     if (user) {
       const userCrop = user.crop_type || farmProfile.crop || "Paddy (Rice)";
       setSelectedScanCrop(userCrop);
-      const isPaddy = userCrop.toLowerCase().includes("paddy") || userCrop.toLowerCase().includes("rice") || user.crop_mode === "paddy";
-      setCropMode(isPaddy ? "paddy" : "general");
     }
-  }, [user?.crop_type, user?.crop_mode]);
+  }, [user?.crop_type]);
 
   useEffect(() => {
     if (!user) return;
@@ -140,11 +167,7 @@ function AppShell() {
       setWeatherAlert(data.weather);
       setRegionalResource(data.regionalResource);
       setOutbreaks(data.outbreaks);
-      setModels(data.models);
-      if (data.history.length > 0) {
-        setHistory(data.history);
-        localStorage.setItem("krishi_sakhi_history", JSON.stringify(data.history));
-      }
+      setHistory(data.history);
     }).catch(() => null);
     return () => { active = false; };
   }, [user?.user_id]);
@@ -158,10 +181,27 @@ function AppShell() {
     if (regional) setRegionalResource(regional);
   };
 
+  // Every finished photo check, from the scanner page or the chat.
+  const rememberScan = (res, file) => {
+    setScanResult(res);
+    setScanPreviewUrl(URL.createObjectURL(file));
+    setHistory((prev) => [{
+      scan_id: res.scan_id, timestamp: new Date().toISOString(), filename: file.name,
+      crop_mode: res.crop_mode, disease_id: res.disease_id, disease_name: res.disease_name,
+      confidence: res.confidence, severity: res.severity, language: res.language,
+      quality_score: res.image_quality.quality_score, expert_status: "Pending Review",
+    }, ...prev]);
+  };
+
+  const askExpertAbout = (res) => {
+    setCaseText(t("cases.fromScan", { name: res.disease_name }));
+    setPage("mycases");
+  };
+
   const handleScan = async (imageFiles) => {
     const files = Array.isArray(imageFiles) ? imageFiles : imageFiles ? [imageFiles] : [];
     if (!files.length) { setScanError("Please select or capture at least one leaf image."); return; }
-    setScanLoading(true); setScanError(""); setScanPreviewUrl(URL.createObjectURL(files[0]));
+    setScanLoading(true); setScanError("");
     try {
       const activeCrop = selectedScanCrop || farmProfile.crop || "Paddy (Rice)";
       const isPaddy = activeCrop.toLowerCase().includes("paddy") || activeCrop.toLowerCase().includes("rice");
@@ -175,16 +215,7 @@ function AppShell() {
         growthStage: farmProfile.growth_stage,
         humidityPercent: weatherAlert?.humidity_percent ?? null,
       });
-      setScanResult(res);
-      const entry = {
-        scan_id: res.scan_id, timestamp: new Date().toISOString(), filename: files[0].name,
-        crop_mode: res.crop_mode, disease_id: res.disease_id, disease_name: res.disease_name,
-        confidence: res.confidence, severity: res.severity, language: res.language,
-        quality_score: res.image_quality.quality_score, expert_status: "Pending Review",
-      };
-      const updated = [entry, ...history];
-      setHistory(updated);
-      localStorage.setItem("krishi_sakhi_history", JSON.stringify(updated));
+      rememberScan(res, files[0]);
       setPage("rootcause");
     } catch (err) {
       // 503 means the server has no model loaded. It is not a failed scan and it is not a
@@ -202,31 +233,19 @@ function AppShell() {
     } finally { setScanLoading(false); }
   };
 
-  const handleRefine = async (answers) => {
-    if (!scanResult) return;
-    setRefining(true);
-    try {
-      const updatedInv = await refineRootCause({
-        scan_id: scanResult.scan_id, disease_id: scanResult.disease_id, confidence: scanResult.confidence,
-        crop: farmProfile.crop, growth_stage: farmProfile.growth_stage, language: scanResult.language, answers,
-      });
-      setScanResult((prev) => prev ? { ...prev, investigation: updatedInv } : prev);
-    } finally { setRefining(false); }
-  };
-
   const handleHistoryUpdated = (updated) =>
     setHistory((prev) => prev.map((h) => h.scan_id === updated.scan_id ? updated : h));
 
   const handleClearHistory = async () => {
     await clearScanHistory().catch(() => null);
-    setHistory([]); localStorage.removeItem("krishi_sakhi_history");
+    setHistory([]);
   };
 
   if (loading) {
     return (
       <div className="splash-screen">
         <div className="splash-logo">🌾</div>
-        <p>Loading Krishi Sakhi AI…</p>
+        <p>Krishi Sakhi…</p>
       </div>
     );
   }
@@ -237,21 +256,21 @@ function AppShell() {
   if (!user) return <LoginPage onNavigate={setPage} />;
 
   // ── Authenticated shell ─────────────────────────────────────────────────────
-  const readyModels = models.filter((m) => m.loaded).length;
-  const appTab = ["home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history"].includes(page) ? page : "home";
+  const appTab = ["home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "mycases", "library", "cases"].includes(page) ? page : "home";
 
   return (
     <div className="app-shell">
+      {dbDown && <div className="db-banner" role="status">{t("agent.dbDown")}</div>}
       <Navbar
         activeTab={appTab}
         onSelectTab={setPage}
-        models={models}
         currentLang={currentLang}
         onSelectLanguage={handleLanguageSelect}
         onOpenAlerts={() => setAlertsOpen((v) => !v)}
         onOpenProfile={() => setPage("profile")}
       />
 
+      {!alertsOpen && <NewAlertBanner onOpen={() => setAlertsOpen(true)} />}
       {alertsOpen && (
         <>
           <div className="alerts-backdrop" onClick={() => setAlertsOpen(false)} aria-hidden="true" />
@@ -260,50 +279,21 @@ function AppShell() {
       )}
 
       {/* Profile page — full screen, no tabs */}
-      {page === "profile" ? (
+      {page === "assistant" ? null : page === "profile" ? (
         <main className="main-content">
+          <SavedFarms />
           <ProfilePage onNavigate={setPage} />
         </main>
       ) : (
         <main className="main-content">
-          {/* KPI strip */}
-          <section className="kpi-strip" aria-label="Farm Health Overview">
-            <div className="kpi-card">
-              <span className="kpi-label">Registered Farm</span>
-              <strong>{farmProfile.crop} ({farmProfile.acreage} ac)</strong>
-              <span className="kpi-sub">
-                {farmProfile.growth_stage === STAGE_UNKNOWN
-                  ? t("field.stageUnknown", STAGE_UNKNOWN)
-                  : farmProfile.growth_stage}
-              </span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-label">Weather Now</span>
-              <strong>{weatherAlert?.available ? `${weatherAlert.temperature_c}°C` : "Not available"}</strong>
-              <span className="kpi-sub">
-                {weatherAlert?.available
-                  ? `Humidity ${weatherAlert.humidity_percent}% · ${weatherAlert.location}`
-                  : weatherAlert?.message || farmProfile.location}
-              </span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-label">AI Engine</span>
-              <strong>{readyModels}/2 Models · Gemini LLM</strong>
-              <span className="kpi-sub">PlantVillage · Paddy Doctor</span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-label">Recent Scans</span>
-              <strong>{history.length} Recorded</strong>
-              <span className="kpi-sub">{scanResult ? `Latest: ${scanResult.disease_name}` : "Ready for SmartScan"}</span>
-            </div>
-          </section>
-
           <div className="tab-stage" key={page}>
             {(page === "dashboard" || page === "home") && (
-              <HomeDashboard onNavigate={setPage} onOpenAlerts={() => setAlertsOpen(true)} />
+              <HomeDashboard weather={weatherAlert} onNavigate={setPage} onOpenAlerts={() => setAlertsOpen(true)} />
             )}
+            {page === "farm" && <SavedFarms />}
             {page === "farm" && (
-              <FarmSatellitePage farmProfile={farmProfile} onFarmUpdated={handleFarmUpdated} uiLanguage={currentLang} />
+              <FarmSatellitePage farmProfile={farmProfile} onFarmUpdated={handleFarmUpdated} uiLanguage={currentLang}
+                plotRequest={plotRequest} onPlotAnswer={answerPlot} />
             )}
             {page === "radar" && (
               <RiskRadarPage farmProfile={farmProfile} weatherAlert={weatherAlert} regionalResource={regionalResource}
@@ -312,15 +302,8 @@ function AppShell() {
             {page === "scanner" && (
               <SmartLeafScannerPanel
                 language={currentLang}
-                onLanguageChange={handleLanguageSelect}
-                cropMode={cropMode}
-                onCropModeChange={setCropMode}
                 selectedCrop={selectedScanCrop}
-                onSelectedCropChange={(crop) => {
-                  setSelectedScanCrop(crop);
-                  const isPaddy = crop.toLowerCase().includes("paddy") || crop.toLowerCase().includes("rice");
-                  setCropMode(isPaddy ? "paddy" : "general");
-                }}
+                onSelectedCropChange={setSelectedScanCrop}
                 onScan={handleScan}
                 loading={scanLoading}
                 error={scanError}
@@ -328,24 +311,39 @@ function AppShell() {
               />
             )}
             {page === "rootcause" && (
-              <RootCausePanel scanResult={scanResult} scanPreviewUrl={scanPreviewUrl}
+              <RootCausePanel key={scanResult?.scan_id} scanResult={scanResult} scanPreviewUrl={scanPreviewUrl}
                 regionalResource={regionalResource} selectedLanguage={currentLang}
-                onRefine={handleRefine} refining={refining} onAskAssistant={() => setPage("assistant")} />
-            )}
-            {page === "assistant" && (
-              <AssistantChatPanel farmProfile={farmProfile} latestDiagnosis={scanResult?.disease_name}
-                initialLang={currentLang} />
+                onAskAssistant={() => setPage("assistant")}
+                onAskExpert={() => askExpertAbout(scanResult)} />
             )}
             {page === "call" && <CallAgentPage initialLang={currentLang} />}
+            {page === "mycases" && (
+              <MyCasesPage farmProfile={farmProfile} land={user.farm_profile?.land || {}} suggestion={caseText} language={currentLang} />
+            )}
+            {page === "library" && <DiseaseLibrary onAskExpert={() => setPage("mycases")} />}
             {page === "cases" && (user.is_expert ? <ExpertCasesPage /> : (
               <section className="panel-card"><p>Only an agriculture expert can open farmer cases.</p></section>
             ))}
             {page === "history" && (
-              <CropHistoryPanel history={history} models={models} onHistoryUpdated={handleHistoryUpdated} onClear={handleClearHistory} canVerify={Boolean(user.is_expert)} />
+              <CropHistoryPanel history={history} onHistoryUpdated={handleHistoryUpdated} onClear={handleClearHistory} canVerify={Boolean(user.is_expert)} />
             )}
           </div>
         </main>
       )}
+
+      {/* Always here, so the conversation continues when the farmer opens another page. */}
+      <SakhiAgent
+        full={page === "assistant"}
+        language={currentLang}
+        onNavigate={setPage}
+        onConfirmPlot={confirmPlot}
+        onScanned={rememberScan}
+        onShowResult={(res, url) => { setScanResult(res); setScanPreviewUrl(url); setPage("rootcause"); }}
+        onAskExpert={askExpertAbout}
+        cropName={farmProfile.crop}
+        growthStage={farmProfile.growth_stage}
+        humidityPercent={weatherAlert?.humidity_percent ?? null}
+      />
     </div>
   );
 }

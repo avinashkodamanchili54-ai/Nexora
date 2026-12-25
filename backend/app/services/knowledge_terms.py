@@ -19,7 +19,7 @@ _RESTRICTED = {
     "chlordane": "chlordane", "heptachlor": "heptachlor", "BHC": "bhc|benzene hexachloride", "lindane": "lindane",
     "aldicarb": "aldicarb", "captafol": "captafol", "paraquat dimethyl sulphate": "paraquat dimethyl",
     "ethyl mercury chloride": "ethyl mercury chloride|agallol|emisan|ceresan", "DDT": "ddt",
-    "streptomycin": "strepto(mycin|cycline)|plantomycin", "tetracycline": "tetracycline",
+    "streptomycin": "strepto(my|cy)[a-z]*|plant[oa]my[a-z]*", "tetracycline": "tetracycline",
 }
 _RESTRICTED_RE = {name: re.compile(rf"\b({pattern})\b", re.I) for name, pattern in _RESTRICTED.items()}
 
@@ -28,7 +28,7 @@ _RESTRICTED_RE = {name: re.compile(rf"\b({pattern})\b", re.I) for name, pattern 
 _RESTRICTED_LOCAL = {
     "monocrotophos": "మోనోక్రో|మోనోక్రొ|मोनोक्रो", "carbofuran": "కార్బోఫ్యూ|కార్బోఫ్యు|కార్బొఫు|కార్బోఫు|కార్బొఫ్యూ|फ्यूराडान|कार्बोफ्यू|कार्बोफु",
     "endosulfan": "ఎండోసల్ఫా|एंडोसल्फा|एन्डोसल्फा", "phorate": "ఫోరేట్|फोरेट", "dichlorvos": "డైక్లోరోవాస్|డైక్లోర్వాస్|डाइक्लोरवॉ|डाईक्लोरो|नुवान",
-    "triazophos": "ట్రైజోఫాస్|ट्रायजोफॉस|ट्राइजोफॉस", "streptomycin": "స్ట్రెప్టో|स्ट्रेप्टो", "carbaryl": "కార్బరిల్|కార్బారిల్|कार्बारिल|कार्बेरिल",
+    "triazophos": "ట్రైజోఫాస్|ट्रायजोफॉस|ट्राइजोफॉस", "streptomycin": "ప్లాంటోమై|స్ట్రెప్టో|स्ट्रेप्टो", "carbaryl": "కార్బరిల్|కార్బారిల్|कार्बारिल|कार्बेरिल",
 }
 _RESTRICTED_LOCAL_RE = {name: re.compile(unicodedata.normalize("NFC", p)) for name, p in _RESTRICTED_LOCAL.items()}
 

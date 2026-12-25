@@ -7,6 +7,8 @@ from app.main import app
 from app.services.image_quality_service import InvalidImageError, image_quality_service
 from app.services.ml_service import ml_service
 
+from tests.conftest import needs_db
+
 client = TestClient(app)
 
 
@@ -91,6 +93,7 @@ def test_health_and_models_status():
     assert {item["key"] for item in m.json()["models"]} == {"plantvillage", "paddy_doctor"}
 
 
+@needs_db
 def test_weather_spray_windows_and_validation():
     res = client.get("/api/weather/alerts?location=Guntur&lat=16.3067&lon=80.4365")
     assert res.status_code == 200
@@ -127,6 +130,7 @@ def test_predict_corrupted_image_returns_400(signed_in):
     assert res.json()["error"]["code"] == "BAD_REQUEST"
 
 
+@needs_db
 def test_multiframe_smart_scan_picks_best_frame(monkeypatch, signed_in):
     """Frame choice, quality scoring and the heatmap, with a model standing in.
 
@@ -224,6 +228,7 @@ def test_assistant_and_voice_endpoints():
     assert tts_bad.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
+@needs_db
 def test_farmer_and_history_lifecycle(signed_in):
     reg = client.post(
         "/api/farmers/register",
@@ -251,13 +256,26 @@ def test_farmer_and_history_lifecycle(signed_in):
     assert client.get("/api/farmers/nonexistent-id").status_code == 404
 
 
-def test_supabase_auth_flow():
-    # Login with existing sample user
+def test_supabase_auth_flow(_rolled_back_database):
+    """Register, log in, read /me, update the profile.
+
+    The account is created by the test and rolled back afterwards. It used to log in as a sample
+    user that was expected to already exist in the database, which tied the test to one particular
+    Supabase project and failed everywhere else.
+    """
+    if _rolled_back_database is None:
+        pytest.skip("no database reachable")
+    signup = client.post("/api/auth/register", json={
+        "phone": "9876543210", "password": "password123", "name": "Ramesh Naidu",
+        "preferred_language": "te", "crop_type": "Paddy (Rice)", "crop_mode": "paddy",
+    })
+    assert signup.status_code in (201, 409), signup.text
+
     res = client.post(
         "/api/auth/login",
         json={"phone": "9876543210", "password": "password123"},
     )
-    assert res.status_code == 200
+    assert res.status_code == 200, res.text
     data = res.json()
     assert "token" in data
     assert data["user"]["phone"] == "9876543210"

@@ -4,6 +4,7 @@ Vobiz only carries the sound. Sarvam understands the speech, and our agent decid
 The farmer's sound is kept in memory for one sentence and never saved.
 """
 
+import re
 import asyncio
 import base64
 import binascii
@@ -14,23 +15,26 @@ import logging
 import os
 import secrets
 import time
-from typing import Dict, Optional
+from typing import List, Dict, Optional
 from xml.sax.saxutils import escape
 
 from fastapi import APIRouter, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 
-from app.services import case_flow
+from app.data import alert_store
+from app.data.store import DatabaseUnavailable
+from app.services import alert_calls, case_flow, farm_context, spoken_language
 from app.services.call_agent_service import TEXT, call_agent_service
 from app.services.phone_ear import Ear, as_wav
-from app.services.phone_voice import greeting, phone_pcm, prepare_soon, speech
+from app.services.phone_voice import BEEP, greeting, phone_pcm, prepare_soon, speech
 from app.services.sarvam_service import SarvamUnavailable, sarvam_service
 
 log = logging.getLogger("call_agent")
 router = APIRouter(prefix="/vobiz", tags=["Vobiz"])
 
 TICKET_SECONDS = 60
-SILENCE_SECONDS = 8
-MAX_SILENCES = 2
+SILENCE_SECONDS = 15
+MAX_SILENCES = 3
+NEWS_SECONDS = 1.5  # silence at the start of a call, so it is short
 NEXT_LANGUAGE = {"te": "hi", "hi": "en", "en": "te"}
 tickets: Dict[str, float] = {}
 
@@ -68,6 +72,16 @@ async def answer(request: Request):
         f'contentType="audio/x-l16;rate=8000">{escape(stream)}</Stream></Response>',
         media_type="application/xml",
     )
+
+
+def in_two(text: str) -> List[str]:
+    """The first sentence or two, and the rest. Short answers stay whole."""
+    if len(text) < 160:
+        return [text]
+    for end in re.finditer(r"[.?!।] +", text):
+        if end.start() >= 40:
+            return [text[:end.start() + 1], text[end.end():]] if text[end.end():].strip() else [text]
+    return [text]
 
 
 class Call:
@@ -112,20 +126,68 @@ class Call:
             if task and task is not asyncio.current_task():
                 task.cancel()
 
-    async def say(self, text: str) -> None:
+    async def say(self, text: str, answer: bool = False) -> None:
         self.last = text
-        mp3 = await speech(text, self.language)
-        pcm = await phone_pcm(mp3) if mp3 else b""
-        if not pcm:
-            log.error("no voice for a reply")
-            await self.send("stop")
-            return
-        for i in range(0, len(pcm), self.chunk):
-            media = {"contentType": "audio/x-l16", "sampleRate": 8000, "payload": base64.b64encode(pcm[i:i + self.chunk]).decode()}
-            await self.send("playAudio", media=media)
+        # A long answer is made in two parts at the same time, so the farmer hears the first while the second is finished.
+        # Fixed sentences, emergencies above all, stay whole: their sound is made in advance and starts at once.
+        fixed = any(text == sentence.get(self.language) for sentence in TEXT.values())
+        parts = in_two(text) if answer and not fixed else [text]
+        voices = [asyncio.create_task(self._pcm(part)) for part in parts]
+        length = 0
+        try:
+            for i, voice in enumerate(voices):
+                pcm = await voice
+                if not pcm and i:
+                    pcm = await self._pcm(TEXT["unavailable"][self.language])   # never let half a medicine answer sound complete
+                if not pcm:
+                    log.error("no voice for a reply")
+                    await self.send("stop")
+                    return
+                for n in range(0, len(pcm), self.chunk):
+                    media = {"contentType": "audio/x-l16", "sampleRate": 8000, "payload": base64.b64encode(pcm[n:n + self.chunk]).decode()}
+                    await self.send("playAudio", media=media)
+                length += len(pcm)
+            # Sound sent before this point is not heard, so a beep tells the farmer when to start.
+            for n in range(0, len(BEEP), self.chunk):
+                media = {"contentType": "audio/x-l16", "sampleRate": 8000, "payload": base64.b64encode(BEEP[n:n + self.chunk]).decode()}
+                await self.send("playAudio", media=media)
+            length += len(BEEP)
+        finally:
+            for voice in voices:
+                voice.cancel()
         await self.send("checkpoint", name=str(self.turn))
         # Vobiz says when it finished playing. If that message is lost, carry on anyway.
-        self.timer = asyncio.create_task(self._played_anyway(self.turn, len(pcm) / 16000 + 3))
+        self.timer = asyncio.create_task(self._played_anyway(self.turn, length / 16000 + 3))
+
+    async def open(self) -> None:
+        """The first words of the call."""
+        news = await self._news()
+        if not news:
+            await self.say(greeting(self.language))
+            return
+        text = f'{TEXT["greeting"][self.language]} {news["words"]} {TEXT["speak_now"][self.language]}'
+        call_agent_service.begin_with(self.id, self.language, self.caller, news["words"])
+        await self.say(text, answer=True)
+        try:
+            await asyncio.to_thread(alert_store.told, news["user_id"], news["ids"])
+        except DatabaseUnavailable:
+            pass   # they hear it once more next time
+
+    async def _news(self) -> Optional[dict]:
+        """Farm alerts this farmer has not read or heard. A slow database must not leave them in silence."""
+        phone = re.sub(r"\D", "", self.caller)[-10:]
+        if len(phone) != 10:
+            return None
+        asyncio.ensure_future(farm_context.ready(phone=phone))   # ready before the first question
+        try:
+            return await asyncio.wait_for(asyncio.to_thread(alert_calls.news_for, phone, self.language), NEWS_SECONDS)
+        except Exception as exc:
+            log.warning("news not looked up error=%s", type(exc).__name__)
+            return None
+
+    async def _pcm(self, text: str) -> bytes:
+        mp3 = await speech(text, self.language)
+        return await phone_pcm(mp3) if mp3 else b""
 
     async def _played_anyway(self, turn: int, seconds: float) -> None:
         await asyncio.sleep(seconds)
@@ -158,7 +220,12 @@ class Call:
             await self.say(TEXT["not_heard"][self.language])
             return
         self.silences = 0
-        await self.say(await call_agent_service.phone_reply(self.id, self.language, heard[:1000], caller=self.caller))
+        spoken = getattr(heard, "language", "") or self.language
+        spoken = spoken_language.follow(heard, spoken, NEXT_LANGUAGE)
+        if spoken != self.language:   # the farmer changed language, so the voice and the answers change with them
+            self.language = spoken
+            prepare_soon(spoken)
+        await self.say(await call_agent_service.phone_reply(self.id, self.language, heard[:1000], caller=self.caller), answer=True)
 
     def key(self, digit: str) -> None:
         self.silences = 0
@@ -203,6 +270,7 @@ class Call:
 
 async def run(call: Call) -> None:
     """Handles one connected call until either side ends it."""
+    started = time.monotonic()
     try:
         while True:
             try:
@@ -215,7 +283,8 @@ async def run(call: Call) -> None:
                     call.stream = message["start"]["streamId"]
                     prepare_soon(call.language)
                     call.caller = str(message["start"].get("from") or "")[:20]
-                    call.do(call.say(greeting(call.language)))
+                    log.info("started caller_number=%s", "yes" if call.caller else "no")
+                    call.do(call.open())
                 elif not call.stream:
                     continue
                 elif event == "media":
@@ -230,6 +299,7 @@ async def run(call: Call) -> None:
         pass
     finally:
         call.end()
+        log.info("ended seconds=%.0f", time.monotonic() - started)
 
 
 @router.websocket("/stream")

@@ -4,7 +4,7 @@ import re
 from typing import Dict, List, Tuple
 from PIL import Image
 
-from app.config import MODELS_DIR, RESULTS_DIR
+from app.config import MODELS_DIR, OTHER_CROPS_SURE, RESULTS_DIR
 from app.data.disease_db import DISEASE_DB
 
 
@@ -25,8 +25,54 @@ class ModelUnavailableError(RuntimeError):
         )
 
 
+class CropNotCoveredError(ModelUnavailableError):
+    """The models cannot tell a sick plant of this crop from a healthy one.
+
+    Soybean, orange, squash, blueberry and raspberry each have a single class, so any photo of them
+    used to come back as that class with 100% confidence.
+    """
+
+    def __init__(self, crop_name: str = "") -> None:
+        RuntimeError.__init__(
+            self,
+            f"Leaf photos of {crop_name.strip() or 'this crop'} cannot be checked yet, so no diagnosis is given. "
+            f"Please ask the assistant or your local agriculture office (KVK).",
+        )
+        self.model_key = "other_crops"
+
+
+# PlantDoc class -> the PlantVillage name for the same thing, which the guidance is stored under.
+PLANTDOC_AS_PLANTVILLAGE = {
+    "Apple Scab Leaf": "Apple___Apple_scab",
+    "Apple leaf": "Apple___healthy",
+    "Apple rust leaf": "Apple___Cedar_apple_rust",
+    "Bell_pepper leaf": "Pepper,_bell___healthy",
+    "Bell_pepper leaf spot": "Pepper,_bell___Bacterial_spot",
+    "Corn Gray leaf spot": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn leaf blight": "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn rust leaf": "Corn_(maize)___Common_rust_",
+    "Potato leaf early blight": "Potato___Early_blight",
+    "Potato leaf late blight": "Potato___Late_blight",
+    "Tomato Early blight leaf": "Tomato___Early_blight",
+    "Tomato Septoria leaf spot": "Tomato___Septoria_leaf_spot",
+    "Tomato leaf": "Tomato___healthy",
+    "Tomato leaf bacterial spot": "Tomato___Bacterial_spot",
+    "Tomato leaf late blight": "Tomato___Late_blight",
+    "Tomato leaf mosaic virus": "Tomato___Tomato_mosaic_virus",
+    "Tomato leaf yellow virus": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato mold leaf": "Tomato___Leaf_Mold",
+    "Tomato two spotted spider mites leaf": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "grape leaf": "Grape___healthy",
+    "grape leaf black rot": "Grape___Black_rot",
+}
+# PlantVillage was trained on single leaves on a plain table, PlantDoc on photos taken in the field. Chosen on
+# validation photos; on 177 field test photos this got 59% right against 42% for PlantVillage alone. Both must
+# agree for a high confidence, and a crop only one of them knows can never reach it.
+PLANTVILLAGE_SHARE = 0.4
+
+
 class MLService:
-    """Dual-model MobileNetV2 disease classifier (PlantVillage multi-crop + Paddy Doctor)."""
+    """Leaf disease models: Paddy Doctor for rice, Krishi Sakhi v4 for other crops."""
 
     DEFAULT_PADDY_CLASSES = [
         "bacterial_leaf_blight",
@@ -66,10 +112,13 @@ class MLService:
         model_files = {
             "paddy_doctor": MODELS_DIR / "paddy_doctor_model.keras",
             "plantvillage": MODELS_DIR / "plantvillage_model.keras",
+            "plantdoc": MODELS_DIR / "plantdoc_model.keras",
         }
         self._load_paddy_v3()
+        self._load_plant_v4()
         for key, path in model_files.items():
-            if not path.exists() or (key == "paddy_doctor" and "paddy_v3" in self.models):
+            newer = "paddy_v3" if key == "paddy_doctor" else "plant_v4"
+            if not path.exists() or newer in self.models:
                 continue
             try:
                 import tensorflow as tf  # type: ignore
@@ -102,6 +151,43 @@ class MLService:
                 print(f"[MLService] Successfully loaded PyTorch Paddy Doctor CV model from {pt_path.name}")
             except Exception as e:
                 print(f"[MLService] WARNING: Could not load PyTorch Paddy Doctor CV model ({e})")
+
+    def _load_plant_v4(self) -> None:
+        """The best model for other crops. Without its file (it is too big for GitHub), the two older ones are used."""
+        folder = MODELS_DIR / "krishi_sakhi_v4"
+        path = folder / "plant_ConvNeXtTiny.keras"
+        if not path.exists():
+            return
+        try:
+            import keras  # type: ignore
+
+            classes = json.loads((folder / "class_mapping_v4.json").read_text(encoding="utf-8"))["plant"]
+            report = json.loads((folder / "plant_report.json").read_text(encoding="utf-8"))
+            model = keras.models.load_model(path, compile=False)
+            if model.output_shape[-1] != len(classes):
+                raise ValueError("the class list does not fit the model")
+            scores = keras.Model(model.input, model.layers[-1].input)   # before the last softmax
+            self.models["plant_v4"] = (scores, classes, report["runs"]["ConvNeXtTiny"]["eval"]["temperature"])
+            print(f"[MLService] Successfully loaded {path.name}")
+        except Exception as e:
+            print(f"[MLService] WARNING: Could not load the newest model for other crops ({e})")
+
+    def _plant_v4_probabilities(self, img: Image.Image, wanted: List[str]) -> Dict[str, float]:
+        """How likely each wanted class is, scored as in training/krishi_sakhi_v4.py: the photo, its mirror
+        image, and a slightly closer view of both, averaged."""
+        import numpy as np  # type: ignore
+
+        model, classes, temperature = self.models["plant_v4"]
+        size = model.input_shape[1]
+        edge = int(size * 0.08)
+        whole = np.asarray(img.resize((size, size), Image.BICUBIC), dtype="float32")
+        inner = whole[edge:size - edge, edge:size - edge]
+        closer = np.stack([np.asarray(Image.fromarray(inner[..., c]).resize((size, size), Image.BILINEAR)) for c in range(3)], -1)
+        views = np.stack([whole, whole[:, ::-1], closer, closer[:, ::-1]])
+        scores = np.asarray(model(views, training=False)).mean(0) / temperature
+        mine = scores[[classes.index(name) for name in wanted]]
+        mine = np.exp(mine - mine.max())
+        return dict(zip(wanted, (mine / mine.sum()).tolist()))
 
     def _load_paddy_v3(self) -> None:
         """The best paddy model. Without its file (it is too big for GitHub), the two older ones are used."""
@@ -149,7 +235,9 @@ class MLService:
         return [found[classes.index(name)] for name in wanted]
 
     def _has(self, model_key: str) -> bool:
-        return model_key in self.models or (model_key == "paddy_doctor" and bool({"paddy_v3", "paddy_doctor_pt"} & set(self.models)))
+        return model_key in self.models or (
+            model_key == "paddy_doctor" and bool({"paddy_v3", "paddy_doctor_pt"} & set(self.models))) or (
+            model_key == "plantvillage" and bool({"plant_v4", "plantdoc"} & set(self.models)))
 
     def _resolve_model_key(self, crop_mode: str = "", crop_name: str = "") -> str:
         norm_name = (crop_name or "").strip().lower()
@@ -161,11 +249,12 @@ class MLService:
             return "paddy_doctor"
         return "plantvillage"
 
+    def uses_paddy_model(self, crop_mode: str = "", crop_name: str = "") -> bool:
+        return self._resolve_model_key(crop_mode, crop_name) == "paddy_doctor"
+
     @staticmethod
     def _get_crop_candidate_indices(classes: List[str], crop_name: str) -> List[int]:
-        if not crop_name:
-            return list(range(len(classes)))
-        norm = crop_name.lower()
+        norm = (crop_name or "").lower()
         tokens = [
             t
             for t in re.split(r"[^a-z0-9]+", norm)
@@ -176,7 +265,7 @@ class MLService:
             prefix = c.split("___")[0].lower()
             if any(t in prefix for t in tokens):
                 matching.append(idx)
-        return matching if matching else list(range(len(classes)))
+        return matching
 
     def _predict_paddy_ensemble(self, img: Image.Image) -> Tuple[int, float, List[float]]:
         """The newest paddy model, or the two older ones together when its file is missing."""
@@ -247,6 +336,34 @@ class MLService:
         confidence = float(np.clip(probs_ens[winning_idx], 0.0, 1.0))
         return winning_idx, confidence, probs_ens.tolist()
 
+    def _predict_other_crop(self, img: Image.Image, crop_name: str) -> List[Tuple[str, float]]:
+        """(PlantVillage class name, probability) for the chosen crop, most likely first."""
+        import numpy as np  # type: ignore
+
+        known = self.class_mapping.get("plantvillage") or self.DEFAULT_GENERAL_CLASSES
+        wanted = [known[i] for i in self._get_crop_candidate_indices(known, crop_name)]
+        if len(wanted) < 2:
+            raise CropNotCoveredError(crop_name)
+        if "plant_v4" in self.models:
+            found = self._plant_v4_probabilities(img, wanted)
+            return sorted(found.items(), key=lambda pair: pair[1], reverse=True)
+        photo = np.expand_dims(np.asarray(img.resize((224, 224)), dtype="float32"), axis=0)
+
+        def ask(key: str, names: List[str]) -> Dict[str, float]:
+            if key not in self.models:
+                return {}
+            found = self.models[key].predict(photo, verbose=0)[0]
+            mine = {n: float(found[i]) for i, n in enumerate(names) if n in wanted}
+            total = sum(mine.values())
+            return {n: p / total for n, p in mine.items()} if len(mine) > 1 and total > 0 else {}
+
+        lab = ask("plantvillage", known)
+        field = ask("plantdoc", [PLANTDOC_AS_PLANTVILLAGE.get(n, n) for n in self.class_mapping.get("plantdoc", [])])
+        if not lab and not field:
+            raise ModelUnavailableError("plantvillage")
+        mixed = {n: PLANTVILLAGE_SHARE * lab.get(n, 0.0) + (1 - PLANTVILLAGE_SHARE) * field.get(n, 0.0) for n in wanted}
+        return sorted(mixed.items(), key=lambda pair: pair[1], reverse=True)
+
     def predict_disease(
         self, image_bytes: bytes, crop_mode: str = "paddy", crop_name: str = ""
     ) -> Tuple[str, float, str]:
@@ -254,54 +371,27 @@ class MLService:
         img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
         model_key = self._resolve_model_key(crop_mode, crop_name)
-        model = self.models.get(model_key)
-        classes = self.class_mapping.get(model_key) or (
-            self.DEFAULT_PADDY_CLASSES if model_key == "paddy_doctor" else self.DEFAULT_GENERAL_CLASSES
-        )
+        if not self._has(model_key):
+            # No model is loaded. There is nothing to say about this leaf, so say nothing.
+            raise ModelUnavailableError(model_key)
 
-        # For plantvillage multi-crop, filter candidate classes by selected crop
-        candidate_indices = (
-            self._get_crop_candidate_indices(classes, crop_name)
-            if model_key == "plantvillage"
-            else list(range(len(classes)))
-        )
-
-        crop_label = crop_name or ("Paddy" if model_key == "paddy_doctor" else "All")
-
-        if self._has(model_key):
-            import numpy as np  # type: ignore
-
-            if model_key == "paddy_doctor":
-                idx, confidence, _ = self._predict_paddy_ensemble(img)
-                label = classes[idx] if idx < len(classes) else classes[0]
-                if "paddy_v3" in self.models:
-                    return label, confidence, f"convnext-tiny (paddy-doctor-v3) [P(Disease | {crop_label})]"
-                has_pt = "paddy_doctor_pt" in self.models
-                mode_tag = "dual-ensemble (keras+pytorch-cv-5x-tta)" if has_pt else f"tensorflow-mobilenetv2 ({model_key}-5x-tta)"
-                return label, confidence, f"{mode_tag} [P(Disease | {crop_label})]"
-
-            arr = np.asarray(img.resize((224, 224)), dtype="float32")
-            arr = np.expand_dims(arr, axis=0)
-            preds = model.predict(arr, verbose=0)[0]
-
-            # Bayesian conditional probability: P(Disease | Crop) = P(Disease, Crop) / P(Crop)
-            sub_probs = [float(preds[i]) for i in candidate_indices]
-            p_crop = sum(sub_probs)
-
-            if p_crop > 1e-7:
-                cond_probs = [p / p_crop for p in sub_probs]
-                best_sub_idx = int(np.argmax(cond_probs))
-                idx = candidate_indices[best_sub_idx]
-                confidence = float(np.clip(cond_probs[best_sub_idx], 0.0, 1.0))
+        if model_key == "paddy_doctor":
+            classes = self.class_mapping.get(model_key) or self.DEFAULT_PADDY_CLASSES
+            crop_label = crop_name or "Paddy"
+            idx, confidence, _ = self._predict_paddy_ensemble(img)
+            if "paddy_v3" in self.models:
+                mode_tag = "convnext-tiny (paddy-doctor-v3)"
+            elif "paddy_doctor_pt" in self.models:
+                mode_tag = "dual-ensemble (keras+pytorch-cv-5x-tta)"
             else:
-                idx = int(np.argmax(preds))
-                confidence = float(np.clip(preds[idx], 0.0, 1.0))
+                mode_tag = f"tensorflow-mobilenetv2 ({model_key}-5x-tta)"
+            return classes[idx], confidence, f"{mode_tag} [P(Disease | {crop_label})]"
 
-            label = classes[idx] if idx < len(classes) else classes[0]
-            return label, confidence, f"tensorflow-mobilenetv2 ({model_key}) [P(Disease | {crop_label})]"
-
-        # No model is loaded. There is nothing to say about this leaf, so say nothing.
-        raise ModelUnavailableError(model_key)
+        label, confidence = self._predict_other_crop(img, crop_name)[0]
+        if "plant_v4" in self.models:
+            return label, confidence, f"convnext-tiny (krishi-sakhi-v4) [P(Disease | {crop_name})]"
+        used = "+".join(k for k in ("plantvillage", "plantdoc") if k in self.models)
+        return label, confidence, f"tensorflow-mobilenetv2 ({used}) [P(Disease | {crop_name})]"
 
     def predict_disease_top_k(
         self, image_bytes: bytes, crop_mode: str = "paddy", crop_name: str = "", top_k: int = 3
@@ -309,40 +399,14 @@ class MLService:
         """Return top-k (raw_class_name, conditional_confidence) pairs for the selected crop."""
         img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
         model_key = self._resolve_model_key(crop_mode, crop_name)
-        model = self.models.get(model_key)
-        classes = self.class_mapping.get(model_key) or (
-            self.DEFAULT_PADDY_CLASSES if model_key == "paddy_doctor" else self.DEFAULT_GENERAL_CLASSES
-        )
-        candidate_indices = (
-            self._get_crop_candidate_indices(classes, crop_name)
-            if model_key == "plantvillage"
-            else list(range(len(classes)))
-        )
-
-        if self._has(model_key):
-            import numpy as np  # type: ignore
-
-            if model_key == "paddy_doctor":
-                _, _, p_ens = self._predict_paddy_ensemble(img)
-                preds = np.array(p_ens, dtype="float32")
-            else:
-                arr = np.expand_dims(np.asarray(img.resize((224, 224)), dtype="float32"), axis=0)
-                preds = model.predict(arr, verbose=0)[0]
-
-            sub_probs = [(i, float(preds[i])) for i in candidate_indices]
-            p_crop = sum(p for _, p in sub_probs)
-            if p_crop > 1e-7:
-                norm_pairs = [(i, p / p_crop) for i, p in sub_probs]
-            else:
-                norm_pairs = sub_probs
-            norm_pairs.sort(key=lambda x: x[1], reverse=True)
-            return [
-                (classes[i] if i < len(classes) else classes[0], float(np.clip(p, 0.0, 1.0)))
-                for i, p in norm_pairs[:top_k]
-            ]
-
-        # Same rule as predict_disease: no model, no candidates. Never a made-up 0.85.
-        raise ModelUnavailableError(model_key)
+        if not self._has(model_key):
+            # Same rule as predict_disease: no model, no candidates. Never a made-up 0.85.
+            raise ModelUnavailableError(model_key)
+        if model_key == "paddy_doctor":
+            classes = self.class_mapping.get(model_key) or self.DEFAULT_PADDY_CLASSES
+            _, _, found = self._predict_paddy_ensemble(img)
+            return sorted(((n, float(p)) for n, p in zip(classes, found)), key=lambda x: x[1], reverse=True)[:top_k]
+        return self._predict_other_crop(img, crop_name)[:top_k]
 
     def get_status(self) -> List[dict]:
         """Return availability and evaluation metrics for the active models."""
@@ -358,6 +422,10 @@ class MLService:
             metrics = self.eval_summary.get(key, {})
             if key == "paddy_doctor" and "paddy_v3" in self.models:
                 metrics = self.eval_summary.get("paddy_doctor_v3", {})
+            if key == "plantvillage" and "plant_v4" in self.models:
+                metrics = self.eval_summary.get("other_crops_v4", {})  # new field photos, not the 99.7% on lab photos
+            elif key == "plantvillage" and "plantdoc" in self.models:
+                metrics = self.eval_summary.get("other_crops_field", {})  # field photos, not the 97% on plain backgrounds
             items.append(
                 {
                     "key": key,

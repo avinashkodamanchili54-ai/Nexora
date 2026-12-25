@@ -147,7 +147,7 @@ Steps 1 to 3 need no money and can start now. **Steps 4, 5 and 7 need real field
 - Sentinel-2 again read about 0.05 lower than Landsat, as in Test C.
 - It also returned readings in Punjab, Assam, Maharashtra, Gujarat, Kerala and Ladakh. Those were not compared with Landsat.
 - The first check of a place takes about 20 to 40 seconds. Repeats on the same day are instant until the server restarts.
-- The app rule for "rising" or "falling" is a change of 0.10 against images 20 to 60 days older. This limit is our choice and has not been checked in real fields.
+- The app rule for "rising" or "falling" was improved on 25 December 2026. See "Accuracy check" below.
 
 ### Step 3 result, 24 December 2026: passed
 
@@ -219,6 +219,35 @@ Test rules were written **before** any weather was compared: `docs/STEP7_TEST_RU
 | All four states | 15,670 | 0.679 | 0.681 | +0.003 | +0.02 |
 
 **Verdict: FAIL.** The weather rule adds almost nothing once season and district are known. The disease risk percentages stay removed from the app. Re-test needs real scouting records, not call topics.
+
+### Accuracy check and improvement, 25 December 2026
+
+One year of images, 1 January to 24 December 2026. Landsat, a separate satellite, is the reference. Rules were chosen on
+the 14 trial outlines. The table shows 20 other places (Karnal, Raichur, Bardhaman, West Godavari, Nagpur), scored once.
+
+| Measure | Before | Now |
+|---|---|---|
+| Greenness agrees with Landsat (correlation, about 640 pairs) | 0.942 | 0.950 |
+| Readings more than 0.10 away from Landsat | 13.4% | 12.4% |
+| "Rising" or "falling" is right (precision) | 80 to 85% | 82 to 85% |
+| Large changes caught | 69 to 75% | 79 to 83% |
+| Said the opposite of what happened | 7 to 10 of about 180 | 1 to 2 of about 230 |
+| An answer was given | 85% | 83% |
+| Weak patch still there on the next clear image | 79% of 75 | 79% of 80 |
+
+The ranges come from three ways of choosing the comparison dates. Answers from the same field a week apart are related,
+so the real uncertainty is larger than the counts suggest.
+
+**What changed:** thin haze that the cloud mask misses is now left out. "Now" means images within 12 days of the latest one.
+Up to three images on each side are used, and earlier ones must be 25 to 60 days older.
+
+**What did not improve:** weak patches, and speed (22 to 29 seconds on the two fields timed). Saving the readings each day
+(`FIELD_MONITORING_PLAN.md`, step 2) is the fix for speed.
+
+**What this does not show:** these are cropland squares, not farmers' fields. It proves the change in greenness is real, not
+that the crop has a problem. A lasting weak patch may be a tree, a path or a different crop. Only field visits can tell.
+
+Repeat it with `scripts/geo_accuracy_fetch.py` (downloads) and `scripts/geo_accuracy.py` (scores).
 
 ## 7. Kaggle: trial and full training
 

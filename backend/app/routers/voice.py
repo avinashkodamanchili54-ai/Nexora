@@ -1,8 +1,11 @@
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+import asyncio
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 
 from app.config import SUPPORTED_LANGUAGES
 from app.models.schemas import TTSRequest, VoiceSTTResponse
+from app.routers.auth import _get_current_user
 from app.services.llm_service import llm_service
 from app.services.voice_service import voice_service
 
@@ -29,16 +32,23 @@ async def text_to_speech(payload: TTSRequest):
         raise HTTPException(status_code=503, detail=f"Voice synthesis unavailable: {exc}") from exc
 
 
-@router.post("/stt", response_model=VoiceSTTResponse)
+MAX_AUDIO_BYTES = 3_000_000   # far more than the 15 seconds the app records
+
+
+@router.post("/stt", response_model=VoiceSTTResponse, dependencies=[Depends(_get_current_user)])
 async def speech_to_text(
     audio: UploadFile = File(...),
     language: str = Form("te"),
 ):
-    audio_bytes = await audio.read()
+    if language not in SUPPORTED_LANGUAGES:
+        raise HTTPException(status_code=422, detail=f"Unsupported language '{language}'.")
+    audio_bytes = await audio.read(MAX_AUDIO_BYTES + 1)
+    if len(audio_bytes) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="The recording is too long.")
     if not audio_bytes:
         raise HTTPException(status_code=400, detail="Audio file is empty.")
     mime = audio.content_type or "audio/webm"
-    transcript = llm_service.transcribe_audio(audio_bytes, mime, language)
+    transcript = await asyncio.to_thread(llm_service.transcribe_audio, audio_bytes, mime, language)
     if not transcript:
         raise HTTPException(status_code=503, detail="Transcription unavailable.")
     return VoiceSTTResponse(transcript=transcript, language=language)

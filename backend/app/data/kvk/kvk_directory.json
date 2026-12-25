@@ -1,0 +1,4244 @@
+[
+{
+"state": "Haryana",
+"district": "Fatehabad",
+"pin": "125050",
+"address": "Govt. Seed Farm, Distt. Fatehabad-125 050."
+},
+{
+"state": "Haryana",
+"district": "Jhajjar",
+"pin": "124103",
+"address": "Govt. Agricultural Farm, Bir Sunarwala, Distt. Jhajjar-124 103"
+},
+{
+"state": "Haryana",
+"district": "Bhiwani",
+"pin": "125021",
+"address": "Govt. Seed Farm Kohlawas, Distt. Bhiwani-125 021"
+},
+{
+"state": "Haryana",
+"district": "Rohtak",
+"pin": "124001",
+"address": "Near Jat College, Distt. Rohtak-124 001"
+},
+{
+"state": "Haryana",
+"district": "Sirsa",
+"pin": "125055",
+"address": "Tehsil Road Distt. Sirsa-125 055"
+},
+{
+"state": "Haryana",
+"district": "Mahendergarh",
+"pin": "123029",
+"address": "Distt. Mahendergarh-123029"
+},
+{
+"state": "Haryana",
+"district": "Ambala",
+"pin": "133104",
+"address": "Village Tepla, PO. Saha, Distt. Ambala-133 104"
+},
+{
+"state": "Haryana",
+"district": "Panipat 132 104",
+"pin": "132104",
+"address": "Vill. Ujha, PO. Risalu, Distt. PanipAt.132 104"
+},
+{
+"state": "Haryana",
+"district": "Kaithal",
+"pin": "136027",
+"address": "New Peoda P.Box No.40, Distt. Kaithal-136027"
+},
+{
+"state": "Haryana",
+"district": "Jind",
+"pin": "126102",
+"address": "Vill. Pandu Pindara, Distt. Jind-126 102"
+},
+{
+"state": "Haryana",
+"district": "Kurukshetra",
+"pin": "136118",
+"address": "430/13, Urban Estate, Near Railway Station, Distt. Kurukshetra-136 118"
+},
+{
+"state": "Haryana",
+"district": "Faridabad",
+"pin": "121002",
+"address": "Vill. Bhopani, PO. Bhaskola, Jasana Road, Distt. Faridabad-121002"
+},
+{
+"state": "Haryana",
+"district": "Yamunanagar",
+"pin": "135001",
+"address": "Damla, Distt. Yamunanagar-135 001"
+},
+{
+"state": "Haryana",
+"district": "Sonipat 131 001",
+"pin": "131001",
+"address": "Jagdishpur, Rathdhana, Narela Road, PB No. 28, Distt. SonipAt.131 001"
+},
+{
+"state": "Haryana",
+"district": "Hisar",
+"pin": "125052",
+"address": "Mandi Adampur, Vill.Sadalpur, Distt. Hisar-125 052"
+},
+{
+"state": "Haryana",
+"district": "Gurgaon",
+"pin": "122001",
+"address": "IARI, Shikohpur, Distt. Gurgaon-122 001"
+},
+{
+"state": "Haryana",
+"district": "Rewari",
+"pin": "123401",
+"address": "Shri B.B. Ashram, Rampura, Distt. Rewari-123 401"
+},
+{
+"state": "Haryana",
+"district": "Karnal",
+"pin": "132001",
+"address": "NDRI, Distt. Karnal-132001"
+},
+{
+"state": "Rajasthan",
+"district": "Srigangangnagar",
+"pin": "335001",
+"address": "Agricultural Research Station, Rajasthan Agricultural University Distt. Srigangangnagar-335 001"
+},
+{
+"state": "Rajasthan",
+"district": "Karauli",
+"pin": "322230",
+"address": "Near PNB Bank, Station road, Hindon City, Distt. Karauli-322 230"
+},
+{
+"state": "Rajasthan",
+"district": "Dausa",
+"pin": "303303",
+"address": "Khedla Khurd, Lalsot Road, Distt. Dausa-303 303"
+},
+{
+"state": "Rajasthan",
+"district": "Baran",
+"pin": "325502",
+"address": "Station Road, Anta, Distt. Baran-325 502"
+},
+{
+"state": "Rajasthan",
+"district": "Rajsamand",
+"pin": "313342",
+"address": "Dhoinda, Distt. Rajsamand-313342"
+},
+{
+"state": "Rajasthan",
+"district": "Sawai Madhopur",
+"pin": "322001",
+"address": "Karmoda, Distt. Sawai Madhopur-322001"
+},
+{
+"state": "Rajasthan",
+"district": "Ajmer",
+"pin": "305001",
+"address": "Tabiji Farm, NH No.8, Distt. Ajmer-305001"
+},
+{
+"state": "Rajasthan",
+"district": "Dhoulpur",
+"pin": "328001",
+"address": "RIICO Industrial Area, Distt. Dhoulpur-328 001"
+},
+{
+"state": "Rajasthan",
+"district": "Alwar",
+"pin": "301025",
+"address": "Navgaon, Distt. Alwar-301 025"
+},
+{
+"state": "Rajasthan",
+"district": "Jaisalmer",
+"pin": "345001",
+"address": "P.Box No.42, CAZRI Area, Distt. Jaisalmer-345001"
+},
+{
+"state": "Rajasthan",
+"district": "Nagaur",
+"pin": "341001",
+"address": "PO. No. 36, Athiyasan, Distt. Nagaur-341 001"
+},
+{
+"state": "Rajasthan",
+"district": "Dungarpur",
+"pin": "314001",
+"address": "Badal Mahal, Shastri Colony, Distt. Dungarpur-314 001"
+},
+{
+"state": "Rajasthan",
+"district": "Chittorgarh",
+"pin": "312001",
+"address": "Rithola, Distt. Chittorgarh-312001"
+},
+{
+"state": "Rajasthan",
+"district": "Kota",
+"pin": "324001",
+"address": "PO. Borkhera Baran Road, Distt. Kota-324001"
+},
+{
+"state": "Rajasthan",
+"district": "Bundi",
+"pin": "323001",
+"address": "P.Box. No.4 Nainwa Road, Distt. Bundi-323 001"
+},
+{
+"state": "Rajasthan",
+"district": "Jhalawar",
+"pin": "326001",
+"address": "P.B. No.16, Kota Road, Distt. Jhalawar-326001"
+},
+{
+"state": "Rajasthan",
+"district": "Bhilwara",
+"pin": "311001",
+"address": "P.Box No.56 Distt. Bhilwara-311001"
+},
+{
+"state": "Rajasthan",
+"district": "Pali",
+"pin": "306401",
+"address": "CAZRI (ICAR), Jodhpur Road, Distt. Pali-306 401"
+},
+{
+"state": "Rajasthan",
+"district": "Tonk",
+"pin": "304022",
+"address": "Banasthali Vidyapeeth, PO. & Distt. Tonk-304022"
+},
+{
+"state": "Rajasthan",
+"district": "Jaipur",
+"pin": "303702",
+"address": "V.P. Tankadra, Chomu, Distt. Jaipur-303 702"
+},
+{
+"state": "Rajasthan",
+"district": "Churu",
+"pin": "331401",
+"address": "Sardar Shahar, Distt. Churu-331 401"
+},
+{
+"state": "Rajasthan",
+"district": "Barmer",
+"pin": "334001",
+"address": "P.Box No.29, Danta, Distt. Barmer-334 001"
+},
+{
+"state": "Rajasthan",
+"district": "Jhunjhunu",
+"pin": "333001",
+"address": "Abusar, P.Box No.4, Distt. Jhunjhunu-333 001"
+},
+{
+"state": "Rajasthan",
+"district": "Sirohi",
+"pin": "307004",
+"address": "P.Box No.15, Distt. Sirohi-307 004"
+},
+{
+"state": "Rajasthan",
+"district": "Hanumangarh",
+"pin": "335063",
+"address": "Sangaria, Distt. Hanumangarh-335 063"
+},
+{
+"state": "Rajasthan",
+"district": "Bharatpur",
+"pin": "321001",
+"address": "Kumher, Distt. Bharatpur-321001"
+},
+{
+"state": "Rajasthan",
+"district": "Jalore",
+"pin": "343001",
+"address": "Keshwana, Distt. Jalore-343 001"
+},
+{
+"state": "Rajasthan",
+"district": "Bikaner",
+"pin": "334006",
+"address": "Beechwal, Distt. Bikaner-334 006"
+},
+{
+"state": "Rajasthan",
+"district": "Banswara",
+"pin": "327001",
+"address": "Borwat Farm, Dahod Road, Distt. Banswara-327001"
+},
+{
+"state": "Rajasthan",
+"district": "Jodhpur",
+"pin": "342003",
+"address": "CAZRI (ICAR) Campus, Distt. Jodhpur-342003"
+},
+{
+"state": "Rajasthan",
+"district": "Udaipur",
+"pin": "313001",
+"address": "Badgaon, Distt. Udaipur-313001"
+},
+{
+"state": "Rajasthan",
+"district": "Sikar",
+"pin": "332301",
+"address": "Fatehpur Shekhawati, Distt. Sikar-332 301"
+},
+{
+"state": "Rajasthan",
+"district": "Rict",
+"pin": "",
+"address": "Vill. -Gunta, Tehsil -Bansur, Alwar District"
+},
+{
+"state": "Rajasthan",
+"district": "Nagaur",
+"pin": "",
+"address": "Vill. Mauza- Maulasar, Tehsil-Didwana, Distt. Nagaur"
+},
+{
+"state": "Rajasthan",
+"district": "Jaipur",
+"pin": "",
+"address": "Vill. Kotputli, Distt. -Jaipur"
+},
+{
+"state": "Rajasthan",
+"district": "Churu",
+"pin": "",
+"address": "Vill. Thirpali Choti, Chandgothi, Distt. Churu"
+},
+{
+"state": "Rajasthan",
+"district": "Jodhpur",
+"pin": "",
+"address": "Village - Phaldi, Distt. - Jodhpur"
+},
+{
+"state": "Rajasthan",
+"district": "Hanumangarh",
+"pin": "",
+"address": "Village- Chak-27-NTR, LRS, Nohar Distt. Hanumangarh"
+},
+{
+"state": "Rajasthan",
+"district": "Pratapgarh",
+"pin": "",
+"address": "Village Basad, Distt.- Pratapgarh"
+},
+{
+"state": "Rajasthan",
+"district": "Barmer",
+"pin": "",
+"address": "Village- Guda Malani, Distt. -Barmer"
+},
+{
+"state": "Rajasthan",
+"district": "Bikaner",
+"pin": "",
+"address": "Vill.- Lunkaransar, Distt.-Bikaner"
+},
+{
+"state": "Rajasthan",
+"district": "Jaisalmer",
+"pin": "",
+"address": "Vill. -Pokaran, Distt.- Jaisalmer"
+},
+{
+"state": "Rajasthan",
+"district": "Udaipur",
+"pin": "",
+"address": "Mavli, Distt. Udaipur"
+},
+{
+"state": "Rajasthan",
+"district": "Bhilwara",
+"pin": "",
+"address": "Shapura, Distt. Bhilwara"
+},
+{
+"state": "Rajasthan",
+"district": "Jalore",
+"pin": "",
+"address": "Bamanwara, Distt. Jalore"
+},
+{
+"state": "Rajasthan",
+"district": "Pali",
+"pin": "",
+"address": "Raipur, Distt. Pali"
+},
+{
+"state": "Rajasthan",
+"district": "Sikar",
+"pin": "",
+"address": "Arnia village, Distt. Sikar"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Ambedkar Nagar",
+"pin": "",
+"address": "Distt. Ambedkar Nagar"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sant Kabir Nagar",
+"pin": "",
+"address": "Distt. Sant Kabir Nagar"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Mahamaya Nagar",
+"pin": "",
+"address": "At Jau-Inyatpur, Sikandara-Rau Tehsil, Distt. Mahamaya Nagar"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Deoria",
+"pin": "",
+"address": "At village Malhana, Bhatpar Rani, Distt. Deoria"
+},
+{
+"state": "Uttar Pradesh",
+"district": "St. Ravidas Nagar",
+"pin": "",
+"address": "Distt. St. Ravidas Nagar"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Banda",
+"pin": "",
+"address": "Vilalge Kamasin, Distt. Banda"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Auraiya",
+"pin": "",
+"address": "Village Parwaha, Distt. Auraiya"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Kaushambi",
+"pin": "",
+"address": "Malak Moinuddin, The. Chayal, Distt. Kaushambi"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Gautam Budha Nagar",
+"pin": "203207",
+"address": "Coat Gaon, SDO Office, Tehsil-Dadri Distt. Gautam Budha Nagar-203207"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Jaunpur",
+"pin": "222002",
+"address": "Krishi Bhavan (Politechnic Chauraha), Distt. Jaunpur-222002"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Chandauli",
+"pin": "232104",
+"address": "Bichiya Agril Farm (Near Vikas Bhawan) Distt. Chandauli-232104"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Balrampur",
+"pin": "271201",
+"address": "(Near Block Development Officers office) Block Pach Pedwa, Distt. Balrampur-271201"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Hamirpur",
+"pin": "210301",
+"address": "Govt. Agriculture Farm, Kurara, Distt. Hamirpur-210301"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Jalaun",
+"pin": "285001",
+"address": "Govt. Agriculture Farm, Rura Mallu, PO. Shahjadpur, Distt. Jalaun-285001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Lakhimpur Kheri",
+"pin": "262802",
+"address": "Chandan Chauki, PO. Gola, Tehsil Paliya, Distt. Lakhimpur Kheri-262802"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Lalitpur",
+"pin": "284403",
+"address": "Govt. Agriculture Farm, Khiria Misra, PO. Bamourikala, Devgarh Road Distt. Lalitpur-284403"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Farrukhabad",
+"pin": "205302",
+"address": "Krishi Bhawan, Lakula, Distt. Farrukhabad-205302"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Hardoi",
+"pin": "241001",
+"address": "Tatyora (Near Polytechnic), Distt. Hardoi-241001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Kushinagar",
+"pin": "221005",
+"address": "Vegetable Seed Production Farm, Sarghatia Distt. Kushinagar-221005"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sitapur",
+"pin": "261303",
+"address": "Amberpur, PO. Manva, Block Sidhauli, Distt. Sitapur-261303"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Baghpat",
+"pin": "250609",
+"address": "Meerut Road, Distt. Baghpat-250 609"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Moradabad",
+"pin": "202411",
+"address": "Rustamnagar, Bilari, Distt. Moradabad-202411"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Faizabad",
+"pin": "224133",
+"address": "Crop Research Station, Masodha, PO. Dabha Semar, Distt. Faizabad -224133"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Gorakhpur",
+"pin": "273011",
+"address": "Belipur, Distt. Gorakhpur-273011"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Maharajganj",
+"pin": "273153",
+"address": "Basuli, Distt. Maharajganj-273153"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sonbhadra",
+"pin": "231310",
+"address": "Tissuhi, At Crop Research Centre, PO. Marehan, Distt. Sonbhadra-231310"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Azamgarh",
+"pin": "276001",
+"address": "195-A,Singh Niketan Harbanshpur, Distt. Azamgarh-276001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Barabanki",
+"pin": "227301",
+"address": "Haidargarh (Near Haidargarh Railway Station), Lilhaura Nyay Panchayat, Distt. Barabanki-227301"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Kanpur Dehat",
+"pin": "208001",
+"address": "Zonal Agricultural Research Station, Daleep Nagar, Distt. Kanpur Dehat-208001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Mainpuri",
+"pin": "205001",
+"address": "Regional Research Station, Distt. Mainpuri-205001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Mahoba",
+"pin": "210423",
+"address": "Zonal Agricultural Research Station, Belatal, PO. Jaitpur, Distt. Mahoba-210423"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Etawah",
+"pin": "206001",
+"address": "Dr. B.R. Ambedkar Agricultural Engineering College Farm, Distt. Etawah-206001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Kannauj",
+"pin": "209722",
+"address": "C/o DAO, Distt. Kannauj-209 722"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Firozabad",
+"pin": "283103",
+"address": "Hazaratpur, PO. Ussain, Distt. Firozabad-283103"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Bulandshahar",
+"pin": "245404",
+"address": "Lakhaoti, Distt. Bulandshahar-245 404"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Agra",
+"pin": "283105",
+"address": "R.B.S. College, Bichpuri, Distt. Agra-283105"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Gazipur",
+"pin": "233002",
+"address": "P.G. College, Ravindrapuri, Distt. Gazipur-233 002"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Unnao",
+"pin": "209851",
+"address": "V.K.S. KVK, Virandra Nagar, Dhaura, Hasanganj, Distt. Unnao-209851"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Pratapgarh",
+"pin": "229408",
+"address": "Raja Dinesh Singh KVK, Avadheshpuram Campus, PO. Lala Bajar, Kalakankar, Distt. Pratapgarh-229408"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Pilibhit",
+"pin": "262001",
+"address": "Distt. Rural Development Institute Near TV Tower, Work Road, Distt. Pilibhit-262001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sahajahanpur",
+"pin": "242001",
+"address": "Niyamatpur, Distt. Sahajahanpur-242 001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Muzaffarnagar",
+"pin": "251053",
+"address": "Baghara, Jalalpur, Distt. Muzaffarnagar-251 053"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Lucknow",
+"pin": "202002",
+"address": "IISR, Raibareilly Road, Distt. Lucknow-202 002"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Bijnor",
+"pin": "246762",
+"address": "Rice Research Station, Nagina, Distt. Bijnor-246762"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Saharanpur",
+"pin": "247001",
+"address": "Numaish Camp, New Gopal Nagar Distt. Saharanpur-247 001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Badaun",
+"pin": "243639",
+"address": "Bara Pathar Farm, Ujhani, Distt. Badaun-243639"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Ghaziabad",
+"pin": "201206",
+"address": "Behind Ordinance Factory, Muradnagar, Distt. Ghaziabad-201 206"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Rampur",
+"pin": "243701",
+"address": "Dhamaura, Post Dhamaura Distt. Rampur-243701"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Meerut",
+"pin": "250404",
+"address": "Swami Kalyan Dev KVK, Hastinapur, Distt. Meerut-250 404"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Siddharth Nagar",
+"pin": "272192",
+"address": "Vill. & PO. Sohna, Distt. Siddharth Nagar-272192"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Aligarh",
+"pin": "202001",
+"address": "Central Dairy Farm Complex, Anoopshahar Rd., Distt. Aligarh-202 001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Allahabad",
+"pin": "211007",
+"address": "C/o Allahabad Agricultural Deemed University, Distt. Allahabad-211007"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Chitrakoot",
+"pin": "210206",
+"address": "Via Pahari, Ganiwan, Distt. Chitrakoot-210206"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Mau",
+"pin": "221705",
+"address": "Pilkhi, PO. Haldhapur Distt. Mau-221705"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Varanasi",
+"pin": "221307",
+"address": "Kallipur, PO. Mirzamurad, Distt. Varanasi-221 307"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Basti",
+"pin": "272232",
+"address": "Banjariaya Farm, PO. Katiya, Distt. Basti-272 232"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Jhansi",
+"pin": "284003",
+"address": "Bharari, PO. Bhojla, Distt. Jhansi-284 003"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Fatehpur",
+"pin": "212622",
+"address": "Tharion, PO.Tharion, Distt. Fatehpur-212622"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Gonda",
+"pin": "271125",
+"address": "Jai-prabha, Gram-Gopalgram, Distt. Gonda-271 125"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Bareilly",
+"pin": "243122",
+"address": "IVRI, Izatnagar, Distt. Bareilly-243122"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Ballia",
+"pin": "277504",
+"address": "PO. Sohoan, Distt. Ballia-277 504"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Mathura",
+"pin": "281001",
+"address": "Dairy Farm, Veterinary College, Distt. Mathura-281001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Rai Bareli",
+"pin": "229405",
+"address": "Dariapur, PO. Munsiganj, Distt. Rai Bareli-229405"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Mirzapur",
+"pin": "231001",
+"address": "Barakachha Farm, PO. Belhara Institute of Agricultural Science, Distt. Mirzapur-231001"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Bahraich",
+"pin": "271801",
+"address": "Crop Research Station, Near Kisan Degree College, Distt. Bahraich-271 801"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Etah",
+"pin": "207301",
+"address": "R.B.S. College, Awagarh, Distt. Etah-207 301"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sultanpur",
+"pin": "228118",
+"address": "C/o Kamla Nehru Memorial Trust, PO. KNI, Lal Diggi Civil Lines, Distt. Sultanpur-228118"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sitapur",
+"pin": "",
+"address": "Vill.-Katia, Post-Manpur, Block & Tehsil-Biswan, Distt. Sitapur"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Gorakhpur",
+"pin": "",
+"address": "Distt. Gorakhpur"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Kasganj",
+"pin": "",
+"address": "Village Rajkiya Krishi Prakshetra, Mohanpura Block, Tehsil Kasganj, Distt. Kasganj"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Amethi",
+"pin": "",
+"address": "Village & PO Kathora, Block Jagdishpur, Tehsil Musafirkhana, Distt. Amethi"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Bahraich",
+"pin": "",
+"address": "Distt. Bahraich"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Badaun",
+"pin": "",
+"address": "Distt. Badaun"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sambhal",
+"pin": "",
+"address": "Distt. Sambhal"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Hapur",
+"pin": "",
+"address": "Babugarh Block Simbhaoli Distt. Hapur"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Shamli",
+"pin": "",
+"address": "Village Jalalpur, Pargana Shamli, Distt. Shamli"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Gonda",
+"pin": "",
+"address": "Village Maheba Nankar, Block & Tehsil- Manakpur, Distt. Gonda"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Amroha",
+"pin": "",
+"address": "Village Rajkiya Krishi Prakshetra, Tarapur, Block Gajraula, The. Dhanaura, Distt. Amroha"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Sultanpur",
+"pin": "",
+"address": "Village Varasin, Block-Dharpatganj, Distt. Sultanpur"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Jaunpur",
+"pin": "",
+"address": "Village Amhit, Block Kirakat, Distt. Jaunpur"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Ghazipur",
+"pin": "",
+"address": "Village Ankushpur, Block Karanda, Tehsil Ghazipur, Distt. Ghazipur"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Muzaffarnagar",
+"pin": "",
+"address": "Village Chittaura, Block & Tehsil- Jansath, Distt. Muzaffarnagar"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Lakhimpur Kheri",
+"pin": "",
+"address": "Village Maheva (Manjhra Farm), Pargana-Shrinagar, Distt. Lakhimpur Kheri"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Hardoi",
+"pin": "",
+"address": "Rajkiya Krishi Prakshetra, Jaitpur, Block and Tehsil Sandila Distt. Hardoi"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Moradabad",
+"pin": "",
+"address": "Rajkiya Krishi Prakshetra Malpura Block, Tehsil Thakurdwara, Distt. Moradabad"
+},
+{
+"state": "Uttar Pradesh",
+"district": "Shravasti",
+"pin": "",
+"address": "Village Gabbapur Kala, Block Sirsiya, Tehsil Bhinga, Distt. Shravasti"
+},
+{
+"state": "Bihar",
+"district": "Buxar",
+"pin": "",
+"address": "Lalganj S.M. Farm, Distt. Buxar"
+},
+{
+"state": "Bihar",
+"district": "Sitamarhi",
+"pin": "843320",
+"address": "Village & PO. Chainpura via Janakpur Road, Distt. Sitamarhi-843320"
+},
+{
+"state": "Bihar",
+"district": "Saran",
+"pin": "841313",
+"address": "Agricultural Farm, Manjhi, Distt. Saran-841313"
+},
+{
+"state": "Bihar",
+"district": "Supaul",
+"pin": "852111",
+"address": "Distt. Agricultural Farm Raghopur, Distt. Supaul-852111"
+},
+{
+"state": "Bihar",
+"district": "Gaya",
+"pin": "823003",
+"address": "Seed Multiplication Farm, Manpur, Distt. Gaya-823003"
+},
+{
+"state": "Bihar",
+"district": "Sheohar",
+"pin": "843329",
+"address": "Rani Pokhar, Near Zero Mile, Distt. Sheohar-843329"
+},
+{
+"state": "Bihar",
+"district": "Aurangabad",
+"pin": "824112",
+"address": "Sirish Agricultural Farm, Distt. Aurangabad-824112"
+},
+{
+"state": "Bihar",
+"district": "Lakhisarai",
+"pin": "811115",
+"address": "Seed Multiplication Farm, Halsi, Distt. Lakhisarai-811115"
+},
+{
+"state": "Bihar",
+"district": "East Champaran",
+"pin": "845401",
+"address": "Pipra Kothi, Distt. East Champaran-845401"
+},
+{
+"state": "Bihar",
+"district": "Kishanganj",
+"pin": "854316",
+"address": "PO. Thakurganj, Distt. Kishanganj-854316"
+},
+{
+"state": "Bihar",
+"district": "Gopalganj",
+"pin": "",
+"address": "Distt. Gopalganj"
+},
+{
+"state": "Bihar",
+"district": "Bhagalpur",
+"pin": "813210",
+"address": "Sabour, Distt. Bhagalpur-813210"
+},
+{
+"state": "Bihar",
+"district": "Rohtas",
+"pin": "802212",
+"address": "Bikramganj, Distt. Rohtas-802212"
+},
+{
+"state": "Bihar",
+"district": "Araria",
+"pin": "854311",
+"address": "Distt. Araria-854311"
+},
+{
+"state": "Bihar",
+"district": "Purnea",
+"pin": "854327",
+"address": "Jalalgarh, Distt. Purnea-854327"
+},
+{
+"state": "Bihar",
+"district": "Katihar",
+"pin": "854105",
+"address": "PO.Tingachhia Distt. Katihar-854105"
+},
+{
+"state": "Bihar",
+"district": "Samastipur",
+"pin": "848113",
+"address": "Birauli, Distt. Samastipur-848113"
+},
+{
+"state": "Bihar",
+"district": "Siwan",
+"pin": "845454",
+"address": "Regional Research Station, Bhagabanpurhat, Distt. Siwan-845454"
+},
+{
+"state": "Bihar",
+"district": "West Champaran",
+"pin": "845454",
+"address": "Madhopur Distt. West Champaran-845454"
+},
+{
+"state": "Bihar",
+"district": "Madhepura",
+"pin": "852113",
+"address": "Distt. Madhepura-852113"
+},
+{
+"state": "Bihar",
+"district": "Muzaffarpur",
+"pin": "843126",
+"address": "At+ PO. Saraya Distt. Muzaffarpur-843126"
+},
+{
+"state": "Bihar",
+"district": "Jahanabad",
+"pin": "",
+"address": "Seed Multiplication Farm, Mussi, Makhdumpur, Distt. Jahanabad"
+},
+{
+"state": "Bihar",
+"district": "Darbhanga",
+"pin": "847302",
+"address": "Jale, Distt. Darbhanga-847302"
+},
+{
+"state": "Bihar",
+"district": "Vaishali",
+"pin": "844101",
+"address": "Hariharpur, Rajauli Hajipur Farm, Distt. Vaishali-844101"
+},
+{
+"state": "Bihar",
+"district": "Sheikhpura",
+"pin": "811105",
+"address": "Ariari, Distt. Sheikhpura-811105"
+},
+{
+"state": "Bihar",
+"district": "Madhubani",
+"pin": "847102",
+"address": "S.K. Choudhary Educational Trust, Basaith, Vill. Chandpura, Distt. Madhubani-847102"
+},
+{
+"state": "Bihar",
+"district": "Bhojpur",
+"pin": "802301",
+"address": "SCADA, PO. Ara, Distt. Bhojpur-802301"
+},
+{
+"state": "Bihar",
+"district": "Begusarai",
+"pin": "848202",
+"address": "Khodawandpur-848 202, Distt. Begusarai"
+},
+{
+"state": "Bihar",
+"district": "Nalanda",
+"pin": "803110",
+"address": "Harnaut Distt. Nalanda-803 110"
+},
+{
+"state": "Bihar",
+"district": "Patna",
+"pin": "803214",
+"address": "Agwanpur, Barh, Distt. Patna-803 214"
+},
+{
+"state": "Bihar",
+"district": "Kaimur",
+"pin": "821116",
+"address": "Adhura Distt. Kaimur-821116"
+},
+{
+"state": "Bihar",
+"district": "Banka",
+"pin": "813102",
+"address": "Vijay Nagar, Distt. Banka-813 102"
+},
+{
+"state": "Bihar",
+"district": "Munger",
+"pin": "811201",
+"address": "PO. Shankarpur, Distt. Munger-811201"
+},
+{
+"state": "Bihar",
+"district": "Saharsa",
+"pin": "852201",
+"address": "Agwanpur, Distt. Saharsa-852201"
+},
+{
+"state": "Bihar",
+"district": "Nawadah",
+"pin": "805116",
+"address": "Sarvodya Ashram, At+PO Sokhodeora Distt. Nawadah-805116"
+},
+{
+"state": "Bihar",
+"district": "Muzaffarpur",
+"pin": "",
+"address": "Mural Block, Sadikpur Distt. Muzaffarpur"
+},
+{
+"state": "Bihar",
+"district": "Khagaria",
+"pin": "",
+"address": "Sub-divisional Farm Distt. Khagaria"
+},
+{
+"state": "Bihar",
+"district": "Samastipur",
+"pin": "",
+"address": "State Seed Multiplication Farm, Lada Distt. Samastipur"
+},
+{
+"state": "Bihar",
+"district": "Madhubani",
+"pin": "",
+"address": "State Seed Multiplication Farm, Suket Distt. Madhubani"
+},
+{
+"state": "Bihar",
+"district": "East Champaran",
+"pin": "",
+"address": "State Seed Multiplication Farm, Parsauni Distt. East Champaran"
+},
+{
+"state": "Bihar",
+"district": "West Champaran",
+"pin": "",
+"address": "State Seed Multiplication Farm, Narkatiyaganj, Distt. West Champaran"
+},
+{
+"state": "Bihar",
+"district": "Gaya",
+"pin": "",
+"address": "State Seed Multiplication Farm, Amas, Distt. Gaya"
+},
+{
+"state": "Bihar",
+"district": "Jamui",
+"pin": "",
+"address": "Village Garo, Nawada, Distt. Jamui"
+},
+{
+"state": "Jharkhand",
+"district": "Saraikela-Kharsawan",
+"pin": "",
+"address": "Seed Multiplication Farm, Gamharia Distt. Saraikela-Kharsawan"
+},
+{
+"state": "Jharkhand",
+"district": "Simdega",
+"pin": "",
+"address": "Seed Multiplication Farm, Bano, Distt. Simdega"
+},
+{
+"state": "Jharkhand",
+"district": "Latehar",
+"pin": "",
+"address": "Seed Multiplication Farm, Balumath, Distt. Latehar"
+},
+{
+"state": "Jharkhand",
+"district": "Jamtara",
+"pin": "",
+"address": "Agricultural Farm, Bena, Distt. Jamtara"
+},
+{
+"state": "Jharkhand",
+"district": "Godda",
+"pin": "814133",
+"address": "Near Sub-Divisional Agricultural Office, Godda-Pirpaiti Road, Distt. Godda-814133"
+},
+{
+"state": "Jharkhand",
+"district": "Koderma",
+"pin": "825324",
+"address": "Jainagar, Distt. Koderma-825324"
+},
+{
+"state": "Jharkhand",
+"district": "Dumka",
+"pin": "814101",
+"address": "Zonal Agricultural Research Station, PO.Khutabandh, Distt. Dumka-814101"
+},
+{
+"state": "Jharkhand",
+"district": "Pakur",
+"pin": "816016",
+"address": "PO.Maheshpur Farm Distt. Pakur-816 016"
+},
+{
+"state": "Jharkhand",
+"district": "Lohardanga",
+"pin": "834006",
+"address": "Old D.K.G.K. Office, PO. Lohardanga Distt. Lohardanga-834006"
+},
+{
+"state": "Jharkhand",
+"district": "Giridih",
+"pin": "815301",
+"address": "PO. Bengabad, Near Block Office, Distt. Giridih-815 301"
+},
+{
+"state": "Jharkhand",
+"district": "Bokaro",
+"pin": "829121",
+"address": "PO. Petawar, Distt. Bokaro-829 121"
+},
+{
+"state": "Jharkhand",
+"district": "East Singhbhum",
+"pin": "832304",
+"address": "Darisai, Vill-Barakhurshi, PO.Giridhi, Distt. East Singhbhum-832 304"
+},
+{
+"state": "Jharkhand",
+"district": "Sahibganj",
+"pin": "816109",
+"address": "PO. Sahibganj Farm Distt. Sahibganj-816 109"
+},
+{
+"state": "Jharkhand",
+"district": "Chatra",
+"pin": "",
+"address": "Seed Multiplication Farm Kullu, Distt. Chatra"
+},
+{
+"state": "Jharkhand",
+"district": "Garwah",
+"pin": "822114",
+"address": "Sub-Divisional Agricultural Farm, Distt. Garwah-822114"
+},
+{
+"state": "Jharkhand",
+"district": "Gumla",
+"pin": "835331",
+"address": "Vikas Bharati, Bishunpur, Distt. Gumla-835331"
+},
+{
+"state": "Jharkhand",
+"district": "Palamau",
+"pin": "822113",
+"address": "Daltonganj, Chianki, Distt. Palamau-822 113"
+},
+{
+"state": "Jharkhand",
+"district": "Deoghar",
+"pin": "814152",
+"address": "Sujani, PO. Ghorlash, Distt. Deoghar-814152"
+},
+{
+"state": "Jharkhand",
+"district": "Hazaribagh",
+"pin": "825301",
+"address": "Holycross, Near Kanari Hill, Distt. Hazaribagh-825 301"
+},
+{
+"state": "Jharkhand",
+"district": "West Singhbhum",
+"pin": "833203",
+"address": "Jagannathpur, Distt. West Singhbhum-833203"
+},
+{
+"state": "Jharkhand",
+"district": "Ranchi",
+"pin": "834008",
+"address": "PO. Morabadi, Distt. Ranchi-834008"
+},
+{
+"state": "Jharkhand",
+"district": "Khunti",
+"pin": "",
+"address": "Diyankel Village, Torpa Block Distt. Khunti"
+},
+{
+"state": "Jharkhand",
+"district": "Ramgarh",
+"pin": "",
+"address": "Distt. Ramgarh"
+},
+{
+"state": "Andaman and Nicobar Islands",
+"district": "Nicobar",
+"pin": "",
+"address": "Auckchung, Distt. Nicobar"
+},
+{
+"state": "Andaman and Nicobar Islands",
+"district": "South Andaman",
+"pin": "744101",
+"address": "Port Blair-744101"
+},
+{
+"state": "Andaman and Nicobar Islands",
+"district": "North And Middle Andaman",
+"pin": "",
+"address": "Govindapur, Mayabunder Tehsil, Distt. North and Middle Andaman"
+},
+{
+"state": "Odisha",
+"district": "Bolangir",
+"pin": "",
+"address": "Rajendra Experimental Farm, Distt. Bolangir"
+},
+{
+"state": "Odisha",
+"district": "Malkangiri",
+"pin": "764048",
+"address": "Mungalguda, Malkangiri, Distt. Malkangiri-764048"
+},
+{
+"state": "Odisha",
+"district": "Cuttack",
+"pin": "",
+"address": "At. Krishna Chranpur, PO. Gopapur, Via Baramba, Distt. Cuttack"
+},
+{
+"state": "Odisha",
+"district": "Jharsuguda",
+"pin": "",
+"address": "At/PO. Rasulgarh, Plot No. 99/980 Distt. Jharsuguda"
+},
+{
+"state": "Odisha",
+"district": "Puri",
+"pin": "",
+"address": "Vill Ampara, PO. Dasthati, PS. Gop Distt. Puri"
+},
+{
+"state": "Odisha",
+"district": "Jagatsinghpur",
+"pin": "754160",
+"address": "At.Nimkana, Po-Manijanga, ViaTirole, Distt. Jagatsinghpur-754160"
+},
+{
+"state": "Odisha",
+"district": "Gajapati",
+"pin": "761016",
+"address": "At/PO. R.Udayagiri, Distt. Gajapati-761016"
+},
+{
+"state": "Odisha",
+"district": "Rayagada",
+"pin": "765022",
+"address": "OUAT Agriculture Farm At/Po Gunupur, Distt. Rayagada-765022"
+},
+{
+"state": "Odisha",
+"district": "Nuapada",
+"pin": "766105",
+"address": "At/PO/Distt. Nuapada-766 105"
+},
+{
+"state": "Odisha",
+"district": "Boudh",
+"pin": "762014",
+"address": "At.Po-Butupali Distt. Boudh-762 014"
+},
+{
+"state": "Odisha",
+"district": "Mayurbhanj",
+"pin": "757049",
+"address": "At/PO. Shyamakhunta Distt. Mayurbhanj-757 049"
+},
+{
+"state": "Odisha",
+"district": "Sonepur",
+"pin": "767017",
+"address": "Agricultural Farm PO. Bolangir Road Distt. Sonepur-767 017"
+},
+{
+"state": "Odisha",
+"district": "Bhadrak",
+"pin": "756111",
+"address": "At/ PO Ranital, Distt. Bhadrak-756 111"
+},
+{
+"state": "Odisha",
+"district": "Nabarangpur",
+"pin": "764073",
+"address": "At/PO, Badakumari, Umerkote, Distt. Nabarangpur-764 073"
+},
+{
+"state": "Odisha",
+"district": "Sundergarh",
+"pin": "770073",
+"address": "PO Kirei, Distt. Sundergarh-770 073"
+},
+{
+"state": "Odisha",
+"district": "Nayagarh",
+"pin": "752070",
+"address": "At Panipoila, PO. Balugaon, Distt. Nayagarh-752 070"
+},
+{
+"state": "Odisha",
+"district": "Sambalpur",
+"pin": "768025",
+"address": "RRTTS Campus, Chiplima, Distt. Sambalpur-768 025"
+},
+{
+"state": "Odisha",
+"district": "Jajpur",
+"pin": "754081",
+"address": "At PO. Barachana, Distt. Jajpur-754 081"
+},
+{
+"state": "Odisha",
+"district": "Kendrapara",
+"pin": "754211",
+"address": "At Jajanga, PO. Kapaleshwar, Distt. Kendrapara-754 211"
+},
+{
+"state": "Odisha",
+"district": "Dhenkanal",
+"pin": "759001",
+"address": "RRTTS Campus, PO Mahisapet, Distt. Dhenkanal-759 001"
+},
+{
+"state": "Odisha",
+"district": "Angul",
+"pin": "759123",
+"address": "259, Vikash Nagar, PO. PTC, Distt. Angul-759 123"
+},
+{
+"state": "Odisha",
+"district": "Bargarh",
+"pin": "768102",
+"address": "At.Gambhirpalli, PO. Larambha, Distt. Bargarh-768102"
+},
+{
+"state": "Odisha",
+"district": "Kalahandi",
+"pin": "766001",
+"address": "At/PO.Bhawanipatna, Distt. Kalahandi-766 001"
+},
+{
+"state": "Odisha",
+"district": "Cuttack",
+"pin": "754022",
+"address": "Ucchapada, Via Kota Sahi, Distt. Cuttack-754 022"
+},
+{
+"state": "Odisha",
+"district": "Ganjam",
+"pin": "761126",
+"address": "At Benakunda, PO. Dihapadhala via Bhanjanagar Distt. Ganjam-761 126"
+},
+{
+"state": "Odisha",
+"district": "Balasore",
+"pin": "756023",
+"address": "At/PO. Devog, Baliapal, Distt. Balasore-756023"
+},
+{
+"state": "Odisha",
+"district": "Koraput",
+"pin": "763002",
+"address": "P.Box No-10, Sunabeda, Distt. Koraput-763002"
+},
+{
+"state": "Odisha",
+"district": "Keonjhar",
+"pin": "758002",
+"address": "Regional Research Station, Judia Farm, Distt. Keonjhar-758 002"
+},
+{
+"state": "Odisha",
+"district": "Kandhamal",
+"pin": "762100",
+"address": "PO. Udyagiri, Distt. Kandhamal-762100"
+},
+{
+"state": "Odisha",
+"district": "Khurda",
+"pin": "751002",
+"address": "CIFA at PO. Kausalayaganga, via Khurda, Distt. Khurda-751 002"
+},
+{
+"state": "Odisha",
+"district": "Ganjam",
+"pin": "",
+"address": "Vill.- Ankushpur, Tehsil- Berhampur, Distt. Ganjam"
+},
+{
+"state": "Odisha",
+"district": "Mayurbhanj",
+"pin": "",
+"address": "Vill.- Angarapada, Tehsil- Jashipur, Distt. Mayurbhanj"
+},
+{
+"state": "Odisha",
+"district": "Sundergarh",
+"pin": "",
+"address": "Vill.- Rourkela Town Unit No.-2, Tehsil- Rourkela, Distt. Sundergarh"
+},
+{
+"state": "West Bengal",
+"district": "Murshidabad",
+"pin": "742135",
+"address": "Village Milebasa, PO.Kalukhali, P.S. Bhagwangola, Distt. Murshidabad-742135"
+},
+{
+"state": "West Bengal",
+"district": "Uttar Dinajpur",
+"pin": "733216",
+"address": "Block Seed Farm Chopra, Distt. Uttar Dinajpur-733216"
+},
+{
+"state": "West Bengal",
+"district": "Howrah",
+"pin": "711408",
+"address": "PO.Jagatballavpur, Distt. Howrah-711408"
+},
+{
+"state": "West Bengal",
+"district": "Hooghly",
+"pin": "712101",
+"address": "PO.Chinsurah, Distt. Hooghly-712101"
+},
+{
+"state": "West Bengal",
+"district": "North 24 Parganas",
+"pin": "743222",
+"address": "812/1-Ashoknagar Distt. North 24 Parganas-743222"
+},
+{
+"state": "West Bengal",
+"district": "Bardhaman",
+"pin": "713403",
+"address": "Central Research Inst. For Jute & Allied Fibre Bud Bud, Distt. Bardhaman-713 403"
+},
+{
+"state": "West Bengal",
+"district": "Coochbehar",
+"pin": "736165",
+"address": "Pundibari, Distt. Coochbehar-736165"
+},
+{
+"state": "West Bengal",
+"district": "Malda",
+"pin": "732205",
+"address": "Block Seed Farm PO.Ratua, Distt. Malda-732 205"
+},
+{
+"state": "West Bengal",
+"district": "Dakshin Dinajpur",
+"pin": "733133",
+"address": "Regional Research Station Majhihan, Patiram Distt. Dakshin Dinajpur-733 133"
+},
+{
+"state": "West Bengal",
+"district": "Nadia",
+"pin": "741234",
+"address": "PO.Gayeshpur, Distt. Nadia-741 234"
+},
+{
+"state": "West Bengal",
+"district": "Birbhum",
+"pin": "731236",
+"address": "Rathindra KVK, Palli Siksha Bhavan, PO.Sri Niketan, Distt. Birbhum-731236"
+},
+{
+"state": "West Bengal",
+"district": "Darjeeling",
+"pin": "734301",
+"address": "Kalimpong, Distt. Darjeeling-734301"
+},
+{
+"state": "West Bengal",
+"district": "Purulia",
+"pin": "723147",
+"address": "Kalayan, Vill-Bongabari, Vivekananda Nagar, Distt. Purulia-723 147"
+},
+{
+"state": "West Bengal",
+"district": "Jalpaiguri",
+"pin": "735219",
+"address": "PO.Ramsha via Lataguri, Distt. Jalpaiguri-735219"
+},
+{
+"state": "West Bengal",
+"district": "Bankura",
+"pin": "722207",
+"address": "WBCADC, Sonamukhi, Distt. Bankura-722207"
+},
+{
+"state": "West Bengal",
+"district": "South 24 Parganas",
+"pin": "743338",
+"address": "C/O.Sri Ramkrishna Ashram, PO. Nimpith Ashram, Distt. South 24 Parganas-743338"
+},
+{
+"state": "West Bengal",
+"district": "West Medinipur",
+"pin": "721505",
+"address": "Seva Bharati, Kapgari, Distt. West Medinipur-721505"
+},
+{
+"state": "West Bengal",
+"district": "South 24 Parganas",
+"pin": "",
+"address": "Vill.-Arapanch, Mouza-Natagachi, Distt. South 24 Parganas"
+},
+{
+"state": "West Bengal",
+"district": "Malda",
+"pin": "",
+"address": "Distt. Malda"
+},
+{
+"state": "West Bengal",
+"district": "North 24 Parganas",
+"pin": "",
+"address": "Distt. North 24 Parganas"
+},
+{
+"state": "West Bengal",
+"district": "North 24 Parganas",
+"pin": "",
+"address": "North Farm of the ICAR-CRIJAF, Distt. North 24 Parganas"
+},
+{
+"state": "West Bengal",
+"district": "Nadia",
+"pin": "",
+"address": "Eastern Regional Station (NDRI) Kalyani Distt. Nadia"
+},
+{
+"state": "West Bengal",
+"district": "Murshidabad",
+"pin": "742408",
+"address": "Sargachi, PS Beldanga Distt. Murshidabad-742408"
+},
+{
+"state": "Assam",
+"district": "Hailakandi",
+"pin": "",
+"address": "Distt. Hailakandi"
+},
+{
+"state": "Assam",
+"district": "Dibrugarh",
+"pin": "",
+"address": "Romai village, Distt. Dibrugarh"
+},
+{
+"state": "Assam",
+"district": "Darrang",
+"pin": "",
+"address": "Gelaidingi Village, Distt. Darrang"
+},
+{
+"state": "Assam",
+"district": "Jorhat",
+"pin": "",
+"address": "Kaliapani near Teok, Distt. Jorhat"
+},
+{
+"state": "Assam",
+"district": "Goalpara",
+"pin": "",
+"address": "Dudhnoi, Distt. Goalpara"
+},
+{
+"state": "Assam",
+"district": "Dhubri",
+"pin": "",
+"address": "Chirakuta, Distt. Dhubri"
+},
+{
+"state": "Assam",
+"district": "Dhemaji",
+"pin": "",
+"address": "Silagaon (Silapathar) Distt. Dhemaji"
+},
+{
+"state": "Assam",
+"district": "Nalbari",
+"pin": "781337",
+"address": "Sariahtoli, Distt. Nalbari-781337"
+},
+{
+"state": "Assam",
+"district": "Barpeta",
+"pin": "781316",
+"address": "Howly, Distt. Barpeta-781316"
+},
+{
+"state": "Assam",
+"district": "Bongaigaon",
+"pin": "783385",
+"address": "Bongaigaon, Distt. Bongaigaon-783385"
+},
+{
+"state": "Assam",
+"district": "Karbi Anglong",
+"pin": "782460",
+"address": "Regional Agril. Research Station, Diphu Distt. Karbi Anglong-782460"
+},
+{
+"state": "Assam",
+"district": "Kamrup",
+"pin": "781017",
+"address": "Kahikuchi, Guwahati Distt. Kamrup-781017"
+},
+{
+"state": "Assam",
+"district": "Lakhimpur",
+"pin": "787032",
+"address": "RARS, North Lakhimpur Distt. Lakhimpur-787032"
+},
+{
+"state": "Assam",
+"district": "Nagaon",
+"pin": "782001",
+"address": "P.Box No.33, Shillongani, RARS, Distt. Nagaon-782001"
+},
+{
+"state": "Assam",
+"district": "Tinsukia",
+"pin": "786125",
+"address": "Citrus Research Station, Gellapukhuri, Distt. Tinsukia-786125"
+},
+{
+"state": "Assam",
+"district": "Karimganj",
+"pin": "788710",
+"address": "RARS, Distt. Karimganj-788710"
+},
+{
+"state": "Assam",
+"district": "Sibsagar",
+"pin": "785685",
+"address": "Nazira, SDAO Campus, Distt. Sibsagar-785685"
+},
+{
+"state": "Assam",
+"district": "Cachar",
+"pin": "788025",
+"address": "Silchar, Distt. Cachar-788025"
+},
+{
+"state": "Assam",
+"district": "Golaghat",
+"pin": "",
+"address": "Khumtai, Distt. Golaghat"
+},
+{
+"state": "Assam",
+"district": "Kokrajhar",
+"pin": "783360",
+"address": "Gossaigaon, Telipara, Distt. Kokrajhar-783360"
+},
+{
+"state": "Assam",
+"district": "Sonitpur",
+"pin": "784028",
+"address": "Napam, Tezpur, Distt. Sonitpur-784028"
+},
+{
+"state": "Assam",
+"district": "Udalguri",
+"pin": "",
+"address": "Sarbaherua under Pub Dalgaon, Distt. Udalguri"
+},
+{
+"state": "Assam",
+"district": "Bongaigaon",
+"pin": "",
+"address": "Distt. Bongaigaon"
+},
+{
+"state": "Assam",
+"district": "Morigaon",
+"pin": "",
+"address": "Distt. Morigaon"
+},
+{
+"state": "Assam",
+"district": "Baksa",
+"pin": "",
+"address": "Vill.-Dhepargaon, Goreswar Revenue Circle Distt. Baksa"
+},
+{
+"state": "Assam",
+"district": "Dima Hasao",
+"pin": "",
+"address": "Village Sarvagram, P.S. Haflong, Distt. Dima Hasao"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Lohit",
+"pin": "",
+"address": "Distt. Lohit"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Upper Subansiri",
+"pin": "",
+"address": "Distt. Upper Subansiri"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Lower Subansiri",
+"pin": "",
+"address": "Jachhapa, Yachuli, Distt. Lower Subansiri"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Papumpare",
+"pin": "",
+"address": "Karsingsa Animal Husbandry Farm, Distt. Papumpare"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Upper Siang",
+"pin": "",
+"address": "Korak, Geku township, Distt. Upper Siang"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "East Kameng",
+"pin": "",
+"address": "Pampoli, PO. Seppa, Distt. East Kameng"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Tawang",
+"pin": "",
+"address": "Distt. Tawang"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "East Siang",
+"pin": "791102",
+"address": "College of Horticulture & Forestry, CAU, Pasighat-791102, Distt. East Siang"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "West Kameng",
+"pin": "",
+"address": "Dirang, Distt. West Kameng"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Tirap",
+"pin": "786629",
+"address": "PO.Deomali, Distt. Tirap-786629"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Lower Dibang Valley",
+"pin": "",
+"address": "Distt. Agril. Officer, Roing, Distt. Lower Dibang Valley"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "West Siang",
+"pin": "790051",
+"address": "Basar, Distt. West Siang-790051"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Changlang",
+"pin": "",
+"address": "Jairampur, Distt. Changlang"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Anjaw",
+"pin": "",
+"address": "Metengliang Village, Hayuliang P.O., Distt. Anjaw"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Longding",
+"pin": "",
+"address": "Niaunu vill. P.S Longding, Distt. Longding"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Kurung Kumey",
+"pin": "",
+"address": "Village Chomi, PS Koloriang, Distt. Kurung Kumey"
+},
+{
+"state": "Arunachal Pradesh",
+"district": "Dibang Valley",
+"pin": "",
+"address": "Village Anini Town, Distt. Dibang Valley"
+},
+{
+"state": "Sikkim",
+"district": "West Sikkim",
+"pin": "",
+"address": "Geba near Geyzing, Distt. West Sikkim"
+},
+{
+"state": "Sikkim",
+"district": "South Sikkim",
+"pin": "",
+"address": "Namthang, Distt. South Sikkim"
+},
+{
+"state": "Sikkim",
+"district": "North Sikkim",
+"pin": "737402",
+"address": "Tadong, Gangtok, Distt. North Sikkim-737402"
+},
+{
+"state": "Manipur",
+"district": "Ukhrul",
+"pin": "",
+"address": "Hundung village, Distt. Ukhrul"
+},
+{
+"state": "Manipur",
+"district": "Chandel",
+"pin": "",
+"address": "Monsdang Pantha Village, Distt. Chandel"
+},
+{
+"state": "Manipur",
+"district": "Churachandpur",
+"pin": "",
+"address": "Pearsonmun village, Distt. Churachandpur"
+},
+{
+"state": "Manipur",
+"district": "Tamenglong",
+"pin": "",
+"address": "Charoi-Chagotlong Village Distt. Tamenglong"
+},
+{
+"state": "Manipur",
+"district": "Imphal East",
+"pin": "",
+"address": "Andro village, Distt. Imphal East"
+},
+{
+"state": "Manipur",
+"district": "Thoubal",
+"pin": "",
+"address": "Wangbal Rice Research Station, Distt. Thoubal"
+},
+{
+"state": "Manipur",
+"district": "Bishnupur",
+"pin": "785134",
+"address": "Utlou, PO. Nambol Distt. Bishnupur-785134"
+},
+{
+"state": "Manipur",
+"district": "Senapati",
+"pin": "795129",
+"address": "Sylvan KVK, Hengbung, PO. Kangpokpi Distt. Senapati-795129"
+},
+{
+"state": "Manipur",
+"district": "Imphal West",
+"pin": "795004",
+"address": "ICAR Manipur Centre, Lamphelpat, Distt. Imphal West-795004"
+},
+{
+"state": "Meghalaya",
+"district": "Jaintia Hills",
+"pin": "793001",
+"address": "Fruits Garden, Dhankheti, Shillong, Distt. Jaintia Hills-793001"
+},
+{
+"state": "Meghalaya",
+"district": "East Khasi Hills",
+"pin": "793001",
+"address": "Fruits Garden, Dhankheti, Shillong Distt. East Khasi Hills-793001"
+},
+{
+"state": "Meghalaya",
+"district": "West Khasi Hills",
+"pin": "793001",
+"address": "Fruits Garden, Dhankheti, Shillong, Distt. West Khasi Hills-793001"
+},
+{
+"state": "Meghalaya",
+"district": "Ri-Bhoi",
+"pin": "793103",
+"address": "Umroi Road, Barapani Distt. Ri-bhoi-793103"
+},
+{
+"state": "Meghalaya",
+"district": "West Garo Hills",
+"pin": "794005",
+"address": "Sangsanggiri Dobasipara, Tura, Distt. West Garo Hills-794005"
+},
+{
+"state": "Meghalaya",
+"district": "East Garo Hills",
+"pin": "",
+"address": "Distt. East Garo Hills"
+},
+{
+"state": "Meghalaya",
+"district": "South Garo Hills",
+"pin": "",
+"address": "Distt. South Garo Hills"
+},
+{
+"state": "Mizoram",
+"district": "Chhimtuipui",
+"pin": "796001",
+"address": "Chhatla, Aizawl, Distt. Chhimtuipui-796001"
+},
+{
+"state": "Mizoram",
+"district": "Lawngtlai",
+"pin": "",
+"address": "Sihtlangpuiram Chhung, Distt. Lawngtlai"
+},
+{
+"state": "Mizoram",
+"district": "Mamit",
+"pin": "",
+"address": "Lengpui, Distt. Mamit"
+},
+{
+"state": "Mizoram",
+"district": "Serchhip",
+"pin": "",
+"address": "N. Vanlaiphai, Distt. Serchhip"
+},
+{
+"state": "Mizoram",
+"district": "Aizawl",
+"pin": "796007",
+"address": "College of Vet. Sciences & Animal Husbandry, Distt. Aizawl-796007"
+},
+{
+"state": "Mizoram",
+"district": "Champhai",
+"pin": "",
+"address": "Distt. Champhai"
+},
+{
+"state": "Mizoram",
+"district": "Lunglei",
+"pin": "796701",
+"address": "KVK Hnathial, Distt. Lunglei-796701"
+},
+{
+"state": "Mizoram",
+"district": "Kolasib",
+"pin": "796081",
+"address": "KVK Kolasib, PO. Kolasib Distt. Kolasib-796081"
+},
+{
+"state": "Nagaland",
+"district": "Wokha",
+"pin": "",
+"address": "Longasachung Village at Satlsuphen, Distt. Wokha"
+},
+{
+"state": "Nagaland",
+"district": "Mon",
+"pin": "",
+"address": "Aboi, Distt. Mon"
+},
+{
+"state": "Nagaland",
+"district": "Kohima",
+"pin": "",
+"address": "Tesophenyu, Distt. Kohima"
+},
+{
+"state": "Nagaland",
+"district": "Tuensang",
+"pin": "",
+"address": "Kuthur Seed Farm, Distt. Tuensang"
+},
+{
+"state": "Nagaland",
+"district": "Zunheboto",
+"pin": "",
+"address": "Lumami, Distt. Zunheboto"
+},
+{
+"state": "Nagaland",
+"district": "Phek",
+"pin": "797106",
+"address": "Pfutsero, Distt. Phek-797 106"
+},
+{
+"state": "Nagaland",
+"district": "Mokokchung",
+"pin": "798601",
+"address": "KVK Yisemyong, SARS, P.Box No.23, Distt. Mokokchung-798601"
+},
+{
+"state": "Nagaland",
+"district": "Dimapur",
+"pin": "797106",
+"address": "Jharnapani, Distt. Dimapur-797 106"
+},
+{
+"state": "Nagaland",
+"district": "Longleng",
+"pin": "",
+"address": "Naga Kaho Junction, Kukphang Village, Distt. Longleng"
+},
+{
+"state": "Nagaland",
+"district": "Peren",
+"pin": "",
+"address": "Village Jalukie Town, Distt. Peren"
+},
+{
+"state": "Nagaland",
+"district": "Kiphire",
+"pin": "",
+"address": "Longtroktrok, Distt. Kiphire"
+},
+{
+"state": "Tripura",
+"district": "Dhalai",
+"pin": "",
+"address": "Salema Model Orchard, Distt. Dhalai"
+},
+{
+"state": "Tripura",
+"district": "North Tripura",
+"pin": "",
+"address": "Panisagar Progeny Orchard, Distt. North Tripura"
+},
+{
+"state": "Tripura",
+"district": "South Tripura",
+"pin": "799144",
+"address": "Birchandra Manu, Manpathar Distt. South Tripura-799 144"
+},
+{
+"state": "Tripura",
+"district": "West Tripura",
+"pin": "799207",
+"address": "Divyodaya, Chebri, Distt. West Tripura-799207"
+},
+{
+"state": "Tripura",
+"district": "West Tripura",
+"pin": "",
+"address": "Vill. Belbari, Jirnia at Champaknagar Town, Distt. West Tripura"
+},
+{
+"state": "Tripura",
+"district": "Gomati",
+"pin": "",
+"address": "Rangkang Farm, Amarpur, Distt. Gomati"
+},
+{
+"state": "Tripura",
+"district": "Unakoti",
+"pin": "",
+"address": "Chantail Orchard, Kailasahar, Distt. Unakoti"
+},
+{
+"state": "Tripura",
+"district": "Sepahijala",
+"pin": "",
+"address": "Village Latiacharra under Bishramganj, Distt. Sepahijala"
+},
+{
+"state": "Maharashtra",
+"district": "Buldana",
+"pin": "",
+"address": "Distt. Buldana"
+},
+{
+"state": "Maharashtra",
+"district": "Beed",
+"pin": "",
+"address": "Distt. Beed"
+},
+{
+"state": "Maharashtra",
+"district": "Akola",
+"pin": "",
+"address": "Village Sisa (Udegaon), Taluka & Distt. Akola"
+},
+{
+"state": "Maharashtra",
+"district": "Pune",
+"pin": "410504",
+"address": "Gramonnati Mandal, Village Narayangaon, Tal.Junnar Distt. Pune-410504"
+},
+{
+"state": "Maharashtra",
+"district": "Satara",
+"pin": "",
+"address": "Distt. Satara"
+},
+{
+"state": "Maharashtra",
+"district": "Jalgaon",
+"pin": "",
+"address": "Distt. Jalgaon"
+},
+{
+"state": "Maharashtra",
+"district": "Latur",
+"pin": "413512",
+"address": "Chincholirao Wadi, C/o Abhinav College, MIDC, Distt. Latur-413512"
+},
+{
+"state": "Maharashtra",
+"district": "Yavatmal",
+"pin": "445001",
+"address": "Waghapur Road, PO. & Distt. Yavatmal-445001"
+},
+{
+"state": "Maharashtra",
+"district": "Gondia",
+"pin": "441614",
+"address": "Hiwara, Post Ratnara, Distt. Gondia-441614"
+},
+{
+"state": "Maharashtra",
+"district": "Gadchiroli",
+"pin": "442605",
+"address": "PO. Sonapur, Distt. Gadchiroli-442 605"
+},
+{
+"state": "Maharashtra",
+"district": "Osmanabad",
+"pin": "413601",
+"address": "Ausa Road, PO.Tuljapur Distt. Osmanabad-413601"
+},
+{
+"state": "Maharashtra",
+"district": "Raigarh",
+"pin": "410201",
+"address": "PO. Karjat-410201, Distt. Raigarh"
+},
+{
+"state": "Maharashtra",
+"district": "Bhandara",
+"pin": "441802",
+"address": "PO. Sakoli, Distt. Bhandara-441802"
+},
+{
+"state": "Maharashtra",
+"district": "Hingoli",
+"pin": "431701",
+"address": "Tondapur, PO. Waranga Tal. Kalamnuri, Distt. Hingoli-431 701"
+},
+{
+"state": "Maharashtra",
+"district": "Nandurbar",
+"pin": "425412",
+"address": "At & PO. Kolde, Distt. Nandurbar-425412"
+},
+{
+"state": "Maharashtra",
+"district": "Chandrapur",
+"pin": "441222",
+"address": "PO. Sindewahi, Distt. Chandrapur-441222"
+},
+{
+"state": "Maharashtra",
+"district": "Amravati",
+"pin": "444602",
+"address": "Madhuban Colony, Camp, Distt. Amravati-444 602"
+},
+{
+"state": "Maharashtra",
+"district": "Amravati",
+"pin": "444701",
+"address": "PO.Badnera (Durgapur) Distt. Amravati-444 701"
+},
+{
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"pin": "416616",
+"address": "PO. Kirol, Tal. Malvan Distt. Sindhudurg-416 616"
+},
+{
+"state": "Maharashtra",
+"district": "Nagpur",
+"pin": "440010",
+"address": "Post Box No. 2, Post Shankar Nagar, Distt. Nagpur-440 010"
+},
+{
+"state": "Maharashtra",
+"district": "Nashik",
+"pin": "422222",
+"address": "Dnyanagangotri, Near Gangapur Dam, Distt. Nashik-422 222"
+},
+{
+"state": "Maharashtra",
+"district": "Parbhani",
+"pin": "431401",
+"address": "P.B.No. 33, Jitur Road, Distt. Parbhani-431401"
+},
+{
+"state": "Maharashtra",
+"district": "Kolhapur",
+"pin": "416112",
+"address": "PO. Talasade, Tal.Hathkangale Distt. Kolhapur-416 112"
+},
+{
+"state": "Maharashtra",
+"district": "Buldana",
+"pin": "443402",
+"address": "PO. Jalgaon, Jamod, Distt. Buldana-443402"
+},
+{
+"state": "Maharashtra",
+"district": "Nanded",
+"pin": "431602",
+"address": "Pokharni Phata Purana Road, PO. Limbgaon, Distt. Nanded-431602"
+},
+{
+"state": "Maharashtra",
+"district": "Solapur",
+"pin": "413001",
+"address": "At: Khed, PO. Kegaon, Barshi Road, Distt. Solapur-413001"
+},
+{
+"state": "Maharashtra",
+"district": "Washim",
+"pin": "444506",
+"address": "PO. Risod, Loni Road Distt. Washim-444 506"
+},
+{
+"state": "Maharashtra",
+"district": "Beed",
+"pin": "431517",
+"address": "Post Box No:28, PO. Ambajogai Distt. Beed-431 517"
+},
+{
+"state": "Maharashtra",
+"district": "Satara",
+"pin": "415110",
+"address": "PO. Kalwade, Tal. Karad, Distt. Satara-415110"
+},
+{
+"state": "Maharashtra",
+"district": "Pune",
+"pin": "413115",
+"address": "Sharda Nagar, Malegaon Colony, PO. Baramati, Distt. Pune-413115"
+},
+{
+"state": "Maharashtra",
+"district": "Ahmednagar",
+"pin": "413737",
+"address": "PO Babhleshwar, Tal. Rahata, Distt. Ahmednagar-413 737"
+},
+{
+"state": "Maharashtra",
+"district": "Sangli",
+"pin": "416306",
+"address": "PO. Kanchanpur, Tal. Miraj Distt. Sangli-416 306"
+},
+{
+"state": "Maharashtra",
+"district": "Jalna",
+"pin": "431203",
+"address": "Kharpudi Post Box No: 45, Distt. Jalna-431 203"
+},
+{
+"state": "Maharashtra",
+"district": "Jalgaon",
+"pin": "425508",
+"address": "PO. Pal, Tal. Raver Distt. Jalgaon-425 508"
+},
+{
+"state": "Maharashtra",
+"district": "Aurangabad",
+"pin": "431005",
+"address": "Paithan Road, Distt. Aurangabad-431 005"
+},
+{
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"pin": "415629",
+"address": "PO.Shirgaon, Distt. Ratnagiri-415 629"
+},
+{
+"state": "Maharashtra",
+"district": "Dhule",
+"pin": "424004",
+"address": "Parola Road, Distt. Dhule-424004"
+},
+{
+"state": "Maharashtra",
+"district": "Wardha",
+"pin": "422001",
+"address": "PO. Selsura, Distt. Wardha-422 001"
+},
+{
+"state": "Maharashtra",
+"district": "Thane",
+"pin": "401703",
+"address": "PO. Kosbad Hill, Distt. Thane-401703"
+},
+{
+"state": "Maharashtra",
+"district": "Nashik",
+"pin": "",
+"address": "Vadel, Taluka Malegaon Distt. Nashik"
+},
+{
+"state": "Maharashtra",
+"district": "Solapur",
+"pin": "",
+"address": "Agricultural Research Station, Mohol, Distt. Solapur"
+},
+{
+"state": "Maharashtra",
+"district": "Aurangabad",
+"pin": "",
+"address": "Village Gandheli, Tq. & Distt. Aurangabad"
+},
+{
+"state": "Maharashtra",
+"district": "Nanded",
+"pin": "",
+"address": "Village Sagroli, Taluka Biloli Distt. Nanded"
+},
+{
+"state": "Maharashtra",
+"district": "Ahmednagar",
+"pin": "",
+"address": "Dahigaon Village, Shevgaon Taluka, Distt. Ahmednagar"
+},
+{
+"state": "Maharashtra",
+"district": "Yavatmal",
+"pin": "",
+"address": "Vill. Sangvi (Railway) Tq. Darwha, Distt. Yavatmal"
+},
+{
+"state": "Maharashtra",
+"district": "Jalna",
+"pin": "",
+"address": "Village Badnapur, Tq. Badnapur, Distt. Jalna"
+},
+{
+"state": "Maharashtra",
+"district": "Kolhapur",
+"pin": "",
+"address": "Distt. Kolhapur"
+},
+{
+"state": "Maharashtra",
+"district": "Sangli",
+"pin": "",
+"address": "Village Tadsar, Tq. Kadegaon, Distt. Sangli"
+},
+{
+"state": "Maharashtra",
+"district": "Nagpur",
+"pin": "",
+"address": "Village Dudhbardi, Tq. Kalmeshwar, Distt. Nagpur"
+},
+{
+"state": "Gujarat",
+"district": "Bhavnagar",
+"pin": "",
+"address": "Village Sansora, Distt. Bhavnagar"
+},
+{
+"state": "Gujarat",
+"district": "Junagadh",
+"pin": "",
+"address": "Kodinar Taluka, Distt. Junagadh"
+},
+{
+"state": "Gujarat",
+"district": "Navsari",
+"pin": "396450",
+"address": "Navsari NAU Campus, Distt. Navsari-396 450"
+},
+{
+"state": "Gujarat",
+"district": "Narmada",
+"pin": "",
+"address": "Seed Multiplication Farm, Dediyapada, Distt. Narmada"
+},
+{
+"state": "Gujarat",
+"district": "Surendranagar",
+"pin": "363520",
+"address": "Nanakanthasar, Ta.-Chotila, Distt. Surendranagar-363520"
+},
+{
+"state": "Gujarat",
+"district": "Kheda",
+"pin": "378210",
+"address": "Dethali, Distt. Kheda-378210"
+},
+{
+"state": "Gujarat",
+"district": "Panchmahal",
+"pin": "389340",
+"address": "CIAH Vejalpur (Godhra) Distt. Panchmahal-389340"
+},
+{
+"state": "Gujarat",
+"district": "Mehsana",
+"pin": "382711",
+"address": "Kherva, Distt. Mehsana-382711"
+},
+{
+"state": "Gujarat",
+"district": "Sabarkantha",
+"pin": "383255",
+"address": "Khedbrahma, Distt. Sabarkantha-383255"
+},
+{
+"state": "Gujarat",
+"district": "Ahmedabad",
+"pin": "382230",
+"address": "Arnej, Ta-Dholka, Distt. Ahmedabad-382 230"
+},
+{
+"state": "Gujarat",
+"district": "Tapi",
+"pin": "394650",
+"address": "Regional Rice Research Station, Vyara, Distt. Tapi-394650"
+},
+{
+"state": "Gujarat",
+"district": "Amreli",
+"pin": "365601",
+"address": "Agril. Research Farm, Keria Road, Distt. Amreli-365601"
+},
+{
+"state": "Gujarat",
+"district": "Rajkot",
+"pin": "",
+"address": "Main Dry Farming Research Station, Targhadia, Distt. Rajkot"
+},
+{
+"state": "Gujarat",
+"district": "Jamnagar",
+"pin": "361006",
+"address": "Air Force Road, Distt. Jamnagar-361006"
+},
+{
+"state": "Gujarat",
+"district": "Porbandar",
+"pin": "360579",
+"address": "Khapat, Distt. Porbandar-360579"
+},
+{
+"state": "Gujarat",
+"district": "Bharuch",
+"pin": "393130",
+"address": "Po-Chaswad, Ta.Valiya, Distt. Bharuch-393130"
+},
+{
+"state": "Gujarat",
+"district": "Vadodara",
+"pin": "391125",
+"address": "Gola Gamdi, PO-Bahadarpur, Distt. Vadodara-391125"
+},
+{
+"state": "Gujarat",
+"district": "Valsad",
+"pin": "396191",
+"address": "Ta. Kaparada, Distt. Valsad-396191"
+},
+{
+"state": "Gujarat",
+"district": "Patan",
+"pin": "384130",
+"address": "Samoda, Ganwada Tal. Sidhpur, Distt. Patan-384130"
+},
+{
+"state": "Gujarat",
+"district": "Kutch",
+"pin": "370421",
+"address": "Ta. Mundra, PO. Sadau, Distt. Kutch-370 421"
+},
+{
+"state": "Gujarat",
+"district": "Anand",
+"pin": "387240",
+"address": "Anand Devataj Sojitra Distt. Anand-387240"
+},
+{
+"state": "Gujarat",
+"district": "Gandhinagar",
+"pin": "382620",
+"address": "Randheja, Distt. Gandhinagar-382620"
+},
+{
+"state": "Gujarat",
+"district": "Banaskantha",
+"pin": "385535",
+"address": "Deesa, Distt. Banaskantha-385535"
+},
+{
+"state": "Gujarat",
+"district": "Dahod",
+"pin": "389380",
+"address": "Devgarh Baria, Distt. Dahod-389380"
+},
+{
+"state": "Gujarat",
+"district": "Kutch",
+"pin": "",
+"address": "RRS Kukma, Bhuj Distt. Kutch"
+},
+{
+"state": "Gujarat",
+"district": "Surat",
+"pin": "",
+"address": "Cotton Research Station, Athwaline Distt. Surat"
+},
+{
+"state": "Gujarat",
+"district": "Rajkot",
+"pin": "",
+"address": "TDS Farm, Pipalia, Ta. Dhoraji, Distt. Rajkot"
+},
+{
+"state": "Gujarat",
+"district": "Banaskantha",
+"pin": "",
+"address": "Distt. Banaskantha"
+},
+{
+"state": "Gujarat",
+"district": "Morbi",
+"pin": "",
+"address": "Distt. Morbi"
+},
+{
+"state": "Goa",
+"district": "South Goa",
+"pin": "",
+"address": "Panaji, Distt. South Goa"
+},
+{
+"state": "Goa",
+"district": "North Goa",
+"pin": "403402",
+"address": "ICAR Research Complex for Goa, Ela, Old Goa Taluka Tiswadi, Distt. North Goa-403 402"
+},
+{
+"state": "Chhattisgarh",
+"district": "Jashpur",
+"pin": "",
+"address": "At Dumerbahar (Pathalgaon), Distt. Jashpur"
+},
+{
+"state": "Chhattisgarh",
+"district": "Kanker",
+"pin": "",
+"address": "Vill. Singarbhata, Distt. Kanker"
+},
+{
+"state": "Chhattisgarh",
+"district": "Rajnandgaon",
+"pin": "",
+"address": "Government Farm at Surgi, Distt. Rajnandgaon"
+},
+{
+"state": "Chhattisgarh",
+"district": "Korba",
+"pin": "",
+"address": "Distt. Korba"
+},
+{
+"state": "Chhattisgarh",
+"district": "Dantewada",
+"pin": "",
+"address": "Kendriya Vidyalaya, Distt. Dantewada"
+},
+{
+"state": "Chhattisgarh",
+"district": "Balodabazar",
+"pin": "493118",
+"address": "Bhapradih Irrigation Colony Balodabazar Road, Distt. Balodabazar-493 118"
+},
+{
+"state": "Chhattisgarh",
+"district": "Janjgir-Champa",
+"pin": "495668",
+"address": "Near district Panchayat, Janjgir, Distt. Janjgir-Champa-495668"
+},
+{
+"state": "Chhattisgarh",
+"district": "Raigarh",
+"pin": "496001",
+"address": "Distt. Raigarh-496001"
+},
+{
+"state": "Chhattisgarh",
+"district": "Dhamtari",
+"pin": "493773",
+"address": "Polytechnic Campus, Rudri, Distt. Dhamtari-493773"
+},
+{
+"state": "Chhattisgarh",
+"district": "Mahasamund",
+"pin": "",
+"address": "Trimurty Colony, Distt. Mahasamund"
+},
+{
+"state": "Chhattisgarh",
+"district": "Surguja",
+"pin": "",
+"address": "P.Box No.03, Ajirma Farm, Ambikapur Distt. Surguja"
+},
+{
+"state": "Chhattisgarh",
+"district": "Durg",
+"pin": "491001",
+"address": "P.Box. No. 6, Anjora, Distt. Durg-491001"
+},
+{
+"state": "Chhattisgarh",
+"district": "Bastar",
+"pin": "494005",
+"address": "Kumharwand Farm, Jagdalpur, Distt. Bastar-494 005"
+},
+{
+"state": "Chhattisgarh",
+"district": "Bilaspur",
+"pin": "",
+"address": "Sarkanda Farm, Distt. Bilaspur"
+},
+{
+"state": "Chhattisgarh",
+"district": "Surguja",
+"pin": "",
+"address": "Village Jaber, Balrampur Tehsil, Distt. Surguja"
+},
+{
+"state": "Chhattisgarh",
+"district": "Narayanpur",
+"pin": "",
+"address": "Govt. Agricultural Farm, Kerlapal, Distt. Narayanpur"
+},
+{
+"state": "Chhattisgarh",
+"district": "Gariyaband",
+"pin": "",
+"address": "Village Kokdi, Gariyaband Block, Distt. Gariyaband"
+},
+{
+"state": "Chhattisgarh",
+"district": "Bijapur",
+"pin": "",
+"address": "Vill. Panarapura, Distt. Bijapur"
+},
+{
+"state": "Chhattisgarh",
+"district": "Raipur",
+"pin": "",
+"address": "Distt. Raipur"
+},
+{
+"state": "Chhattisgarh",
+"district": "Surguja",
+"pin": "",
+"address": "Distt. Surguja"
+},
+{
+"state": "Chhattisgarh",
+"district": "Bemetara",
+"pin": "",
+"address": "Village Jhal, Distt. Bemetara"
+},
+{
+"state": "Chhattisgarh",
+"district": "Mungeli",
+"pin": "",
+"address": "Village Gidhpuri & Chatarkhar, Distt. Mungeli"
+},
+{
+"state": "Chhattisgarh",
+"district": "Surguja",
+"pin": "",
+"address": "Tropical Fruit Research Station, Keshra, Mainpat, Distt. Surguja"
+},
+{
+"state": "Chhattisgarh",
+"district": "Balod",
+"pin": "",
+"address": "Village Araud, Distt. Balod"
+},
+{
+"state": "Chhattisgarh",
+"district": "Sukma",
+"pin": "",
+"address": "Village Murtonda, Distt. Sukma"
+},
+{
+"state": "Chhattisgarh",
+"district": "Kondagaon",
+"pin": "",
+"address": "Village Purvi Borgaon, Distt. Kondagaon"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Datia",
+"pin": "",
+"address": "Village Hamirpur, Distt. Datia"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Ashoknagar",
+"pin": "",
+"address": "Village Aawari, Distt. Ashoknagar"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Burhanpur",
+"pin": "",
+"address": "Village Shankarpura Khurd, Distt. Burhanpur"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Mandla",
+"pin": "",
+"address": "Near Subha Motor, Katla, Distt. Mandla"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Badwani",
+"pin": "",
+"address": "Bataggakhurd, Distt. Badwani"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Umaria",
+"pin": "",
+"address": "Vill. Darbrohatrict, Distt. Umaria"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Sheopur",
+"pin": "",
+"address": "MP State Seeds and Farm Development Corporation, Vill-Baroda, Distt. Sheopur"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Dewas",
+"pin": "455111",
+"address": "Balgarh Farm, PO. Balgarh, Distt. Dewas-455111"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Katni",
+"pin": "",
+"address": "PO. Katangi Kala, Village Padaria, Distt. Katni"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Chhatarpur",
+"pin": "472001",
+"address": "Nowgaon, Pan Research Centre, Distt. Chhatarpur-472001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Shivpuri",
+"pin": "",
+"address": "Fatehpur, Distt. Shivpuri"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Hoshangabad",
+"pin": "461110",
+"address": "Powarkheda, Distt. Hoshangabad-461 110"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Morena",
+"pin": "476001",
+"address": "PO. Jaura Khurd, AB Road, Distt. Morena-476001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Sagar",
+"pin": "470002",
+"address": "Zonal Agriculture Research Station, Bamhori, PO. Rajaua, Distt. Sagar-470 002"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Khargone",
+"pin": "451001",
+"address": "Zonal Agricultural Research Station, Distt. Khargone-451 001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Shajapur",
+"pin": "465001",
+"address": "Girwar Farm, Distt. Shajapur-465001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Mandsaur",
+"pin": "458001",
+"address": "College of Horticulture, Distt. Mandsaur-458001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Jabalpur",
+"pin": "482004",
+"address": "Distt. Jabalpur-482 004"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Harda",
+"pin": "",
+"address": "Distt. Harda"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Damoh",
+"pin": "470661",
+"address": "Jaisawal Quarters, Civil Ward No.2, Distt. Damoh-470661"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Narsinghpur",
+"pin": "",
+"address": "Shashtri Bhawan, Station Gunj Area, Distt. Narsinghpur"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Raisen",
+"pin": "466551",
+"address": "Near Village Naktara, PO.Bankhedi, Raisen Sagar Road, Distt. Raisen-466551"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Dindori",
+"pin": "481880",
+"address": "Tribal Agricultural Research Station, Distt. Dindori-481 880"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Gwalior",
+"pin": "474002",
+"address": "College of Agriculture, Distt. Gwalior-474002"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Rewa",
+"pin": "486001",
+"address": "Kuthulia Farm, Distt. Rewa-486 001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Betul",
+"pin": "460004",
+"address": "Betul Bazar, Distt. Betul-460004"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Panna",
+"pin": "488001",
+"address": "Laxmipur, Distt. Panna-488001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Dhar",
+"pin": "454001",
+"address": "Post Box No.18, Distt. Dhar-454 001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Sehore",
+"pin": "462043",
+"address": "CRDE, Vill-Sewania Ichhwar, Distt. Sehore-462043"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Bhind",
+"pin": "477001",
+"address": "Etawa Road, Distt. Bhind-477001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Indore",
+"pin": "452020",
+"address": "Kasturbagram, Khandwa Road, Distt. Indore-452 020"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Khandwa",
+"pin": "450001",
+"address": "College of Agriculture, Jaswadi Road, Distt. Khandwa-450 001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Tikamgarh",
+"pin": "472001",
+"address": "Kundeshwar, Distt. Tikamgarh-472001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Seoni",
+"pin": "480661",
+"address": "Block Office Compound, Distt. Seoni-480 661"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Rajgarh",
+"pin": "465661",
+"address": "Kothi Bagh, Biaora, Distt. Rajgarh-465 661"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Guna",
+"pin": "473101",
+"address": "Raghogarh Naka Aron Distt. Guna-473 101"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Ratlam",
+"pin": "457339",
+"address": "Shiksha Samiti, Kalukheda, Distt. Ratlam-457339"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Sidhi",
+"pin": "486661",
+"address": "Karaundia Distt. Sidhi-486 661"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Shahdol",
+"pin": "484001",
+"address": "Technical School Campus, Rewa Road, Distt. Shahdol-484 001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Balaghat",
+"pin": "481115",
+"address": "Badgaon, PO. Pala Distt. Balaghat-481115"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Vidisha",
+"pin": "464228",
+"address": "Sri Malwa Mahila Vikas Samiti PO. Sirjon, Distt. Vidisha-464228"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Satna",
+"pin": "485331",
+"address": "Majhgaon, Distt. Satna-485 331"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Jhabua",
+"pin": "457661",
+"address": "JNKVV Farm, Rajgarh Naka, Distt. Jhabua-457661"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Chhindwara",
+"pin": "480001",
+"address": "Chandangaon, Distt. Chhindwara-480001"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Bhopal",
+"pin": "462038",
+"address": "Berasia Road, Distt. Bhopal-462 038"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Singrauli",
+"pin": "",
+"address": "Deora Tehsil, Distt. Singrauli"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Alirajpur",
+"pin": "",
+"address": "Vill.Borekhed, Distt. Alirajpur"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Agar Malwa",
+"pin": "",
+"address": "Vill.Jagpura, Distt. Agar Malwa"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Singrauli",
+"pin": "",
+"address": "Village Deora, Distt. Singrauli"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Dhar",
+"pin": "",
+"address": "Vill.Manawar-Semalda, Distt. Dhar"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Sagar",
+"pin": "",
+"address": "Village Bijora, Tehsil Devori, Distt. Sagar"
+},
+{
+"state": "Madhya Pradesh",
+"district": "Chhindwara",
+"pin": "",
+"address": "Village Bijora, Tehsil Devori, Distt. Chhindwara"
+},
+{
+"state": "Tamil Nadu",
+"district": "Ariyalur",
+"pin": "",
+"address": "Distt. Ariyalur"
+},
+{
+"state": "Tamil Nadu",
+"district": "Dharmapuri",
+"pin": "636809",
+"address": "State Seed Farm, Papparappatty, Pennagaram Tk Distt. Dharmapuri-636 809"
+},
+{
+"state": "Tamil Nadu",
+"district": "Virudhunagar",
+"pin": "626107",
+"address": "Regional Research Station, Kovilangulam, Aruppukottai Distt. Virudhunagar-626107"
+},
+{
+"state": "Tamil Nadu",
+"district": "Karur",
+"pin": "623313",
+"address": "Puluderi, Kulithalai, Distt. Karur-623313"
+},
+{
+"state": "Tamil Nadu",
+"district": "Perambalur",
+"pin": "621115",
+"address": "Valikandapuram, Distt. Perambalur-621 115"
+},
+{
+"state": "Tamil Nadu",
+"district": "Pudukottai",
+"pin": "622303",
+"address": "National Pulse Research Centre, Vamban Colony, Distt. Pudukottai-622303"
+},
+{
+"state": "Tamil Nadu",
+"district": "Ramanathapuram",
+"pin": "623503",
+"address": "Coastal Saline Research Centre, Distt. Ramanathapuram-623503"
+},
+{
+"state": "Tamil Nadu",
+"district": "Kanyakumari",
+"pin": "629161",
+"address": "Horticultural Research Station, Pechiparai, Distt. Kanyakumari-629161"
+},
+{
+"state": "Tamil Nadu",
+"district": "Madurai",
+"pin": "625104",
+"address": "Agricultural College & Research Institute, Distt. Madurai-625 104"
+},
+{
+"state": "Tamil Nadu",
+"district": "Villupuram",
+"pin": "604001",
+"address": "Oilseeds Research Station, Tindivanam, Distt. Villupuram-604 001"
+},
+{
+"state": "Tamil Nadu",
+"district": "Vellore",
+"pin": "632104",
+"address": "Virinjipuram, Distt. Vellore-632 104"
+},
+{
+"state": "Tamil Nadu",
+"district": "Thiruvallur",
+"pin": "602025",
+"address": "Tirur, Distt. Thiruvallur-602 025"
+},
+{
+"state": "Tamil Nadu",
+"district": "Tiruvarur",
+"pin": "614404",
+"address": "Needamangalam Distt. Tiruvarur-614 404"
+},
+{
+"state": "Tamil Nadu",
+"district": "Nagapattinam",
+"pin": "611108",
+"address": "Sikkal, Distt. Nagapattinam-611 108"
+},
+{
+"state": "Tamil Nadu",
+"district": "Namakkal",
+"pin": "637001",
+"address": "Veterinary College & Research Institute, Distt. Namakkal-637 001"
+},
+{
+"state": "Tamil Nadu",
+"district": "Sivagangai",
+"pin": "630206",
+"address": "Kundrakudi, Distt. Sivagangai-630 206"
+},
+{
+"state": "Tamil Nadu",
+"district": "Thanjavur",
+"pin": "613402",
+"address": "Usilampatti, Manyeripatti, Distt. Thanjavur-613 402"
+},
+{
+"state": "Tamil Nadu",
+"district": "Tuticorin",
+"pin": "628102",
+"address": "Vegaikulam, Mudivithanedal Post, Distt. Tuticorin-628102"
+},
+{
+"state": "Tamil Nadu",
+"district": "Salem",
+"pin": "636203",
+"address": "Sandhiyur Mallur via, Distt. Salem-636 203"
+},
+{
+"state": "Tamil Nadu",
+"district": "Theni",
+"pin": "625520",
+"address": "Kamatchipuram, Distt. Theni-625 520"
+},
+{
+"state": "Tamil Nadu",
+"district": "Tirunelveli",
+"pin": "627852",
+"address": "Urmelalagian, Ayikudi PO. Tenkasi, Distt. Tirunelveli-627 852"
+},
+{
+"state": "Tamil Nadu",
+"district": "Krishnagiri",
+"pin": "635120",
+"address": "Mallinayanapalli PO. Elumichangiri-635120 Distt. Krishnagiri"
+},
+{
+"state": "Tamil Nadu",
+"district": "Tiruvannamalai",
+"pin": "604410",
+"address": "Kilnelli Village, Chithathur Post Cheyyar TK, Distt. Tiruvannamalai-604 410"
+},
+{
+"state": "Tamil Nadu",
+"district": "Erode",
+"pin": "638452",
+"address": "57, Bharathi Street, Gobichettipalayam, Distt. Erode-638 452"
+},
+{
+"state": "Tamil Nadu",
+"district": "Dindigul",
+"pin": "624302",
+"address": "Gandhigram, Distt. Dindigul-624 302"
+},
+{
+"state": "Tamil Nadu",
+"district": "Cuddalore",
+"pin": "606001",
+"address": "Vridhachalam, Distt. Cuddalore-606 001"
+},
+{
+"state": "Tamil Nadu",
+"district": "Kancheepuram",
+"pin": "603203",
+"address": "Kattankulathur Post Kattupakkam, Distt. Kancheepuram-603 203"
+},
+{
+"state": "Tamil Nadu",
+"district": "Nilgiris",
+"pin": "643101",
+"address": "UPASI KVK, Glenview, Coonoor, Distt. Nilgiris-643101"
+},
+{
+"state": "Tamil Nadu",
+"district": "Coimbatore",
+"pin": "641113",
+"address": "PO. Vivekanandapuram, Seeliyur, Karamadai Block, Distt. Coimbatore-641 113"
+},
+{
+"state": "Tamil Nadu",
+"district": "Tiruchirappalli",
+"pin": "639115",
+"address": "Sirugamani, Distt. Tiruchirappalli-639115"
+},
+{
+"state": "Tamil Nadu",
+"district": "Villupuram",
+"pin": "",
+"address": "Kural, Chinnasalem, Distt. Villupuram"
+},
+{
+"state": "Tamil Nadu",
+"district": "Tiruppur",
+"pin": "",
+"address": "State Seed Farm Pongalur, Palladam Taluk, Distt. Tiruppur"
+},
+{
+"state": "Tamil Nadu",
+"district": "Nilgiris",
+"pin": "",
+"address": "HRS Woodhouse farm, Ooty, Distt. Nilgiris"
+},
+{
+"state": "Puducherry",
+"district": "Puducherry",
+"pin": "605009",
+"address": "Kurambapet, Distt. Puducherry-605 009"
+},
+{
+"state": "Puducherry",
+"district": "Karaikal",
+"pin": "609607",
+"address": "Madur, Distt. Karaikal-609 607"
+},
+{
+"state": "Puducherry",
+"district": "Yanam",
+"pin": "",
+"address": "Village Mettacur, Distt. Yanam"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Anantapur",
+"pin": "515001",
+"address": "DCMS Building, Kamalanagar, Distt. Anantapur-515001"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Anantapur",
+"pin": "515761",
+"address": "ANGRAU, Jainagar Colony Kalyandurg, Distt. Anantapur-515761"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Chittoor",
+"pin": "517520",
+"address": "Karakambadi post, Renigunta mandal, Distt. Chittoor-517 520"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Chittoor",
+"pin": "517234",
+"address": "Kalikiri, Distt. Chittoor-517234"
+},
+{
+"state": "Andhra Pradesh",
+"district": "East Godavari",
+"pin": "533297",
+"address": "Central Tobacco Research Institute, Kalavacharla, Rajanagaram Mandal, Distt. East Godavari-533 297"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Anantapur",
+"pin": "",
+"address": "Garudapuram Village, Kalyandurg Mandal, Distt. Anantapur"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Guntur",
+"pin": "522309",
+"address": "Vinayashram, Cherukupalli Mandal, Distt. Guntur-522 309"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Guntur",
+"pin": "522034",
+"address": "Lam, Distt. Guntur-522034"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Kadapa",
+"pin": "516003",
+"address": "Utukur, Distt. Kadapa-516003"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Krishna",
+"pin": "521133",
+"address": "Agricultural Research Station, Ghantasala-521 133, Distt. Krishna"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Kurnool",
+"pin": "518360",
+"address": "Upstairs Andhra Bank, Yemmiganur-518360, Distt. Kurnool"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Nellore",
+"pin": "524004",
+"address": "Mini By Pass Road, Distt. Nellore-524004"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Prakasam",
+"pin": "523247",
+"address": "Agril. Research Station PO: Darsi, Distt. Prakasam-523247"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Prakasam",
+"pin": "523105",
+"address": "CTRI Premises, Kandukur-523 105, Distt. Prakasam"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Srikakulam",
+"pin": "532185",
+"address": "Amadalavalasa, Distt. Srikakulam-532 185"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Visakhapatnam",
+"pin": "531061",
+"address": "BCT KVK, Haripuram, Rambilli Mandal, Distt. Visakhapatnam-531061"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Vizianagaram",
+"pin": "535523",
+"address": "PO: Rastakuntubai, Distt. Vizianagaram-535523"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Chittoor",
+"pin": "517501",
+"address": "PO. Karakambadi Vanasthali, Tirupathi, Distt. Chittoor-517501"
+},
+{
+"state": "Andhra Pradesh",
+"district": "West Godavari",
+"pin": "534101",
+"address": "Dr.Y.S.R.Horticultural University, Venkataramannagudem, Distt. West Godavari-534 101"
+},
+{
+"state": "Andhra Pradesh",
+"district": "West Godavari",
+"pin": "534199",
+"address": "Undi-534 199, Distt. West Godavari"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Nellore",
+"pin": "",
+"address": "Distt. Nellore"
+},
+{
+"state": "Andhra Pradesh",
+"district": "Kadapa",
+"pin": "",
+"address": "Vonipenta village, Mydukur Mandal, Distt. Kadapa"
+},
+{
+"state": "Telangana",
+"district": "Adilabad",
+"pin": "504001",
+"address": "Ramnagar, Distt. Adilabad-504001"
+},
+{
+"state": "Telangana",
+"district": "Karimnagar",
+"pin": "505122",
+"address": "Jaya Prakashnagar, Jammikunta, Distt. Karimnagar-505122"
+},
+{
+"state": "Telangana",
+"district": "Karimnagar",
+"pin": "505212",
+"address": "Ramagirikhilla, Ratnapur Kamanpur, Distt. Karimnagar-505212"
+},
+{
+"state": "Telangana",
+"district": "Khammam",
+"pin": "507165",
+"address": "Wyra, Distt. Khammam-507 165"
+},
+{
+"state": "Telangana",
+"district": "Mahabubnagar",
+"pin": "509110",
+"address": "Youth For Action, Madanapuram Kothakota Mandal, Distt. Mahabubnagar-509110"
+},
+{
+"state": "Telangana",
+"district": "Medak",
+"pin": "502220",
+"address": "DDS KVK, PO.Box No.214, Didigi Village, Zaheerabad, Distt. Medak-502220"
+},
+{
+"state": "Telangana",
+"district": "Nalgonda",
+"pin": "508201",
+"address": "Gaddipally Village Garedepally Mandal, Distt. Nalgonda-508 201"
+},
+{
+"state": "Telangana",
+"district": "Nalgonda",
+"pin": "508207",
+"address": "Kampasagar, Babusaipet Post-508 207, Distt. Nalgonda"
+},
+{
+"state": "Telangana",
+"district": "Nizamabad",
+"pin": "503188",
+"address": "Rudrur, Distt. Nizamabad-503188"
+},
+{
+"state": "Telangana",
+"district": "Rangareddy",
+"pin": "501505",
+"address": "Hayathnagar Research Farm, Distt. Rangareddy-501 505"
+},
+{
+"state": "Telangana",
+"district": "Warangal",
+"pin": "",
+"address": "Malyal, Mahabubabad, Distt. Warangal"
+},
+{
+"state": "Telangana",
+"district": "Warangal",
+"pin": "506166",
+"address": "LRS, Mamnoor, Distt. Warangal-506166"
+},
+{
+"state": "Telangana",
+"district": "Medak",
+"pin": "",
+"address": "Village Tuniki, Kowdipally Mandal, Distt. Medak"
+},
+{
+"state": "Karnataka",
+"district": "Ramanagara",
+"pin": "560065",
+"address": "Chandurayanghalli, Distt. Ramanagara-560065"
+},
+{
+"state": "Karnataka",
+"district": "Tumkur",
+"pin": "",
+"address": "Distt. Tumkur"
+},
+{
+"state": "Karnataka",
+"district": "Bangalore Rural",
+"pin": "561205",
+"address": "Hadonahalli Village, Doddaballapur Taluk, Distt. Bangalore Rural-561 205"
+},
+{
+"state": "Karnataka",
+"district": "Bagalkot",
+"pin": "587101",
+"address": "Agricultural Research Station, Distt. Bagalkot-587101"
+},
+{
+"state": "Karnataka",
+"district": "Dharwad",
+"pin": "580005",
+"address": "Saidapur Farm, Distt. Dharwad-580 005"
+},
+{
+"state": "Karnataka",
+"district": "Koppal",
+"pin": "583227",
+"address": "ARS Campus, Kanakagiri Road Gangavati, Distt. Koppal-583 227"
+},
+{
+"state": "Karnataka",
+"district": "Gulbarga",
+"pin": "585101",
+"address": "Agricultural Research Station, Aland Road, Distt. Gulbarga-585101"
+},
+{
+"state": "Karnataka",
+"district": "Bijapur",
+"pin": "586101",
+"address": "Regional Agricultural Research Station, PO. & Distt. Bijapur-586101"
+},
+{
+"state": "Karnataka",
+"district": "Uttara Kannada",
+"pin": "581401",
+"address": "Banvasi Road, Sirsi, Distt. Uttara Kannada-581401"
+},
+{
+"state": "Karnataka",
+"district": "Mandya",
+"pin": "571405",
+"address": "VC Farm, Distt. Mandya-571 405"
+},
+{
+"state": "Karnataka",
+"district": "Shimoga",
+"pin": "577204",
+"address": "Zonal Agricultural Research Station, Navile, Distt. Shimoga-577204"
+},
+{
+"state": "Karnataka",
+"district": "Tumkur",
+"pin": "572202",
+"address": "Zonal Agricultural Research Station, Konehally, Tiptur-572202, Distt. Tumkur"
+},
+{
+"state": "Karnataka",
+"district": "Udupi",
+"pin": "576213",
+"address": "Zonal Agricultural Research Station, Brahmavar, Distt. Udupi-576213"
+},
+{
+"state": "Karnataka",
+"district": "Chitradurga",
+"pin": "572143",
+"address": "Babbur Farm, Hiriyur, Distt. Chitradurga-572143"
+},
+{
+"state": "Karnataka",
+"district": "Dakshina Kannada",
+"pin": "575002",
+"address": "Agricultural Research Station, Kankanady Mangalore, Distt. Dakshina Kannada-575 002"
+},
+{
+"state": "Karnataka",
+"district": "Chamarajanagar",
+"pin": "571313",
+"address": "Seed Farm, Hardanahally, Distt. Chamarajanagar-571313"
+},
+{
+"state": "Karnataka",
+"district": "Davanagere",
+"pin": "577004",
+"address": "Anubhava Mantap, P.B.No.303 Distt. Davanagere-577 004"
+},
+{
+"state": "Karnataka",
+"district": "Raichur",
+"pin": "584101",
+"address": "P.B.No. 24, Distt. Raichur-584 101"
+},
+{
+"state": "Karnataka",
+"district": "Bellary",
+"pin": "583138",
+"address": "Hagari, Distt. Bellary-583 138"
+},
+{
+"state": "Karnataka",
+"district": "Mysore",
+"pin": "571129",
+"address": "Suttur, Nanjangud Taluk, Distt. Mysore-571 129"
+},
+{
+"state": "Karnataka",
+"district": "Hassan",
+"pin": "573217",
+"address": "Kandail, Distt. Hassan-573 217"
+},
+{
+"state": "Karnataka",
+"district": "Bidar",
+"pin": "585401",
+"address": "Post Box No.58, Distt. Bidar-585 401"
+},
+{
+"state": "Karnataka",
+"district": "Chikmagalur",
+"pin": "577132",
+"address": "Agricultural Research Station, Mudigere, Distt. Chikmagalur-577132"
+},
+{
+"state": "Karnataka",
+"district": "Gadag",
+"pin": "582205",
+"address": "Hulkoti, Distt. Gadag-582 205"
+},
+{
+"state": "Karnataka",
+"district": "Haveri",
+"pin": "581135",
+"address": "Hanumanmatti, Ranebennur, Distt. Haveri-581 135"
+},
+{
+"state": "Karnataka",
+"district": "Kodagu",
+"pin": "571213",
+"address": "Gonikoppal, Distt. Kodagu-571213"
+},
+{
+"state": "Karnataka",
+"district": "Belgaum",
+"pin": "",
+"address": "Mattikipp Village, Bailhongal Taluk, Distt. Belgaum"
+},
+{
+"state": "Karnataka",
+"district": "Gulbarga",
+"pin": "",
+"address": "Village Raddewadgi, Taluk-Jewargi, Distt. Gulbarga"
+},
+{
+"state": "Karnataka",
+"district": "Kolar",
+"pin": "",
+"address": "Tamka Farm, Distt. Kolar"
+},
+{
+"state": "Karnataka",
+"district": "Bijapur",
+"pin": "",
+"address": "Distt. Bijapur"
+},
+{
+"state": "Karnataka",
+"district": "Yadgir",
+"pin": "",
+"address": "Distt. Yadgir"
+},
+{
+"state": "Kerala",
+"district": "Kottayam",
+"pin": "686566",
+"address": "Regional Agricultural Research Station, Kumarakom, Distt. Kottayam-686566"
+},
+{
+"state": "Kerala",
+"district": "Kannur",
+"pin": "670142",
+"address": "Panniyur, PO. Kanhirangad, Taliparamba Distt. Kannur-670142"
+},
+{
+"state": "Kerala",
+"district": "Malappuram",
+"pin": "679573",
+"address": "Kelappaji College of Agriculture Engineering & Technology, Tavanur, Distt. Malappuram-679 573"
+},
+{
+"state": "Kerala",
+"district": "Thrissur",
+"pin": "680656",
+"address": "Vellanikkara Distt. Thrissur-680 656"
+},
+{
+"state": "Kerala",
+"district": "Alappuzha",
+"pin": "690533",
+"address": "CPCRI Regional Station, PO. Krishnapuram, Kayamkulam, Distt. Alappuzha-690 533"
+},
+{
+"state": "Kerala",
+"district": "Kollam",
+"pin": "691550",
+"address": "Sadanandapuram, Distt. Kollam-691550"
+},
+{
+"state": "Kerala",
+"district": "Idukki",
+"pin": "685619",
+"address": "Santhanpara, Distt. Idukki-685 619"
+},
+{
+"state": "Kerala",
+"district": "Pathanamthitta",
+"pin": "689545",
+"address": "Kolabhagon, Thadiyoor, Distt. Pathanamthitta-689 545"
+},
+{
+"state": "Kerala",
+"district": "Kasaragod",
+"pin": "671124",
+"address": "PO. Kudlu, Distt. Kasaragod-671124"
+},
+{
+"state": "Kerala",
+"district": "Kozhikode",
+"pin": "673528",
+"address": "Peruvannamuzhi, Distt. Kozhikode-673 528"
+},
+{
+"state": "Kerala",
+"district": "Wayanad",
+"pin": "673593",
+"address": "Ambalavayal, Distt. Wayanad-673593"
+},
+{
+"state": "Kerala",
+"district": "Palakkad",
+"pin": "679306",
+"address": "Pattambi, Distt. Palakkad-679 306"
+},
+{
+"state": "Kerala",
+"district": "Thiruvananthapuram",
+"pin": "695543",
+"address": "Mitraniketan, Vellanad, Distt. Thiruvananthapuram-695 543"
+},
+{
+"state": "Kerala",
+"district": "Ernakulam",
+"pin": "682505",
+"address": "Narakkal, Distt. Ernakulam-682505"
+},
+{
+"state": "Lakshadweep",
+"district": "Lakshadweep",
+"pin": "682558",
+"address": "PO. Kiltan Island, Distt. Lakshadweep-682 558"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Lahaul And Spiti",
+"pin": "175142",
+"address": "RRS, Kukumseri, Distt. Lahaul and Spiti-175 142"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Bilaspur",
+"pin": "174029",
+"address": "Research Sub Station, Berthin, Distt. Bilaspur-174 029"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Solan",
+"pin": "173215",
+"address": "PO. & Teh. Kandaghat, Distt. Solan-173215"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"pin": "176001",
+"address": "Doonga Bazar, Kangra, Distt. Kangra-176 001"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"pin": "172107",
+"address": "Reckong Peo, Distt. Kinnaur-172 107"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"pin": "171207",
+"address": "Near Petrol Pump, Rohru, Distt. Shimla-171 207"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Una",
+"pin": "174303",
+"address": "Rampur, Distt. Una-174 303"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Mandi",
+"pin": "174402",
+"address": "Sundernagar, Distt. Mandi-174 402"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"pin": "176310",
+"address": "VPO. Saru, Distt. Chamba-176 310"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Hamirpur",
+"pin": "177044",
+"address": "Bara, Distt. Hamirpur-177 044"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"pin": "175125",
+"address": "Bajaura, Distt. Kullu-175 125"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Sirmaur",
+"pin": "173001",
+"address": "Regional Research Station, Dhaulakuan, Distt. Sirmaur-173 001"
+},
+{
+"state": "Himachal Pradesh",
+"district": "Lahaul And Spiti",
+"pin": "",
+"address": "Village Tabo, Distt. Lahaul and Spiti"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Udhampur",
+"pin": "",
+"address": "Vill. Tanda Dera Baba Bahadur Singh, Teh. Reasi, Distt. Udhampur"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Bandipora",
+"pin": "193502",
+"address": "Putshee, Distt. Bandipora-193 502"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Kupwara",
+"pin": "193222",
+"address": "Gushee, Distt. Kupwara-193 222"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Kulgam",
+"pin": "",
+"address": "Pombay, Distt. Kulgam"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Rajouri",
+"pin": "185131",
+"address": "Regional Research Station, VPO. Tandwal, Distt. Rajouri-185 131"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Doda",
+"pin": "182221",
+"address": "Gwari, Bhaderwah, Distt. Doda-182 221"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Ganderbal",
+"pin": "190001",
+"address": "Shuhama, P.Box No.1277, GPO, Distt. Ganderbal-190 001"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Srinagar",
+"pin": "191111",
+"address": "Old Airport, P.Box No.91, GPO Srinagar Distt. Srinagar-191 111"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Kathua",
+"pin": "184104",
+"address": "Kalibari, Distt. Kathua-184104"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Jammu",
+"pin": "181102",
+"address": "R.S. Pura, Distt. Jammu-181102"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Pulwama",
+"pin": "190001",
+"address": "Malangpura, PB. No. 1228, GPO Srinagar Distt. Pulwama-190 001"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Shopian",
+"pin": "",
+"address": "Vill. Balpora, Distt. Shopian"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Anantnag",
+"pin": "",
+"address": "Vill. Kreri & Nowpora, Tehsil Dooru, Distt. Anantnag"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Budgam",
+"pin": "",
+"address": "Vill. Hamchipora, Distt. Budgam"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Baramulla",
+"pin": "",
+"address": "Vill. Hardubani, Lalpura, Tangmarg Tehsil, Distt. Baramulla"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Samba",
+"pin": "",
+"address": "Pulse Research Sub-station, Arazi, Distt. Samba"
+},
+{
+"state": "Jammu and Kashmir",
+"district": "Bandipora",
+"pin": "",
+"address": "Dawar, Gurez Tehsil, Distt. Bandipora"
+},
+{
+"state": "Ladakh",
+"district": "Leh",
+"pin": "",
+"address": "SKUAST (K), P.Box No.146, Choglam Road, Housing Colony, Distt. Leh"
+},
+{
+"state": "Ladakh",
+"district": "Kargil",
+"pin": "",
+"address": "SKUAST (K), Distt. Kargil"
+},
+{
+"state": "Ladakh",
+"district": "Leh",
+"pin": "",
+"address": "Nyoma (Changthang), Distt. Leh"
+},
+{
+"state": "Ladakh",
+"district": "Kargil",
+"pin": "",
+"address": "Village Padam, Tehsil Zanskar, Distt. Kargil"
+},
+{
+"state": "Punjab",
+"district": "Jalandhar",
+"pin": "144039",
+"address": "Opp. DIPS School Nakodar Road, Noor Mahal, Distt. Jalandhar-144039"
+},
+{
+"state": "Punjab",
+"district": "Moga",
+"pin": "142001",
+"address": "VPO. Budh Singh Wala, Distt. Moga-142 001"
+},
+{
+"state": "Punjab",
+"district": "Roopnagar",
+"pin": "140001",
+"address": "PAU RRS, Haveli Kalan, Distt. Roopnagar-140001"
+},
+{
+"state": "Punjab",
+"district": "Ludhiana",
+"pin": "141114",
+"address": "Samrala, Distt. Ludhiana-141 114"
+},
+{
+"state": "Punjab",
+"district": "Amritsar",
+"pin": "143001",
+"address": "Usman, Distt. Amritsar-143 001"
+},
+{
+"state": "Punjab",
+"district": "Muktsar",
+"pin": "152026",
+"address": "Goneana, Distt. Muktsar-152 026"
+},
+{
+"state": "Punjab",
+"district": "Fatehgarh Sahib",
+"pin": "",
+"address": "Shamsher Nagar, Sirhind, Distt. Fatehgarh Sahib"
+},
+{
+"state": "Punjab",
+"district": "Faridkot",
+"pin": "151203",
+"address": "PAU Regional Research Station, Distt. Faridkot-151 203"
+},
+{
+"state": "Punjab",
+"district": "Sangrur",
+"pin": "148001",
+"address": "Kheri, Distt. Sangrur-148 001"
+},
+{
+"state": "Punjab",
+"district": "Nawanshahr",
+"pin": "144516",
+"address": "VPO Langroya, Distt. Nawanshahr-144 516"
+},
+{
+"state": "Punjab",
+"district": "Bathinda",
+"pin": "151001",
+"address": "Dabwali Road, Near Kheti Bhawan, Distt. Bathinda-151 001"
+},
+{
+"state": "Punjab",
+"district": "Patiala",
+"pin": "147001",
+"address": "Post Box No.22, Distt. Patiala-147 001"
+},
+{
+"state": "Punjab",
+"district": "Ferozepur",
+"pin": "152001",
+"address": "Mallewal Road, Distt. Ferozepur-152 001"
+},
+{
+"state": "Punjab",
+"district": "Hoshiarpur",
+"pin": "146105",
+"address": "Vill. Bahowal, PO. Mahilpur, Distt. Hoshiarpur-146 105"
+},
+{
+"state": "Punjab",
+"district": "Kapurthala",
+"pin": "144620",
+"address": "J.J. Farm, Sultanpur Road, PO. Sheikhupur, Distt. Kapurthala-144 620"
+},
+{
+"state": "Punjab",
+"district": "Gurdaspur",
+"pin": "143521",
+"address": "PAU Research Station, Distt. Gurdaspur-143 521"
+},
+{
+"state": "Punjab",
+"district": "Sahibzada Ajit Singh Nagar",
+"pin": "",
+"address": "Majra, Distt. Sahibzada Ajit Singh Nagar"
+},
+{
+"state": "Punjab",
+"district": "Tarn Taran",
+"pin": "",
+"address": "Panchayat Booh, Distt. Tarn Taran"
+},
+{
+"state": "Punjab",
+"district": "Barnala",
+"pin": "",
+"address": "Handitya, Distt. Barnala"
+},
+{
+"state": "Punjab",
+"district": "Fazilka",
+"pin": "",
+"address": "Distt. Fazilka"
+},
+{
+"state": "Uttarakhand",
+"district": "Bageshwar",
+"pin": "",
+"address": "Distt. Bageshwar"
+},
+{
+"state": "Uttarakhand",
+"district": "Nainital",
+"pin": "263135",
+"address": "Jeolikote, Distt. Nainital-263135"
+},
+{
+"state": "Uttarakhand",
+"district": "Chamoli",
+"pin": "246441",
+"address": "Gwaldam, Distt. Chamoli-246441"
+},
+{
+"state": "Uttarakhand",
+"district": "Haridwar",
+"pin": "249404",
+"address": "Dhanauri Distt. Haridwar-249404"
+},
+{
+"state": "Uttarakhand",
+"district": "Almora",
+"pin": "263651",
+"address": "Chaubatia, Ranikhet, Distt. Almora-263651"
+},
+{
+"state": "Uttarakhand",
+"district": "Pauri Garhwal",
+"pin": "246123",
+"address": "VCSGCH, Bharsar, Via Chipalghat Distt. Pauri Garhwal-246123"
+},
+{
+"state": "Uttarakhand",
+"district": "Rudraprayag",
+"pin": "246439",
+"address": "Jakhdhar, Via Guptakashi Distt. Rudraprayag-246439"
+},
+{
+"state": "Uttarakhand",
+"district": "Udham Singh Nagar",
+"pin": "244713",
+"address": "Sugarcane Research Centre, Bajpur Road, Kashipur, Distt. Udham Singh Nagar-244713"
+},
+{
+"state": "Uttarakhand",
+"district": "Pithoragarh",
+"pin": "262501",
+"address": "PO. Gaina Ancholi, Distt. Pithoragarh-262501"
+},
+{
+"state": "Uttarakhand",
+"district": "Dehradun",
+"pin": "248001",
+"address": "Dhakrani, PO. Herbertpur, Distt. Dehradun-248001"
+},
+{
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"pin": "249196",
+"address": "Chinyalisaur, Distt. Uttarkashi-249196"
+},
+{
+"state": "Uttarakhand",
+"district": "Champawat",
+"pin": "262524",
+"address": "PO. Gulchora, Lohaghat, Distt. Champawat-262524"
+},
+{
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"pin": "249199",
+"address": "GBPUAT Hill Campus, Ranichauri, Distt. Tehri Garhwal-249199"
+}
+]

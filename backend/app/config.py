@@ -16,6 +16,11 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 LOW_CONFIDENCE_THRESHOLD = 0.60
+OTHER_CROPS_SURE = 0.70  # the two older models: from here up, 78% of field test photos were right; below it, ask for an expert
+# Krishi Sakhi v4. Chosen on 422 field photos kept out of training (70% answered, 94% right). On 215 other new field
+# photos: 68% answered, 87% right. See docs/V4_PLANT_ACCURACY_REPORT.md.
+V4_SURE = 0.95
+V4_NEVER_SURE = ("potato",)   # on new photos about 4 in 10 were right at almost any limit, so an expert must look
 
 # Capture-quality gate. A photo that fails any of these is refused before the model
 # ever sees it, because the model is only trustworthy on close-up crop photos.
@@ -31,6 +36,8 @@ MIN_IMAGE_SIDE_PX = int(os.getenv("MIN_IMAGE_SIDE_PX", "160"))
 # new measurements, not by eye.
 MIN_IMAGE_SHARPNESS = float(os.getenv("MIN_IMAGE_SHARPNESS", "150"))
 MIN_FOLIAGE_RATIO = float(os.getenv("MIN_FOLIAGE_RATIO", "0.80"))
+# Is it a crop leaf at all? At 0.5, 1,046 of 1,047 test leaf photos passed, and 12 of 2,871 of other things.
+LEAF_LIMIT = float(os.getenv("LEAF_LIMIT", "0.5"))
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest").strip()
@@ -53,6 +60,6 @@ SUPPORTED_LANGUAGES = {
 
 SUPPORTED_CROP_MODES = {
     "paddy": "Paddy / Rice Specialist (Rice UCI Model)",
-    "general": "All Crops (PlantVillage 38-Class Model)",
+    "general": "Other Crops (Krishi Sakhi v4)",
     "field": "Field Photographs (PlantDoc 28-Class Model)",
 }

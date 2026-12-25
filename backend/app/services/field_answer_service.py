@@ -40,6 +40,24 @@ def describe(result: dict, language: str, place: str = "") -> str:
     return "\n\n".join(parts)
 
 
+def text(name: str, language: str) -> str:
+    return TEXT.get(language, TEXT["en"])[name]
+
+
+def speak(result: dict, language: str, place: str = "") -> str:
+    """The same facts as describe(), short enough to listen to."""
+    if not result["available"]:
+        return describe(result, language)
+    t = TEXT.get(language, TEXT["en"])
+    year, month, day = result["latest"]["date"].split("-")
+    where = (t["fieldSummary"].replace("{{acres}}", str(result["acres"])) if result["view"] == "field"
+             else t["areaSummary"].replace("{{place}}", place or t["savedPlace"]))
+    parts = [f"{where}.", f"{t[result['trend'] + 'Title']}.", t[result["trend"] + "Text"]]
+    if not result["recent"]:
+        parts.append(t["stale"].replace("{{days}}", str(result["latest"]["days_old"])))
+    return " ".join([*parts, f"{t['lastImage']}: {day}-{month}-{year}."])
+
+
 def answer(language: str, boundary: Optional[List[tuple]], lat: Optional[float], lon: Optional[float],
            place: str = "", logged_in: bool = True) -> str:
     """boundary is a list of (lon, lat) corners."""

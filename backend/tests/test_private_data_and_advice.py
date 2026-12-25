@@ -11,9 +11,12 @@ from fastapi.testclient import TestClient
 from app.config import BASE_DIR
 from app.main import app
 from app.models.schemas import SprayWindowDay, WeatherAlert
-from app.routers import alerts, auth, farmers, history
+from app.data import field_store, scan_store
+from app.routers import alerts, auth
 from app.services import auth_service
 from app.services.recommendation_service import DISEASE_DB, recommendation_service
+
+from tests.conftest import needs_db
 
 client = TestClient(app, raise_server_exceptions=False)
 
@@ -51,33 +54,59 @@ def test_no_password_or_key_is_written_in_the_code():
         assert not re.search(r"postgres(ql)?://[^:\s\"']+:[^@\s\"']+@|sb_(publishable|secret)_\w{8}|nexora-dev-secret", text), path.name
 
 
-def _scan(scan_id, user_id=None):
-    entry = dict(scan_id=scan_id, timestamp="t", filename="f", crop_mode="paddy", disease_id="blast", disease_name="Blast",
-                 confidence=0.9, severity="High", language="en")
-    return {**entry, "user_id": user_id} if user_id else entry
+def _save_scan(user_id: str, scan_id: str) -> str:
+    return scan_store.add_scan(
+        user_id=user_id, scan_id=scan_id, filename="f", crop_mode="paddy",
+        disease_id="blast", disease_name="Blast", confidence=0.9, severity="High", language="en",
+    )
 
 
+@needs_db
 def test_a_farmer_sees_and_clears_only_their_own_scans(signed_in):
-    history.HISTORY_FILE.write_text(json.dumps([_scan("mine", "farmer-1"), _scan("theirs", "farmer-2"), _scan("old")]))
+    """Ownership is filtered in the SQL, so another farmer's scan cannot come back by mistake."""
+    signed_in("farmer-2", "9000000002")
+    _save_scan("farmer-2", "theirs")
+    signed_in("farmer-1", "9000000001")
+    _save_scan("farmer-1", "mine")
+
     assert [s["scan_id"] for s in client.get("/api/history").json()] == ["mine"]
     assert client.delete("/api/history").status_code == 200
-    assert [s["scan_id"] for s in json.loads(history.HISTORY_FILE.read_text())] == ["theirs", "old"]
+    assert client.get("/api/history").json() == []
+    # The other farmer's scan is untouched by a clear that was not theirs.
+    assert [s["scan_id"] for s in scan_store.list_scans("farmer-2")] == ["theirs"]
 
 
+@needs_db
+def test_a_refused_photo_is_stored_but_never_shown_as_a_diagnosis(signed_in):
+    """The capture gate's refusals are counted, and never appear in history as a disease."""
+    scan_store.add_scan(user_id="farmer-1", scan_id="refused", filename="b.jpg", block_reason="not_crop")
+    _save_scan("farmer-1", "diagnosed")
+    assert [s["scan_id"] for s in client.get("/api/history").json()] == ["diagnosed"]
+    assert scan_store.refusal_rate("farmer-1")["by_reason"].get("not_crop") == 1
+
+
+@needs_db
 def test_only_an_expert_can_verify(signed_in, monkeypatch):
-    history.HISTORY_FILE.write_text(json.dumps([_scan("s1", "farmer-1")]))
+    _save_scan("farmer-1", "s1")
     assert client.patch("/api/history/s1/verify", json={}).status_code == 403
     monkeypatch.setattr(auth, "EXPERT_USER_IDS", {"expert-1"})
     signed_in("expert-1", "+919000000009")
     assert client.patch("/api/history/s1/verify", json={}).json()["expert_status"] == "Verified by KVK"
 
 
-def test_farm_records_are_private_and_old_ones_do_not_crash(signed_in):
-    old = {"farmer_id": "a1", "name": "Ramesh", "phone": "9000000001", "preferred_language": "te", "location": "Guntur"}
-    farmers.FARMERS_FILE.write_text(json.dumps({"a1": {**old, "user_id": "farmer-1"}, "b2": {**old, "farmer_id": "b2"}}))
+@needs_db
+def test_farm_records_are_private_and_a_missing_sowing_date_does_not_crash(signed_in):
+    """A field with no sowing date keeps days_after_sowing as None rather than inventing one."""
+    signed_in("farmer-2", "9000000002")
+    theirs = field_store.save_field(user_id="farmer-2", name="Theirs", district="Guntur", crop="Paddy (Rice)")
+    signed_in("farmer-1", "9000000001")
+    mine = field_store.save_field(user_id="farmer-1", name="Mine", district="Guntur", crop="Paddy (Rice)")
+
     body = client.get("/api/farmers").json()
-    assert [f["farmer_id"] for f in body] == ["a1"] and body[0]["days_after_sowing"] is None
-    assert client.get("/api/farmers/a1").status_code == 200 and client.get("/api/farmers/b2").status_code == 404
+    assert [f["farmer_id"] for f in body] == [mine["field_id"]]
+    assert body[0]["days_after_sowing"] is None
+    assert client.get(f"/api/farmers/{mine['field_id']}").status_code == 200
+    assert client.get(f"/api/farmers/{theirs['field_id']}").status_code == 404
 
 
 @pytest.mark.parametrize("label, name", [

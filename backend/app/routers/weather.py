@@ -1,23 +1,13 @@
-from datetime import datetime, timezone
-import json
 from typing import List, Optional
-import uuid
-from fastapi import APIRouter, Query
 
-from app.config import DATA_DIR
+from fastapi import APIRouter, HTTPException, Query
+
+from app.data import outbreak_store
+from app.data.store import DatabaseUnavailable
 from app.models.schemas import OutbreakSignal, OutbreakSignalRequest, WeatherAlert
 from app.services.weather_service import weather_service
 
 router = APIRouter(prefix="/api/weather", tags=["Weather & Risk Radar"])
-OUTBREAKS_FILE = DATA_DIR / "outbreaks.json"
-
-
-def _load_outbreaks() -> list:
-    if not OUTBREAKS_FILE.exists():
-        return []
-    items = json.loads(OUTBREAKS_FILE.read_text(encoding="utf-8"))
-    # Older versions saved a made-up sample report. Never show it as real.
-    return [o for o in items if o.get("signal_id") != "demo-01"]
 
 
 @router.get("/alerts", response_model=WeatherAlert)
@@ -48,17 +38,17 @@ def get_weather_and_climate_forecasting(
 
 @router.get("/outbreaks", response_model=List[OutbreakSignal])
 def list_outbreaks():
-    return [OutbreakSignal(**o) for o in _load_outbreaks()]
+    try:
+        return [OutbreakSignal(**o) for o in outbreak_store.list_outbreaks()]
+    except DatabaseUnavailable:
+        # An empty list is honest here: it says "no reports to show", and the page already
+        # treats that as "nothing reported nearby" rather than as a failure.
+        return []
 
 
 @router.post("/outbreaks", response_model=OutbreakSignal)
 def report_outbreak(payload: OutbreakSignalRequest):
-    items = _load_outbreaks()
-    signal = OutbreakSignal(
-        signal_id=str(uuid.uuid4())[:8],
-        reported_at=datetime.now(timezone.utc).isoformat(),
-        **payload.model_dump(),
-    )
-    items.insert(0, signal.model_dump())
-    OUTBREAKS_FILE.write_text(json.dumps(items[:25], indent=2), encoding="utf-8")
-    return signal
+    try:
+        return OutbreakSignal(**outbreak_store.add_outbreak(**payload.model_dump()))
+    except DatabaseUnavailable as exc:
+        raise HTTPException(status_code=503, detail="The report could not be saved right now.") from exc

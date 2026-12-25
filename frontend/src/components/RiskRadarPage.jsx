@@ -160,10 +160,10 @@ export default function RiskRadarPage({
       <section className="panel-card">
         <div className="section-head">
           <div>
-            <h2>Field Weather &amp; Crop Care</h2>
+            <h2>Weather and crop care</h2>
             <p className="muted">
               {hasWeather
-                ? `${weatherAlert.source} · ${weatherAlert.location} · ${farmProfile.crop} (${farmProfile.growth_stage})`
+                ? `${weatherAlert.location} · ${farmProfile.crop} (${farmProfile.growth_stage})`
                 : `${farmProfile.crop} (${farmProfile.growth_stage})`}
             </p>
           </div>
@@ -177,7 +177,7 @@ export default function RiskRadarPage({
               disabled={summaryLoading}
               onClick={() => handleGenerateSummary()}
             >
-              {summaryLoading ? "Preparing tips..." : "AI Crop Care Tips"}
+              {summaryLoading ? "Preparing tips..." : "Crop care tips"}
             </button>
             <button
               type="button"
@@ -188,14 +188,14 @@ export default function RiskRadarPage({
               {forecastLoading ? "Loading forecast..." : "7-Day Forecast"}
             </button>
             <button type="button" className="voice-btn" onClick={toggleSpeakSummary}>
-              {speaking ? "Stop Audio" : "Listen Summary (TTS)"}
+              {speaking ? "Stop Audio" : "Listen"}
             </button>
             <button
               type="button"
               className={`mic-icon-btn ${recording ? "recording" : ""}`}
               onClick={handleVoiceQuestion}
-              aria-label="Ask Risk Radar by voice"
-              title="Ask Risk Radar by voice (STT)"
+              aria-label="Ask by voice"
+              title="Ask by voice"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
@@ -426,16 +426,16 @@ export default function RiskRadarPage({
             className={riskTab === "confirmed" ? "primary-btn" : "secondary-btn"}
             onClick={handleLoadConfirmedRisks}
           >
-            Confirmed Diagnosis Risks (LLM + DB)
+            Saved photo results
           </button>
         </div>
 
         {riskTab === "confirmed" ? (
           <div className="speech-summary-card" style={{ marginBottom: "1rem" }}>
-            <strong>Confirmed Field Disease Reports (Saved in Supabase)</strong>
+            <strong>Saved photo results (not confirmed by an expert)</strong>
             {confirmedReports.length === 0 ? (
               <p className="muted" style={{ marginTop: "0.4rem" }}>
-                No confirmed LLM diagnoses saved yet. Use "Ask LLM to Distinguish" on the Scan Leaf page to confirm and save a diagnosis.
+                No photo results saved yet. Check a leaf and choose "Answer 2 questions".
               </p>
             ) : (
               <div className="spray-grid" style={{ marginTop: "0.5rem" }}>
@@ -443,7 +443,6 @@ export default function RiskRadarPage({
                   <div key={rep.id} className="spray-card">
                     <strong>{rep.disease_name}</strong>
                     <span>Crop: {rep.crop_name}</span>
-                    <span>Confidence: {Math.round((rep.confidence || 0) * 100)}%</span>
                   </div>
                 ))}
               </div>
@@ -484,7 +483,7 @@ export default function RiskRadarPage({
 
             {weatherAlert.spray_windows?.length ? (
               <div className="spray-planner">
-                <h4>5-Day Spray Weather</h4>
+                <h4>Good days to spray</h4>
                 <p className="muted">A guide from forecast rain and wind only. Always follow the product label.</p>
                 <div className="spray-row">
                   {weatherAlert.spray_windows.map((d) => (
@@ -499,6 +498,7 @@ export default function RiskRadarPage({
             ) : null}
           </>
         ) : null}
+        {hasWeather ? <small className="muted">Weather data: {weatherAlert.source}</small> : null}
       </section>
 
       <div className="two-col-layout">
@@ -516,7 +516,7 @@ export default function RiskRadarPage({
         ) : null}
 
         <section className="panel-card">
-          <h3>Community Outbreak Signals</h3>
+          <h3>Reports from nearby farmers</h3>
           <form onSubmit={handleReportOutbreak} className="input-row">
             <input
               type="text"
