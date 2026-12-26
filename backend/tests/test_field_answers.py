@@ -86,3 +86,25 @@ def test_chat_and_screen_use_the_same_words():
         assert {k: v for k, v in fa.TEXT[lang].items() if k in screen} == {
             k: screen[k] for k in fa.TEXT[lang] if k in screen}
         assert set(screen["reasons"]) == set(MESSAGES)
+
+
+@pytest.mark.parametrize("question, fixed", [
+    ("Is my crop growing well or getting weaker?", True), ("నా పంట బాగా పెరుగుతోందా", True), ("मेरी फसल कैसी है", True),
+    ("What does the satellite show for my field?", True), ("Does the satellite show which disease my crop has?", True),
+    ("How is the weather, and is my field still green from the satellite?", False), ("why is my crop not growing", False),
+    ("which fertiliser helps my crop growth", False), ("How are my plants, they have a disease", False), ("When should I sow paddy?", False)])
+def test_growth_questions_are_answered_without_the_ai(question, fixed):
+    assert fa.only_about_growth(question) is fixed
+
+
+def test_the_ai_may_not_explain_an_image():
+    said = "Your paddy is 40 days old. The satellite shows greenness is falling. This may be a nutrient shortage."
+    assert fa.before_claim(said) == "Your paddy is 40 days old."
+    assert fa.before_claim("ఇప్పుడు వర్షం లేదు. పచ్చదనం తగ్గుతోంది. పోషకాల లోపం కావచ్చు.") == "ఇప్పుడు వర్షం లేదు."
+    assert fa.before_claim("No rain today. Keep shallow water.") is None
+
+
+def test_a_disease_question_is_told_what_the_satellite_cannot_do():
+    for lang in ("en", "te", "hi", "ta", "kn"):
+        assert fa.with_disease_note("which disease", "X", lang).startswith(fa.text("noDisease", lang))
+    assert fa.with_disease_note("is it green", "X", "en") == "X"

@@ -39,6 +39,8 @@ const PHOTO = /\b(photo|picture|camera|scan)\b|\b(check|look at|examine)\b.{0,25
 // "Show me the weather" is a question the agent answers aloud. Only "open" or "go to" moves to a page.
 const OPEN = /\b(open|go to|take me to)\b|తెరువు|తెరవ|ఓపెన్|వెళ్ళు|వెళ్లు|వెళ్ళండి|వెళ్లండి|खोल|ओपन|पर जाओ|पर चलो|திற|ஓபன்|செல்|ತೆರೆ|ಓಪನ್|ಹೋಗು|ಹೋಗಿ/;
 const PAGES = [
+  ["waste", /\b(crop )?waste (page|screen)\b|వ్యర్థాల పేజీ|अवशेष पेज|கழிவு பக்கம்|ತ್ಯಾಜ್ಯ ಪುಟ/],
+  ["sprays", /\bspray (diary|record)\b|మందుల డైరీ|छिड़काव डायरी|மருந்துக் குறிப்பேடு|ಔಷಧಿ ಡೈರಿ/],
   ["history", /\b(history|past checks)\b|పాత పరీక్ష|చరిత్ర|पुरानी जाँच|पुरानी जांच|इतिहास|பழைய சோதனை|வரலாறு|ಹಿಂದಿನ ಪರೀಕ್ಷೆ|ಇತಿಹಾಸ/],
   ["library", /\b(crop problems|library)\b|పంట సమస్య|फसल की समस्या|பயிர் பிரச்சினை|ಬೆಳೆ ಸಮಸ್ಯೆ/],
   ["radar", /\bweather\b|వాతావరణ|मौसम|வானிலை|ಹವಾಮಾನ/],

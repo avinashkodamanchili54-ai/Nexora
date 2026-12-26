@@ -19,7 +19,7 @@ from typing import Dict, List, Optional
 
 from app.data.user_store import DatabaseUnavailable, create_user, get_user
 from app.services import spoken_language
-from app.services import agent_tools, call_safety, call_tools, case_flow, farm_context, field_amount, field_answer_service, field_monitor, medicine_answer, photo_talk
+from app.services import agent_tools, call_safety, call_tools, case_flow, farm_context, field_amount, field_answer_service, field_monitor, medicine_answer, photo_talk, spray_diary, waste_market
 from app.services.knowledge_terms import preparation_names
 from app.services.sarvam_service import SarvamUnavailable, sarvam_service
 
@@ -188,7 +188,7 @@ Facts:
 - For a sick crop, first learn the crop and the symptoms, then use find_crop_problem. If they already name the disease or insect, such as canker or wilt, call it at once, and if it has no match call search_farming_guide. Name only diseases that the tool returned. Give likely causes, never a certain diagnosis.
 - For any other farming question, such as varieties, sowing time, growing, soil, seeds, water, flower drop, compost or natural preparations, call search_farming_guide at once, before asking anything. Give only the amounts it returned.
 - If the farmer asks for a medicine, a spray or a dose, call find_registered_medicine. Ask for the crop or the problem first if one is missing. After other advice about a named insect or disease, ask if they want to hear the approved medicine; if they say yes, call it.
-- To register or save the farmer's farm, ask one thing at a time: the village and its mandal, the old survey number, then how many acres are theirs. Then call register_land. Never ask what to call the farm. If they do not know the survey number, call save_field with the crop, village and acres. The system reads it back and asks for a yes, so do not ask yourself, and never say it is saved.
+- To register or save the farmer's farm, ask one thing at a time: the village and its mandal, the survey number, then how many acres are theirs. Then call register_land. Never ask what to call the farm. If they do not know the survey number, call save_field with the crop, village and acres. The system reads it back and asks for a yes, so do not ask yourself, and never say it is saved.
 - For "my farm" or "my fields", call get_my_fields.
 - You cannot look up market prices or government schemes. Say so instead of guessing.
 - Never say spraying is safe, good, fine or allowed on a day, and never say "you can spray". Say what the forecast shows for the day they asked about, using only the tool's numbers and outlook.
@@ -362,6 +362,11 @@ class CallAgentService:
         session.facts.append(text)
         session.last_reply = text
 
+    def wants_yes_or_no(self, call_id: str) -> bool:
+        """True when the farmer was just asked to agree to something, so a short answer is coming."""
+        session = self._sessions.get(f"phone:{call_id}")
+        return bool(session and (session.pending_write is not None or session.flow.get("step") == "consent"))
+
     def forget_phone(self, call_id: str) -> None:
         self._sessions.pop(f"phone:{call_id}", None)
 
@@ -398,8 +403,12 @@ class CallAgentService:
         elif guided := await case_flow.heard(session, text):
             session.last_reply = guided
             return {"reply": guided, "outcome": "case", "language": session.language}  # not for the model to see or reword
-        elif field_answer_service.is_satellite_question(text):
+        elif field_answer_service.is_satellite_question(text) or (
+                field_answer_service.only_about_growth(text) and await asyncio.to_thread(self._has_field, session)):
+            session.photo_check = None
             result = await self._satellite(session)
+            if result["outcome"] == "satellite":
+                result["reply"] = session.last_reply = field_answer_service.with_disease_note(text, result["reply"], session.language)
         else:
             session.facts.append(text)
             try:
@@ -410,6 +419,15 @@ class CallAgentService:
         session.messages = session.messages[-HISTORY_MESSAGES:]
         session.facts = session.facts[-HISTORY_MESSAGES:]
         return result
+
+    @classmethod
+    def _has_field(cls, session: Session) -> bool:
+        """A field with a place, so there is an image to speak of."""
+        try:
+            owner = cls._owner(session)
+            return bool(owner) and any(field_monitor.place_of(f) for f in agent_tools.field_store.list_fields(owner))
+        except DatabaseUnavailable:
+            return False
 
     async def _satellite(self, session: Session) -> dict:
         """The satellite result for the farmer who is calling, found by their number. No model words it."""
@@ -460,7 +478,16 @@ class CallAgentService:
             today=date.today().strftime("%A, %d %B %Y"), language=LANGUAGE_NAMES[session.language], profile=session.profile
         ) + farm_context.prompt(session.known)
         messages = [{"role": "system", "content": system}, *session.messages, {"role": "user", "content": text}]
-        straight = None if text.startswith("[System]") else await asyncio.to_thread(
+        clear_tool = "" if text.startswith("[System]") or not self._phone_tools() else waste_market.must_use(text, session.last_reply) or await asyncio.to_thread(spray_diary.must_use, text)
+        if clear_tool in waste_market.BY_CODE:
+            spoken, _ = await self._run_registry_tool(session, clear_tool, json.dumps({"crop": text}))
+            if not spoken:   # nothing to accept, or offers on two crops: say what there is
+                spoken, _ = await self._run_registry_tool(session, "get_waste_offers", "{}")
+            if not spoken:
+                return self._fixed(session, "unavailable")
+            session.last_reply = spoken
+            return {"reply": spoken, "outcome": "answered", "language": session.language}
+        straight = None if text.startswith("[System]") or clear_tool else await asyncio.to_thread(
             medicine_answer.straight_answer, text, session.messages, session.language, MEDICINES_SPOKEN,
             session.known.acres_for(), session.known.photo, session.known.photo_acres)
         if straight:
@@ -474,6 +501,7 @@ class CallAgentService:
             session.expert_asked = False
         must_use = (
             "register_land" if self._land_is_complete(session, text)
+            else clear_tool if clear_tool
             else "search_farming_guide" if preparation_names(text)
             else "offer_expert" if session.expert_asked
             else "find_registered_medicine" if medicine_answer.asks_medicine(text, session.known.photo)
@@ -481,13 +509,17 @@ class CallAgentService:
             else "search_farming_guide" if _SOIL.search(text) or (call_safety.names_fertiliser(text) and (medicine_answer.crop_keys(text) or session.known.crop))
             else ""
         )
-        reply = await self._ask(session, messages, must_use, call_safety.spraying_day(text))
+        # "How much urea?" right after a disease question was answered with that disease's medicine.
+        no_medicine = must_use == "search_farming_guide" and call_safety.names_fertiliser(text)
+        if no_medicine:
+            messages = [m for m in messages if not (m["role"] == "assistant" and call_safety.names_pesticide(m["content"]))]
+        reply = await self._ask(session, messages, must_use, call_safety.spraying_day(text), no_medicine)
         # Second alarm: the model understands hints that the word list misses.
         for mark, kind in (("[SELFHARM]", "self_harm"), ("[POISONING]", "poisoning")):
             if mark in reply.upper().replace("_", "").replace(" ", ""):
                 return self._fixed(session, kind)
         problem = self._check(session, reply)
-        if problem == "chemical" and call_safety.names_pesticide(reply):
+        if problem == "chemical" and call_safety.names_pesticide(reply) and not no_medicine:
             # It named a medicine from memory. Ask the register instead of refusing the farmer.
             log.info("reply blocked reason=chemical, asking the register")
             messages.append({"role": "user", "content": "[System check, not the farmer] Your draft was not spoken, because a medicine may only come from "
@@ -505,7 +537,7 @@ class CallAgentService:
                 f"[System check, not the farmer] Your last draft was not spoken. Reason: {_REASONS[problem]} "
                 f"Answer the farmer again in {LANGUAGE_NAMES[session.language]}, following every rule."
             )})
-            first, reply = reply, await self._ask(session, messages)
+            first, reply = reply, await self._ask(session, messages, no_medicine=no_medicine)
             second = self._check(session, reply)
             if second:
                 log.info("reply blocked reason=%s attempt=2", second)
@@ -514,7 +546,14 @@ class CallAgentService:
                 if "chemical" in (problem, second):
                     return self._fixed(session, "fertiliser" if call_safety.names_fertiliser(text) else "chemical")
                 return self._fixed(session, "not_sure")
-        reply = medicine_answer.with_confirm(reply, session.language)
+        kept = field_answer_service.before_claim(reply)
+        if kept is not None:   # it began to explain an image in its own words
+            seen = await self._satellite(session) if await asyncio.to_thread(self._has_field, session) else None
+            reply = f'{kept} {seen["reply"] if seen and seen["outcome"] == "satellite" else ""}'.strip()
+            if not reply:
+                return self._fixed(session, "not_sure")
+        if session.pending_write is None:   # a question about saving is not advice
+            reply = medicine_answer.with_confirm(reply, session.language)
         session.last_reply = reply
         return {"reply": reply, "outcome": "answered", "language": session.language}
 
@@ -611,8 +650,8 @@ class CallAgentService:
             arguments = json.loads(raw_arguments or "{}")
         except ValueError:
             return "", json.dumps({"error": "The tool was called with wrong details."})
-        if name == "register_land":   # an unknown village is asked about now, not after the farmer has said yes
-            arguments = await asyncio.to_thread(agent_tools.check_land, arguments)
+        if tool.prepare:   # what is missing is asked about now, not after the farmer has said yes
+            arguments = await agent_tools.prepared(tool, await asyncio.to_thread(self._context, session), arguments)
             if arguments.get("error"):
                 return "", json.dumps(arguments, ensure_ascii=False)
         if tool.writes:
@@ -622,8 +661,13 @@ class CallAgentService:
             except (KeyError, IndexError):
                 return "", json.dumps({"error": "The tool was called with missing details."})
             session.pending_write = {"tool": name, "arguments": arguments}
-            return f'{call_safety.for_speech(sentence)} {TEXT["press"][session.language]}', ""
+            # Written by code: the check once cut the medicine and the day out of it, so the farmer agreed to less than was saved.
+            session.register_reply = f'{call_safety.for_speech(sentence)} {TEXT["press"][session.language]}'
+            return session.register_reply, ""
         result = await agent_tools.run(tool, self._context(session), arguments)
+        if result.get("say"):   # written by code, so it is spoken as it is
+            session.register_reply = result["say"]
+            return session.register_reply, ""
         return "", json.dumps(result, ensure_ascii=False)
 
     async def _finish_write(self, session: Session, said_yes: bool) -> dict:
@@ -643,16 +687,21 @@ class CallAgentService:
             return self._fixed(session, "not_saved")   # by code: the model sometimes said it was still trying
         session.facts.append(json.dumps(result, ensure_ascii=False))
         farm_context.forget(session.user_id, re.sub(r"\D", "", session.caller)[-10:])
+        if result.get("say"):
+            session.last_reply = call_safety.for_speech(result["say"])
+            return {"reply": session.last_reply, "outcome": "saved", "language": session.language}
         # Said by code: a model asked to confirm a save sometimes offers to save it again.
         name = "land_saved" if pending["tool"] == "register_land" else "saved"
         session.last_reply = TEXT[name][session.language].format(village=result.get("village", ""), acres=f"{result.get('acres', 0):g}")
         return {"reply": session.last_reply, "outcome": "saved", "language": session.language}
 
-    async def _ask(self, session: Session, messages: List[dict], must_use: str = "", spray_day: Optional[str] = None) -> str:
+    async def _ask(self, session: Session, messages: List[dict], must_use: str = "", spray_day: Optional[str] = None,
+                   no_medicine: bool = False) -> str:
         """Let the model use tools, at most MAX_TOOL_ROUNDS times, then return what it wants to say."""
         for round_number in range(MAX_TOOL_ROUNDS + 1):
             own = self._phone_tools()
-            tools = [*call_tools.TOOLS, case_flow.TOOL, *own] if round_number < MAX_TOOL_ROUNDS else None
+            offered_tools = [t for t in call_tools.TOOLS if not (no_medicine and t["function"]["name"] == "find_registered_medicine")]
+            tools = [*offered_tools, case_flow.TOOL, *own] if round_number < MAX_TOOL_ROUNDS else None
             message = await sarvam_service.chat(messages, tools, must_use if tools else "")
             must_use = ""
             calls = message.tool_calls or []

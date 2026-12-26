@@ -27,9 +27,11 @@ import time
 from dataclasses import dataclass, field as dataclass_field
 from typing import Callable, Dict, FrozenSet, List, Optional
 
-from app.data import case_store, field_store, outbreak_store, scan_store, user_store
+from app.data import case_store, field_store, memory_store, outbreak_store, scan_store, spray_store, user_store
 from app.data.store import DatabaseUnavailable
-from app.services import call_safety, call_tools, field_geometry, field_monitor, photo_talk
+from app.services import (call_safety, call_tools, district_history, evidence_service, field_geometry, field_monitor, kvk_service,
+                          photo_talk, spray_diary, waste_market)
+from app.services.india_places import state_of
 from app.services.plot_service import PlotsUnavailable, plot_service
 from app.services.recommendation_service import recommendation_service
 
@@ -74,6 +76,8 @@ class Tool:
     private: bool = False
     # Only works once the farmer has confirmed a plot on the map, so it is not asked about before.
     needs_plot: bool = False
+    # Checks and tidies the details before the farmer is asked for a yes. Returns them, or an error to ask about.
+    prepare: Optional[Callable[["Context", dict], dict]] = None
 
     def schema(self) -> dict:
         """OpenAI-style function schema. llm_service converts this to Gemini's shape."""
@@ -128,9 +132,13 @@ def _field_health(ctx: Context, args: dict) -> dict:
     The model once added "the crop may be maturing", which no satellite says. So it does not word
     this answer: `say` is spoken as it is.
     """
-    field = field_store.get_field(str(args.get("field_id", ""))[:64], ctx.user_id)
-    if not field:
-        return _no_field(str(args.get("field_id", "")))
+    asked = str(args.get("field_id", ""))[:64]
+    field = field_store.get_field(asked, ctx.user_id)
+    if not field:   # the model often sends the name
+        named = [f for f in field_store.list_fields(ctx.user_id) if asked and f.get("name") == asked]
+        if len(named) != 1:
+            return _no_field(asked)
+        field = named[0]
     return {"field": field["name"] or field["field_id"],
             "say": field_monitor.spoken_answer(field, ctx.language, wait=SATELLITE_WAIT_SECONDS),
             "note": "The app speaks this satellite answer itself. Do not repeat it, explain it or add to it. "
@@ -276,6 +284,144 @@ def _find_my_plot(ctx: Context, args: dict) -> dict:
             "note": "The survey number area is on the farmer's screen. They look at it and tap yes or no. It is not their own field."}
 
 
+def _profile(ctx: Context) -> dict:
+    """The farmer's saved farm profile. get_user() matches on phone or email, never user_id."""
+    for who in (ctx.phone, ctx.user_id):
+        if who and (found := user_store.get_user(str(who))):
+            return found.get("farm_profile") or {}
+    return {}
+
+
+def _where(ctx: Context) -> tuple:
+    """The farmer's coordinates, from a saved field first and the profile second."""
+    for f in field_store.list_fields(ctx.user_id) or []:
+        if f.get("center_lat") is not None and f.get("center_lon") is not None:
+            return float(f["center_lat"]), float(f["center_lon"]), f.get("name") or "your field"
+    profile = _profile(ctx)
+    if profile.get("lat") is not None and profile.get("lon") is not None:
+        return float(profile["lat"]), float(profile["lon"]), profile.get("location") or "your farm"
+    return None, None, ""
+
+
+def _weather_against_normal(ctx: Context, args: dict) -> dict:
+    """The last 14 days beside the same dates in 10 earlier years.
+
+    Measured both times, from one source, so the two can be compared. No model and no forecast:
+    this says what the weather has been, which is what decides whether a fungus had its chance.
+    """
+    lat, lon, where = _where(ctx)
+    if lat is None:
+        return {"known": False,
+                "what_to_do": "Ask the farmer to save their field on the map first, so the weather "
+                              "for that exact place can be read."}
+    found = evidence_service.climate(lat, lon)
+    if not found:
+        return {"known": False, "place": where,
+                "what_to_do": "Say the weather record for this place did not come through, and "
+                              "do not estimate it."}
+    now, usual = found["recent"], found["usual"]
+    return {
+        "known": True,
+        "place": where,
+        "days": found["days"],
+        "compared_with_years": found["years"],
+        "temperature_c": {"recent": now["temp_c"], "usual": usual["temp_c"]},
+        "humidity_percent": {"recent": now["humidity_percent"], "usual": usual["humidity_percent"]},
+        "rain_mm": {"recent": now["rain_mm"], "usual": usual["rain_mm"]},
+        "wetter_than_usual": now["rain_mm"] > usual["rain_mm"],
+        "muggier_than_usual": now["humidity_percent"] > usual["humidity_percent"],
+        "what_to_do": "Use this to explain why a disease may have taken hold - damp, muggy weather "
+                      "suits most fungal disease. It is what has happened, not a forecast, and it "
+                      "never changes which disease was found or what dose is given.",
+    }
+
+
+async def _recall_farm_history(ctx: Context, args: dict) -> dict:
+    """What this farmer was already told, across earlier conversations.
+
+    The chat session lasts thirty minutes. This reads the farm's long record instead, so the agent
+    can say "this is the second time blast has shown on that field" rather than starting afresh.
+    The four kinds are read at once, because a farmer waiting on a phone call notices the delay.
+    """
+    about = str(args.get("about") or "").strip().lower()
+    kinds = [about] if about in memory_store.KINDS else list(memory_store.KINDS)
+    each = max(1, min(int(args.get("how_many") or 3), 5))
+
+    async def one(kind: str):
+        try:
+            return kind, await asyncio.to_thread(memory_store.recall, ctx.user_id, kind, each)
+        except Exception:   # one missing kind must not lose the others
+            return kind, []
+
+    found = dict(await asyncio.gather(*(one(k) for k in kinds)))
+    kept = {k: [{"subject": r["subject"], "detail": r["detail"],
+                 "when": str(r["created_at"])[:10]} for r in rows]
+            for k, rows in found.items() if rows}
+    if not kept:
+        return {"anything_known": False,
+                "what_to_do": "Say nothing has been recorded for this farmer yet, and do not "
+                              "invent a history. Ask what the crop looks like now."}
+    return {
+        "anything_known": True,
+        "remembered": kept,
+        "what_to_do": "Use this to stay consistent with what the farmer was told before. If this "
+                      "contradicts what you are about to say, say so plainly rather than quietly "
+                      "changing the advice.",
+    }
+
+
+def _where_is_my_kvk(ctx: Context, args: dict) -> dict:
+    """The farmer's own Krishi Vigyan Kendra, and the Kisan Call Centre as the fallback.
+
+    A farmer who is told to "ask an expert" without being told who rings the input shop instead,
+    which is where blind spraying starts. So this is answerable on its own, at any point in the
+    conversation - it does not wait for a scan to come back unsure.
+    """
+    profile = _profile(ctx)
+    place = str(args.get("district") or profile.get("district") or profile.get("location") or "")
+    state = (str(args.get("state") or "") or getattr(ctx.known, "state", "")
+             or state_of(place or profile.get("location"), profile.get("lat"), profile.get("lon")))
+    found = kvk_service.advice_for(place, state, str(args.get("pin") or profile.get("pin") or ""))
+    centres = found.get("centres") or []
+    if not centres:
+        return {"found": False, "call_centre": found.get("call_centre"), "note": found.get("note"),
+                "what_to_do": "Give the Kisan Call Centre number and say they will put the farmer "
+                              "through to their own centre. Do not invent a local address."}
+    near = centres[0]
+    return {
+        "found": True,
+        "centre": near.get("name") or "Krishi Vigyan Kendra",
+        "district": near.get("district", ""),
+        "state": near.get("state", ""),
+        "address": near.get("address", ""),
+        "pin": near.get("pin", ""),
+        # ICAR's own state tables list no telephone number per centre, so there is none to give.
+        # The Kisan Call Centre below is the number the farmer can actually ring.
+        "is_own_district": near.get("match") == "district",
+        "others_nearby": [c.get("district", "") for c in centres[1:3]],
+        "call_centre": found.get("call_centre"),
+        "note": found.get("note"),
+        "what_to_do": "Say the centre and its district, that visiting is free, and give the Kisan "
+                      "Call Centre number as well. On a call, read that number twice.",
+    }
+
+
+def _district_rice_history(ctx: Context, args: dict) -> dict:
+    """How rice has actually done in a district. History, never a forecast.
+
+    The model trained on this data did not beat a three-year-average baseline, so no prediction
+    is served - see district_history for the measured numbers behind that decision.
+    """
+    profile = _profile(ctx)
+    place = str(args.get("district") or profile.get("district") or profile.get("location") or "")
+    state = (str(args.get("state") or "") or getattr(ctx.known, "state", "")
+             or state_of(place or profile.get("location"), profile.get("lat"), profile.get("lon")))
+    if not place:
+        return {"known": False,
+                "what_to_do": "Ask which district they farm in before looking this up."}
+    return district_history.summary(place, state)
+
+
 # --- client actions ---------------------------------------------------------------------
 
 def _start_leaf_scan(ctx: Context, args: dict) -> dict:
@@ -303,7 +449,7 @@ def _open_page(ctx: Context, args: dict) -> dict:
 # agent only runs for a farmer who is already signed in, and sending them to a login screen
 # mid-conversation would look like being signed out.
 PAGES = {"dashboard", "scanner", "assistant", "history", "radar", "farm", "profile", "cases",
-         "mycases", "rootcause", "library", "call", "home"}
+         "sprays", "waste", "mycases", "rootcause", "library", "call", "home"}
 
 
 # --- write tools, each confirmed out loud first -------------------------------------------
@@ -693,7 +839,7 @@ _add(Tool(
 _add(Tool(
     name="open_page",
     description="Opens a screen in the app: dashboard, scanner, assistant, history, radar, farm, "
-                "profile or cases. Use it when the farmer asks to see or go to something.",
+                "sprays (spray diary), waste (sell crop waste), profile or cases. Use it when the farmer asks to see or go to something.",
     parameters={"type": "object", "properties": {
         "page": {"type": "string", "description": "One of: " + ", ".join(sorted(PAGES))}},
         "required": ["page"]},
@@ -742,6 +888,7 @@ _add(Tool(
         "required": ["village", "survey_number", "acres"]},
     handler=_register_land,
     writes=True,
+    prepare=lambda ctx, args: check_land(args),   # an unknown village is asked about now, not after a yes
     confirm="Survey number {survey_number} in {village}, {acres} acres. Shall I register this land?",
     confirm_in={
         "te": "{village} \u0c17\u0c4d\u0c30\u0c3e\u0c2e\u0c02, \u0c38\u0c30\u0c4d\u0c35\u0c47 \u0c28\u0c02\u0c2c\u0c30\u0c4d {survey_number}, {acres} \u0c0e\u0c15\u0c30\u0c3e\u0c32\u0c41. \u0c08 \u0c2d\u0c42\u0c2e\u0c3f\u0c28\u0c3f \u0c28\u0c2e\u0c4b\u0c26\u0c41 \u0c1a\u0c47\u0c2f\u0c2e\u0c02\u0c1f\u0c3e\u0c30\u0c3e?",
@@ -901,6 +1048,160 @@ _add(Tool(
 ))
 
 
+# --- spray diary: what a crop buyer pays to see, and only with the farmer's yes ---------------
+
+def _prepare_spray(ctx: Context, args: dict) -> dict:
+    clean = spray_diary.details(args)
+    if clean.get("error"):
+        return clean
+    y, m, d = clean["sprayed_on"].split("-")
+    return {**clean, "crop_name": spray_diary.crop_name(clean["crop"], ctx.language), "day": f"{int(d)}-{int(m)}-{y}"}
+
+
+def _prepare_buyer(ctx: Context, args: dict) -> dict:
+    code = re.sub(r"\D", "", str(args.get("code") or ""))
+    buyer = spray_store.buyer_by_code(code) if len(code) == 6 else None
+    if not buyer:
+        return {"error": "No buyer has this code.", "what_to_do": "Ask the farmer to read the six digit code from their buyer again."}
+    return {"code": code, "buyer": buyer["name"]}
+
+
+def _join_buyer(ctx: Context, args: dict) -> dict:
+    buyer = spray_store.buyer_by_code(str(args.get("code") or ""))
+    if not buyer:
+        return {"error": "No buyer has this code."}
+    spray_store.share(ctx.user_id, buyer["buyer_id"])
+    return {"saved": True, "say": spray_diary.words(ctx.language)["joined"].format(buyer=buyer["name"])}
+
+
+def _stop_sharing(ctx: Context, args: dict) -> dict:
+    spray_store.stop_sharing(ctx.user_id)
+    return {"saved": True, "say": spray_diary.words(ctx.language)["stopped"]}
+
+
+_SPRAY = {"product": {"type": "string", "description": "The medicine as the farmer named it, in English letters. Never guess it."},
+          "crop": {"type": "string", "description": "Crop in English, as said or from their saved field"}}
+
+_add(Tool(
+    name="record_spray",
+    description="Writes a spray the farmer has ALREADY done in their spray diary. Use it when they say they sprayed or applied a "
+                "medicine. Ask for the medicine, the crop or the day if one is missing.",
+    parameters={"type": "object", "properties": {**_SPRAY,
+        "sprayed_on": {"type": "string", "description": "YYYY-MM-DD, worked out from what they said, such as today or yesterday. Never guess it."},
+        "acres": {"type": "number", "description": "Acres sprayed, only if said"}},
+        "required": ["product", "crop", "sprayed_on"]},
+    handler=lambda ctx, args: spray_diary.record(ctx.user_id, args, ctx.language, ctx.channel),
+    writes=True,
+    prepare=_prepare_spray,
+    confirm="{product} on {crop_name}, on {day}. Shall I write this in your spray diary?",
+    confirm_in={
+        "te": "మందు: {product}. పంట: {crop_name}. తేదీ: {day}. దీన్ని మీ మందుల డైరీలో రాయమంటారా?",
+        "hi": "दवा: {product}. फसल: {crop_name}. तारीख: {day}. क्या मैं इसे आपकी छिड़काव डायरी में लिख दूँ?",
+        "ta": "மருந்து: {product}. பயிர்: {crop_name}. தேதி: {day}. இதை உங்கள் மருந்துக் குறிப்பேட்டில் எழுதட்டுமா?",
+        "kn": "ಔಷಧಿ: {product}. ಬೆಳೆ: {crop_name}. ದಿನಾಂಕ: {day}. ಇದನ್ನು ನಿಮ್ಮ ಔಷಧಿ ಡೈರಿಯಲ್ಲಿ ಬರೆಯಲೇ?"},
+))
+
+_add(Tool(
+    name="check_export_risk",
+    description="Whether a medicine can make an exporter or a buying country refuse the crop. Use it when the farmer asks if a "
+                "medicine is fine for export or for their buyer.",
+    parameters={"type": "object", "properties": _SPRAY, "required": ["product", "crop"]},
+    handler=lambda ctx, args: spray_diary.ask_export(ctx.user_id, args, ctx.language),
+))
+
+_add(Tool(
+    name="get_spray_diary",
+    description="Reads out the farmer's last sprays from their spray diary.",
+    parameters={"type": "object", "properties": {}},
+    handler=lambda ctx, args: spray_diary.read_out(ctx.user_id, ctx.language),
+))
+
+_add(Tool(
+    name="join_buyer",
+    description="Lets a crop buyer see this farmer's name and spray diary, with the six digit code the buyer gave them. Only when the farmer wants it.",
+    parameters={"type": "object", "properties": {"code": {"type": "string", "description": "The six digits"}}, "required": ["code"]},
+    handler=_join_buyer,
+    writes=True,
+    prepare=_prepare_buyer,
+    confirm="{buyer} will see your name and your spray diary. You can stop it at any time. Do you agree?",
+    confirm_in={
+        "te": "{buyer} మీ పేరు, మీ మందుల డైరీ చూస్తారు. ఎప్పుడైనా ఆపవచ్చు. మీకు సమ్మతమేనా?",
+        "hi": "{buyer} आपका नाम और छिड़काव डायरी देखेंगे। आप कभी भी रोक सकते हैं। क्या आप सहमत हैं?",
+        "ta": "{buyer} உங்கள் பெயரையும் மருந்துக் குறிப்பேட்டையும் பார்ப்பார்கள். எப்போது வேண்டுமானாலும் நிறுத்தலாம். சம்மதமா?",
+        "kn": "{buyer} ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಔಷಧಿ ಡೈರಿ ನೋಡುತ್ತಾರೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ನಿಲ್ಲಿಸಬಹುದು. ಒಪ್ಪಿಗೆಯೇ?"},
+))
+
+_add(Tool(
+    name="stop_sharing_diary",
+    description="Stops every crop buyer from seeing this farmer's spray diary.",
+    parameters={"type": "object", "properties": {}},
+    handler=_stop_sharing,
+    writes=True,
+    confirm="Shall I stop showing your spray diary to your buyers?",
+    confirm_in={
+        "te": "కొనుగోలుదారులకు మీ మందుల డైరీ చూపించడం ఆపమంటారా?", "hi": "क्या मैं खरीदारों को आपकी छिड़काव डायरी दिखाना बंद कर दूँ?",
+        "ta": "வாங்குபவர்களுக்கு உங்கள் மருந்துக் குறிப்பேட்டைக் காட்டுவதை நிறுத்தட்டுமா?", "kn": "ಖರೀದಿದಾರರಿಗೆ ನಿಮ್ಮ ಔಷಧಿ ಡೈರಿ ತೋರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಲೇ?"},
+))
+
+
+# --- crop waste: the farmer gets the whole price, the buyer pays our commission on top ---------
+
+def _prepare_lot(ctx: Context, args: dict) -> dict:
+    clean = waste_market.details(ctx.user_id, args)
+    if clean.get("error"):
+        return clean
+    # Written into the question as it was said: acres if they gave acres, else tonnes.
+    units = {"te": ("ఎకరాలు", "టన్నులు"), "hi": ("एकड़", "टन"), "ta": ("ஏக்கர்", "டன்"), "kn": ("ಎಕರೆ", "ಟನ್")}.get(ctx.language, ("acres", "tonnes"))
+    amount = f"{clean['acres']:g} {units[0]}" if clean["acres"] else f"{clean['tonnes']:g} {units[1]}"
+    return {**clean, "what": waste_market.named(clean["crop"], clean["kind"], ctx.language), "amount": amount}
+
+
+_add(Tool(
+    name="sell_crop_waste",
+    description="Lists the farmer's crop waste, such as paddy straw or cotton stalks, so that buyers can offer a price. Use it when they "
+                "want to sell it, or have waste they would burn and accept your offer to sell it. You do not know any price, so never say one.",
+    parameters={"type": "object", "properties": {
+        "crop": {"type": "string", "description": "Crop in English"},
+        "kind": {"type": "string", "enum": list(waste_market.KINDS)},
+        "acres": {"type": "number", "description": "Acres the waste is from, as said. Never guess it."},
+        "tonnes": {"type": "number", "description": "Only if the farmer said tonnes"},
+        "place": {"type": "string", "description": "Village in English letters, only if said"},
+        "ready_on": {"type": "string", "description": "YYYY-MM-DD, only if said"}},
+        "required": ["crop", "kind"]},
+    handler=lambda ctx, args: waste_market.list_lot(ctx.user_id, args, ctx.language),
+    writes=True,
+    prepare=_prepare_lot,
+    confirm="{what}, {amount}, at {place}. Shall I list this for sale, so buyers can offer a price?",
+    confirm_in={
+        "te": "{what}, {amount}, ఊరు {place}. కొనుగోలుదారులు ధర చెప్పేలా దీన్ని అమ్మకానికి పెట్టమంటారా?",
+        "hi": "{what}, {amount}, जगह {place}. क्या मैं इसे बिक्री के लिए लिख दूँ, ताकि खरीदार दाम बताएँ?",
+        "ta": "{what}, {amount}, ஊர் {place}. வாங்குபவர்கள் விலை சொல்ல இதை விற்பனைக்குப் பதிவு செய்யட்டுமா?",
+        "kn": "{what}, {amount}, ಊರು {place}. ಖರೀದಿದಾರರು ಬೆಲೆ ಹೇಳುವಂತೆ ಇದನ್ನು ಮಾರಾಟಕ್ಕೆ ಇಡಲೇ?"},
+))
+
+_add(Tool(
+    name="get_waste_offers",
+    description="Reads out the prices buyers have offered for this farmer's crop waste.",
+    parameters={"type": "object", "properties": {}},
+    handler=lambda ctx, args: waste_market.read_offers(ctx.user_id, ctx.language),
+))
+
+_add(Tool(
+    name="accept_waste_offer",
+    description="Accepts the best offer for the farmer's crop waste. Only when they clearly say they accept the price.",
+    parameters={"type": "object", "properties": {"crop": {"type": "string", "description": "Crop in English, if they said which one"}}},
+    handler=lambda ctx, args: waste_market.accept(ctx.user_id, args, ctx.language),
+    writes=True,
+    prepare=lambda ctx, args: waste_market.best_offer(ctx.user_id, str(args.get("crop") or "")),
+    confirm="{buyer} pays {price} rupees a tonne, and will get your name and phone number. Do you accept?",
+    confirm_in={
+        "te": "{buyer} టన్నుకు {price} రూపాయలు ఇస్తారు. వారికి మీ పేరు, ఫోన్ నంబర్ ఇస్తాం. ఒప్పుకుంటున్నారా?",
+        "hi": "{buyer} {price} रुपये प्रति टन देंगे। उन्हें आपका नाम और फोन नंबर दिया जाएगा। क्या मंज़ूर है?",
+        "ta": "{buyer} ஒரு டன்னுக்கு {price} ரூபாய் தருவார்கள். அவர்களுக்கு உங்கள் பெயரும் தொலைபேசி எண்ணும் கொடுக்கப்படும். சம்மதமா?",
+        "kn": "{buyer} ಒಂದು ಟನ್‌ಗೆ {price} ರೂಪಾಯಿ ಕೊಡುತ್ತಾರೆ. ಅವರಿಗೆ ನಿಮ್ಮ ಹೆಸರು, ಫೋನ್ ನಂಬರ್ ಕೊಡುತ್ತೇವೆ. ಒಪ್ಪಿಗೆಯೇ?"},
+))
+
+
 def for_channel(channel: str) -> List[Tool]:
     return [t for t in REGISTRY.values() if channel in t.channels]
 
@@ -937,6 +1238,98 @@ def _placeholders(template: str) -> List[str]:
     return [name for _, name, _, _ in string.Formatter().parse(template) if name]
 
 
+async def prepared(tool: Tool, ctx: Context, args: dict) -> dict:
+    """The details to read back to the farmer, or an error for the model to ask about."""
+    if not tool.prepare:
+        return args
+    try:
+        return await asyncio.to_thread(tool.prepare, ctx, args)
+    except DatabaseUnavailable:
+        return {"error": "The records cannot be reached right now.", "what_to_do": "Say the records are not available and to try again shortly."}
+
+
+_add(Tool(
+    name="where_is_my_kvk",
+    description="The farmer's own Krishi Vigyan Kendra - the free government centre where a real "
+                "person will look at their crop - with its address and the Kisan Call Centre "
+                "number. Use it whenever the farmer asks who to ask, wants an expert, or is told "
+                "the app is not sure. Works without a photo.",
+    parameters={"type": "object", "properties": {
+        "district": {"type": "string", "description": "District to look up. Leave empty to use the farmer's own."},
+        "state": {"type": "string", "description": "State, only if the farmer names one."},
+        "pin": {"type": "string", "description": "PIN code, if the farmer gives one."}}},
+    handler=_where_is_my_kvk,
+))
+
+_add(Tool(
+    name="district_rice_history",
+    description="How rice has actually done in a district over 1990-2015: its average yield, how "
+                "often the harvest came in more than 10% below normal, and the worst year. This "
+                "is measured history, NOT a prediction - never present it as what will happen "
+                "this season. Use it when a farmer asks whether their area is risky for paddy.",
+    parameters={"type": "object", "properties": {
+        "district": {"type": "string", "description": "District. Leave empty to use the farmer's own."},
+        "state": {"type": "string", "description": "State, which settles districts that share a name."}}},
+    handler=_district_rice_history,
+))
+
+
+_add(Tool(
+    name="weather_against_normal",
+    description="The last 14 days of weather at this farmer's field beside the same dates in 10 "
+                "earlier years - temperature, humidity and rain, measured both times. Use it to "
+                "explain why a disease took hold, or when the farmer asks if the weather has been "
+                "unusual. It is not a forecast and never changes a diagnosis or a dose.",
+    parameters={"type": "object", "properties": {}},
+    handler=_weather_against_normal,
+))
+
+_add(Tool(
+    name="recall_farm_history",
+    description="What this farmer was told before - diseases found, medicines quoted, what the "
+                "satellite saw. Use it at the start of a conversation about a problem, and before "
+                "giving advice that might contradict earlier advice. Reads the record only; it "
+                "cannot add to it.",
+    parameters={"type": "object", "properties": {
+        "about": {"type": "string", "enum": ["disease", "medicine", "monitoring", "answer"],
+                  "description": "One kind, or leave empty for all of them."},
+        "how_many": {"type": "integer", "description": "Per kind, 1 to 5. Default 3."}}},
+    handler=_recall_farm_history,
+    private=True,
+))
+
+
+# Tools whose result is a fact worth keeping on the farm's long record. Recorded in run(), which
+# every agent tool call passes through on both the web and the phone - so advice given on a call
+# is still known in next week's chat. Nine services produce advice; they all arrive here.
+def _note_from_guidance(r: dict) -> tuple:
+    return "disease", r.get("name", ""), f"Guidance read out. Severity: {r.get('severity', 'not stated')}."
+
+
+def _note_from_spray(r: dict) -> tuple:
+    return "medicine", str(r.get("product", "")), "The farmer recorded spraying this."
+
+
+WORTH_KEEPING = {
+    "get_disease_guidance": _note_from_guidance,
+    "record_spray": _note_from_spray,
+}
+
+
+def _keep_note(tool: Tool, ctx: Context, result: dict) -> None:
+    """Write a fact the tool established. Never raises: a lost note must not cost an answer."""
+    make = WORTH_KEEPING.get(tool.name)
+    if not make or not isinstance(result, dict) or result.get("error"):
+        return
+    try:
+        kind, subject, detail = make(result)
+        if subject:
+            memory_store.remember(ctx.user_id, kind, subject, detail, source=f"tool:{tool.name}")
+    except Exception:   # noqa: BLE001 - remembering is never worth an exception
+        log.debug("note not kept for %s", tool.name)
+
+
+
 async def run(tool: Tool, ctx: Context, args: dict) -> dict:
     """Runs one tool and always returns a dict. A crash becomes an error the model can explain.
 
@@ -948,8 +1341,11 @@ async def run(tool: Tool, ctx: Context, args: dict) -> dict:
 
     try:
         if inspect.iscoroutinefunction(tool.handler):
-            return await tool.handler(ctx, args or {})
-        return await asyncio.to_thread(tool.handler, ctx, args or {})
+            found = await tool.handler(ctx, args or {})
+        else:
+            found = await asyncio.to_thread(tool.handler, ctx, args or {})
+        await asyncio.to_thread(_keep_note, tool, ctx, found)
+        return found
     except DatabaseUnavailable:
         return {"error": "The records cannot be reached right now.",
                 "what_to_do": "Say the records are not available and to try again shortly."}

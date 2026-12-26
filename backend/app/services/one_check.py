@@ -10,6 +10,7 @@ from typing import Dict, List, Optional, Tuple
 
 from app.data import field_store, scan_store
 from app.data.store import DatabaseUnavailable
+from app.data import memory_store
 from app.services import evidence_service, farm_weather, field_monitor, field_questions, kvk_service, medicine_answer
 from app.services.india_places import state_of
 from app.services.knowledge_terms import crop_keys
@@ -87,6 +88,27 @@ def _status(scan: Dict) -> str:
     return "agrees" if scan.get("verdict") == "agrees" else "likely"
 
 
+def _keep_what_was_decided(user_id: str, out: Dict, field: Optional[Dict]) -> None:
+    """Write the diagnosis and the dose to the farm's long record.
+
+    Only what the code concluded, never what the model might say about it later. A note that
+    cannot be written must not cost the farmer their answer, so memory_store swallows its own
+    failures and this adds nothing on top.
+    """
+    field_id = (field or {}).get("field_id")
+    if out["status"] in ("agrees", "likely") and out["disease_name"]:
+        memory_store.remember(user_id, "disease", out["disease_name"],
+                              f"Photo checked against the field: {out['status']}.",
+                              field_id=field_id, scan_id=out["scan_id"], source="one_check")
+    if out.get("medicine"):
+        memory_store.remember(user_id, "medicine", out["disease_name"], out["medicine"],
+                              field_id=field_id, scan_id=out["scan_id"], source="register")
+    if out.get("satellite"):
+        memory_store.remember(user_id, "monitoring", "satellite",
+                              f"Greenness {out['satellite']['trend']} as at {out['satellite']['date']}.",
+                              field_id=field_id, source="field_monitor")
+
+
 def _conditions(field: Dict) -> Dict:
     """Weather, usual weather and satellite of this farm now. Measured values only."""
     kept: Dict = {"at": datetime.now(timezone.utc).isoformat()}
@@ -154,6 +176,7 @@ def run(user_id: str, scan_id: str = "", language: str = "en", answers: Optional
         "ask_expert": status in ("doubt", "unsure"),
         "kvk": None,
     }
+    _keep_what_was_decided(user_id, out, field)
     if out["ask_expert"]:
         land = (field or {}).get("land") or {}
         place = str(land.get("district") or (field or {}).get("district") or "")

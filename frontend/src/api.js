@@ -218,6 +218,12 @@ export async function runOneCheck(payload) {
   return parseResponse(res);
 }
 
+/** The farmer's own Krishi Vigyan Kendra. With no district the server uses their saved profile. */
+export async function fetchKvkNear({ place = "", state = "", pin = "" } = {}) {
+  const q = new URLSearchParams({ place, state, pin });
+  return parseResponse(await fetch(`${API_BASE}/api/kvk/near?${q}`, { headers: authHeaders() }));
+}
+
 export async function fetchDiseaseReports(limit = 10) {
   const res = await fetch(`${API_BASE}/api/predict/reports?limit=${limit}`, { headers: authHeaders() });
   return parseResponse(res);
@@ -355,6 +361,33 @@ async function postMyCase(path, payload) {
 
 export const sendMyCase = (payload) => postMyCase("", payload);
 export const updateMyCase = (number, payload) => postMyCase(`/${number}/update`, payload);
+
+// --- spray diary and the buyer page ----------------------------------------------------
+async function sprayCall(path, method = "GET", payload) {
+  const res = await fetch(`${API_BASE}/api/${path}`, {
+    method,
+    headers: { ...authHeaders(), ...(payload ? { "Content-Type": "application/json" } : {}) },
+    body: payload ? JSON.stringify(payload) : undefined,
+  });
+  return parseResponse(res);
+}
+
+export const fetchSprays = () => sprayCall("sprays");
+export const addSpray = (payload) => sprayCall("sprays", "POST", payload);
+export const removeSpray = (id) => sprayCall(`sprays/${id}`, "DELETE");
+export const joinBuyer = (code) => sprayCall("sprays/buyers", "POST", { code, agreed: true });
+export const stopBuyer = (id) => sprayCall(`sprays/buyers/${id}`, "DELETE");
+export const fetchBuyer = () => sprayCall("buyer");
+export const saveBuyer = (payload) => sprayCall("buyer", "PUT", payload);
+
+export const fetchWaste = () => sprayCall("waste");
+export const addWaste = (payload) => sprayCall("waste", "POST", payload);
+export const cancelWaste = (id) => sprayCall(`waste/${id}`, "DELETE");
+export const acceptWaste = (offer_id, price) => sprayCall("waste/accept", "POST", { offer_id, price, agreed: true });
+export const wastePaid = (id) => sprayCall(`waste/${id}/paid`, "POST");
+export const fetchWasteMarket = () => sprayCall("buyer/waste");
+export const offerWaste = (id, price) => sprayCall(`buyer/waste/${id}/offer`, "POST", { price });
+export const weighWaste = (id, tonnes) => sprayCall(`buyer/waste/${id}/collected`, "POST", { tonnes });
 
 // --- the voice agent -------------------------------------------------------------------
 // Speech for the agent never goes through /api/voice/tts: that is Sarvam, and the decision for

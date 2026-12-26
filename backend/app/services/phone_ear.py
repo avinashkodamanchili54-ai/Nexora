@@ -11,13 +11,16 @@ RATE = 8000
 FRAME_MS = 20
 FRAME_BYTES = RATE * 2 * FRAME_MS // 1000
 QUIET_LEVEL = 250  # a phone line's own hiss is below this
-START_MS, END_MS, BEFORE_MS, MAX_MS = 100, 1600, 300, 25_000  # people stop to think in the middle of a question; the transcriber takes under 30 s
+START_MS, BEFORE_MS, MAX_MS = 100, 300, 25_000  # the transcriber takes under 30 s
+END_MS = 3000        # people stop to think in the middle of a question
+END_YES_NO_MS = 2000  # after a yes or no question there is little to think about
 
 
 class Ear:
     def __init__(self) -> None:
         self._rest = b""
         self._noise = QUIET_LEVEL / 3
+        self.end_ms = END_MS
         self.reset()
 
     def reset(self) -> None:
@@ -55,9 +58,13 @@ class Ear:
                 self._silent = 0
             return None
         self._speech += frame
-        self._silent = 0 if loud else self._silent + FRAME_MS
-        if self._silent >= END_MS or len(self._speech) >= MAX_MS * RATE * 2 // 1000:
-            done = bytes(self._speech)
+        self._loud = self._loud + FRAME_MS if loud else 0
+        # A click or a crackle is not speech: it must not start the whole wait again.
+        self._silent = 0 if self._loud >= START_MS else self._silent + FRAME_MS
+        if self._silent >= self.end_ms or len(self._speech) >= MAX_MS * RATE * 2 // 1000:
+            # The silence at the end is cut off: the transcriber charges for every second.
+            extra = max(0, self._silent - BEFORE_MS) // FRAME_MS * FRAME_BYTES
+            done = bytes(self._speech[:len(self._speech) - extra])
             self.reset()
             return done
         return None

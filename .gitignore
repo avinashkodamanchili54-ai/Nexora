@@ -43,3 +43,6 @@ ragsource/*.csv
 backend/.env.bak*
 *.env.bak*
 .env.bak*
+
+# The packed phone server: holds the whole farming guide, made by make_package.sh
+backend/deploy/phone/dist/

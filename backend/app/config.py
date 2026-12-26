@@ -48,6 +48,8 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
 SUPABASE_DB_URL = os.getenv("SUPABASE_DB_URL", "").strip()
 # Only these phone numbers can mark a scan as verified. Add a number only after that expert has an account:
 # sign-up does not check who owns a phone.
+# Accounts that may open the buyer page. A buyer still sees only farmers who agreed.
+BUYER_USER_IDS = {i.strip() for i in os.getenv("BUYER_USER_IDS", "").split(",") if i.strip()}
 EXPERT_USER_IDS = {i.strip() for i in os.getenv("EXPERT_USER_IDS", "").split(",") if i.strip()}
 
 SUPPORTED_LANGUAGES = {

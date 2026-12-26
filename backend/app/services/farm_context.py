@@ -160,7 +160,8 @@ def _look(user_id: str) -> Tuple[About, float]:
     for f in fields[:1]:
         seen = field_monitor.saved_result(f)
         if seen and seen.get("available") and seen.get("recent") and seen.get("trend") in ("falling", "steady", "rising"):
-            lines.append(f"Satellite image of {seen['latest']['date']}: greenness is {seen['trend']}. It names no disease.")
+            # The trend itself is not given: told it, the AI made up reasons for it. field_answer_service words it.
+            lines.append("A recent satellite reading of this field exists. Only the app says what it shows; never say it or explain it yourself.")
     if photo_line:
         lines.append(photo_line)
     return About("\n".join(f"- {line}" for line in lines), state, photo, farms,

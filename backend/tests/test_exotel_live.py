@@ -38,7 +38,7 @@ def test_a_whole_call(phone, path):  # noqa: F811
         ws.send_json({"event": "start", "sequence_number": "1", "stream_sid": "MZ1",
                       "start": {"stream_sid": "MZ1", "call_sid": "CA1", "media_format": {"sample_rate": "8000"}}})
         spoke(ws)
-        sound = tone(600) + hiss(1900)
+        sound = tone(600) + hiss(5100)
         for i in range(0, len(sound), 320):
             ws.send_json({"event": "media", "stream_sid": "MZ1", "media": {"payload": base64.b64encode(sound[i:i + 320]).decode()}})
         spoke(ws)

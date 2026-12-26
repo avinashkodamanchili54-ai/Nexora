@@ -214,8 +214,8 @@ def test_a_pause_does_not_end_the_question():
     from app.services.phone_ear import Ear
     voice = (np.sin(np.arange(8000) * 0.5) * 8000).astype("<i2").tobytes()
     ear = Ear()
-    assert ear.feed(voice + bytes(16000 * 13 // 10)) is None      # 1.3 seconds of thinking
-    assert ear.feed(voice + bytes(16000 * 2)) is not None
+    assert ear.feed(voice + bytes(16000 * 5 // 2)) is None      # 2.5 seconds of thinking
+    assert ear.feed(voice + bytes(16000 * 51 // 10)) is not None
 
 
 def test_the_village_is_checked_before_the_yes(monkeypatch):

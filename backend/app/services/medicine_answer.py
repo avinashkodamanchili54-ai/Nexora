@@ -13,6 +13,7 @@ from app.services import field_amount
 from app.services.call_safety import gives_treatment
 from app.services.knowledge_service import knowledge_service
 from app.services.knowledge_store import connect
+from app.services.export_rules import MARKETS, market_for
 from app.services.knowledge_terms import _CROPS, _PEST_ANY, crop_keys, pest_keys, restricted_in, target_keys, wants_organic
 from app.services.register_service import NO_CHEMICAL_CURE, TARGETS
 
@@ -49,6 +50,7 @@ class Medicine(NamedTuple):
     unit: str       # "ml" or "g", or "kg" or "l" when the register prints those
     days: str       # "" when not printed
     page: int
+    market: str = ""  # who may refuse the crop because of it
     water: str = ""  # litres for a hectare, when printed plainly
 
 
@@ -130,14 +132,23 @@ def medicines(crop: str, problem: str, limit: int, disease_id: str = "") -> List
             continue
         amount, unit = _confirmed_dose(product, dose or "", active or "")
         wait = [int(n) for n in re.findall(r"\d+", days or "")]
-        one = Medicine(product, amount, unit, str(max(wait)) if wait and 0 < max(wait) <= 365 else "", page, _water(water or ""))
+        one = Medicine(product, amount, unit, str(max(wait)) if wait and 0 < max(wait) <= 365 else "", page, market_for(crop, product), _water(water or ""))
+        # A medicine that can cost the farmer an export sale comes last.
         # Confirmed doses first, then a printed waiting period, single products before mixtures, then the shortest wait.
-        rank = (not one.dose, not one.days, "+" in product, int(one.days or 999), product)
+        rank = (bool(one.market), not one.dose, not one.days, "+" in product, int(one.days or 999), product)
         key = re.sub(r"[^a-z+]", "", re.split(r"\d", product.lower())[0]) if "+" not in product else product.lower()   # one choice per chemical
         if key not in found or rank < found[key][0]:
             found[key] = (rank, one)
     return [one for _, one in sorted(found.values())[:limit]]
 
+
+EXPORT_WARNING = {
+    "en": "But {market} may refuse the crop because of it, so ask your buyer first.",
+    "te": "కానీ దీని వల్ల {market} పంటను తిరస్కరించవచ్చు, ముందు మీ కొనుగోలుదారుని అడగండి.",
+    "hi": "लेकिन इसकी वजह से {market} फसल लौटा सकता है, पहले अपने खरीदार से पूछें।",
+    "ta": "ஆனால் இதனால் {market} பயிரை நிராகரிக்கலாம், முதலில் வாங்குபவரிடம் கேளுங்கள்.",
+    "kn": "ಆದರೆ ಇದರಿಂದ {market} ಬೆಳೆಯನ್ನು ತಿರಸ್ಕರಿಸಬಹುದು, ಮೊದಲು ನಿಮ್ಮ ಖರೀದಿದಾರರನ್ನು ಕೇಳಿ.",
+}
 
 # Always said last, after any answer with a medicine or an amount in it.
 CONFIRM = {
@@ -244,6 +255,9 @@ def _said(m: Medicine, words: dict, acres: Optional[float]) -> List[str]:
         lines.append(words["field_water" if water else "field"].format(acres=f"{acres:g}", amount=amount, unit=words[unit], water=water))
     if m.days:
         lines.append(words["wait1"] if m.days == "1" else words["wait"].format(days=m.days))
+    if m.market:
+        language = next((k for k, v in TEXT.items() if v is words), "en")
+        lines.append(EXPORT_WARNING[language].format(market=MARKETS[m.market][language]))
     return lines
 
 

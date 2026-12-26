@@ -57,7 +57,7 @@ export default function Navbar({ activeTab, onSelectTab, currentLang, onSelectLa
   const { user } = useAuth();
   const { unreadCount } = useAlerts();
   const [moreOpen, setMoreOpen] = useState(false);
-  const more = user?.is_expert ? [...MORE_TABS, { id: "cases" }] : MORE_TABS;
+  const more = [...MORE_TABS, ...(user?.is_buyer ? [{ id: "buyer" }] : []), ...(user?.is_expert ? [{ id: "cases" }] : [])];
   const initials = (user?.name || "F").slice(0, 2).toUpperCase();
   const activeLanguage = currentLang || i18n.language || "en";
 

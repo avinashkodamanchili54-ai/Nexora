@@ -33,7 +33,8 @@ from typing import Dict, List, Optional
 from app.config import DATA_DIR
 from app.data.store import DatabaseUnavailable, database
 from app.services import spoken_language
-from app.services import agent_tools, call_safety, call_tools, evidence_service, farm_context, field_amount, medicine_answer, photo_talk
+from app.data import chat_store
+from app.services import agent_tools, call_safety, call_tools, evidence_service, farm_context, field_amount, field_answer_service, field_monitor, medicine_answer, photo_talk, spray_diary, waste_market
 from app.services.agent_model import chat
 from app.services.gemini_agent import ModelUnavailable
 from app.services.recommendation_service import recommendation_service
@@ -67,6 +68,15 @@ For the weather at the farmer's own farm, call get_weather without a place.
 To register a farm you need the village and mandal, the old survey number and the acres. Ask for what is
 missing, one thing at a time, and never ask for a name or a crop. Then call register_land once.
 Do the work yourself. Never tell the farmer to go to another screen for something a tool can do.
+
+Think before you advise on a crop problem. In the same step, call recall_farm_history and
+weather_against_normal alongside whatever else you need, then say how they fit together: whether
+this has happened on this farm before, and whether the last fortnight has been wetter or muggier
+than usual, which is what gives a fungus its chance. Say the connection out loud in one sentence -
+"blast was on this field in October, and the last two weeks have been 40 mm wetter than usual" -
+rather than listing facts separately. If the record contradicts what you were about to say, say so
+plainly instead of quietly changing your advice. Weather and history explain a problem; they never
+change which disease was found or what dose a tool gave you.
 
 When the farmer asks for a medicine, a spray or a dose, call find_registered_medicine. If the crop or
 the problem is missing, ask for it. Never give a medicine, a dose or a fertiliser amount from memory. Give
@@ -237,6 +247,14 @@ class Session:
     @property
     def expired(self) -> bool:
         return time.time() - self.touched > SESSION_SECONDS
+
+
+def _keep_turns(session: "Session", asked: str, answered: str) -> None:
+    """Keep the transcript past the thirty minute session, so advice can be audited later."""
+    for role, said in (("user", asked), ("assistant", answered)):
+        if said:
+            _CHATS.submit(chat_store.save_turn, session.user_id, session.session_id,
+                          role, said, session.channel if hasattr(session, "channel") else "web")
 
 
 def _audit(session: Session, tool: str, arguments: dict, writes: bool,
@@ -426,6 +444,7 @@ class WebAgentService:
             result = await self._settle_pending(session, text)
             # Without this the AI did not know the farm was saved, and asked to save it again.
             session.messages += [{"role": "user", "content": text}, {"role": "assistant", "content": result["reply"]}]
+            _keep_turns(session, text, result["reply"])
             session.messages = session.messages[-HISTORY_MESSAGES:]
             return result
 
@@ -436,6 +455,7 @@ class WebAgentService:
             result = self._fixed(session, "unavailable")
         session.messages += [{"role": "user", "content": text},
                              {"role": "assistant", "content": result["reply"]}]
+        _keep_turns(session, text, result["reply"])
         session.messages = session.messages[-HISTORY_MESSAGES:]
         session.facts = session.facts[-HISTORY_MESSAGES:]
         return result
@@ -461,6 +481,8 @@ class WebAgentService:
         done = await self.run_pending_write(session, pending.tool, pending.arguments)
         if done["outcome"] != "written":
             return done
+        if (done.get("result") or {}).get("say"):
+            return {"reply": call_safety.for_speech(done["result"]["say"]), "outcome": "written", "language": session.language}
         # The model puts the saved result into the farmer's language; code decided it could happen.
         spoken = await self._describe(session, pending, done.get("result") or {})
         return {"reply": spoken, "outcome": "written", "language": session.language}
@@ -510,6 +532,22 @@ class WebAgentService:
         pass unnoticed. The frontend shows this rather than implying every reply was checked."""
         return session.language not in LANGUAGES_WITHOUT_SCRIPT_CHECK
 
+    async def _satellite(self, session: Session, text: str) -> str:
+        """The fixed satellite answer when it is certain which field is meant, or ''."""
+        def look() -> str:
+            fields = [f for f in agent_tools.field_store.list_fields(session.user_id) if field_monitor.place_of(f)]
+            if len(fields) != 1:
+                return ""
+            said = field_monitor.spoken_answer(fields[0], session.language, agent_tools.SATELLITE_WAIT_SECONDS)
+            return field_answer_service.with_disease_note(text, said, session.language)
+        try:
+            said = await asyncio.to_thread(look)
+        except DatabaseUnavailable:
+            return ""
+        if said:
+            _record(session, "get_field_health", {}, False, None, "ok", said[:200])
+        return said
+
     async def _photo_check(self, session: Session, text: str) -> str:
         """The next question or the result of a photo check, word for word. '' when this is about something else."""
         if text.startswith("[System]") or not (session.photo_check or photo_talk.wants(text)):
@@ -524,6 +562,23 @@ class WebAgentService:
         session.photo_check, reply = await asyncio.to_thread(photo_talk.begin, owner, session.language)
         return reply
 
+    async def _waste_offer(self, session: Session, name: str, text: str) -> dict:
+        """Reads the offers, or reads one back and waits for a yes. No model takes part."""
+        ctx = agent_tools.Context(user_id=session.user_id, language=session.language)
+        if name == "accept_waste_offer":
+            tool = agent_tools.REGISTRY[name]
+            args = await agent_tools.prepared(tool, ctx, {"crop": text})
+            if not args.get("error"):
+                question = agent_tools.confirmation_for(tool, args, session.language)
+                session.pending_write = PendingWrite(name, args, question)
+                _record(session, name, args, True, None, "ok", "asked the farmer")
+                return {"reply": question, "confirm": question, "outcome": "confirm", "language": session.language}
+        result = await agent_tools.run(agent_tools.REGISTRY["get_waste_offers"], ctx, {})
+        if not result.get("say"):
+            return self._fixed(session, "unavailable")
+        _record(session, "get_waste_offers", {}, False, None, "ok", result["say"][:200])
+        return {"reply": result["say"], "outcome": "answered", "language": session.language}
+
     async def _think(self, session: Session, text: str) -> dict:
         session.asking = text
         try:
@@ -533,6 +588,8 @@ class WebAgentService:
         if checked:
             _record(session, "check_last_photo", {}, False, None, "ok", checked[:200])
             return {"reply": checked, "outcome": "answered", "language": session.language}
+        if field_answer_service.only_about_growth(text) and (seen := await self._satellite(session, text)):
+            return {"reply": seen, "outcome": "answered", "language": session.language}
         known = await farm_context.ready(session.user_id)
         session.known = known.told
         acres = self._acres_said(session)
@@ -544,7 +601,10 @@ class WebAgentService:
         if session.confirmed_plot:
             system += "\n\nThe farmer has confirmed a plot on the map. It is not saved yet; save_my_plot saves it."
         messages = [*session.messages, {"role": "user", "content": text}]
-        straight = await asyncio.to_thread(medicine_answer.straight_answer, text, session.messages, session.language,
+        clear_tool = waste_market.must_use(text, session.messages[-1]["content"] if session.messages else "") or await asyncio.to_thread(spray_diary.must_use, text)
+        if clear_tool in waste_market.BY_CODE:
+            return await self._waste_offer(session, clear_tool, text)
+        straight = None if clear_tool else await asyncio.to_thread(medicine_answer.straight_answer, text, session.messages, session.language,
                                            acres=acres or known.acres_for(), photo=known.photo, photo_acres=known.photo_acres)
         if straight:   # crop and problem are clear, so the register answers without the AI
             _record(session, "find_registered_medicine", {}, False, None, "ok", straight[:200])
@@ -556,12 +616,12 @@ class WebAgentService:
         # The card opens at once, without asking the AI first.
         # Not while the farmer is telling an expert about the problem: a card would cut them off.
         earlier = [m["content"] for m in messages if m["role"] == "user"][-3:]
-        if needs_photo(text) and (_PHOTO.search(text) or not any(_EXPERT.search(str(said)) for said in earlier)):
+        if not clear_tool and needs_photo(text) and (_PHOTO.search(text) or not any(_EXPERT.search(str(said)) for said in earlier)):
             return await self._show_photo_card(session, system, messages)
 
         # The amount is in the guides, and the crop and acres are known, so there is nothing to ask first.
         how_much = call_safety.names_fertiliser(text) and (medicine_answer.crop_keys(text) or known.crop)
-        result = await self._ask(session, system, messages, "search_farming_guide" if how_much else "")
+        result = await self._ask(session, system, messages, clear_tool or ("search_farming_guide" if how_much else ""))
         if result.get("action") or result.get("confirm"):
             return result            # an action or a question ends the turn as it is
         reply, satellite = result["reply"], result.get("satellite", "")
@@ -600,6 +660,12 @@ class WebAgentService:
                     if kept:
                         return {"reply": kept, "outcome": "answered", "language": session.language}
                     return self._fixed(session, "fertiliser" if call_safety.names_fertiliser(text) else "chemical")
+                return self._fixed(session, "not_sure")
+        kept = field_answer_service.before_claim(reply)
+        if kept is not None:   # it began to explain an image in its own words
+            satellite = satellite or await self._satellite(session, "")
+            reply = kept
+            if not (satellite or reply):
                 return self._fixed(session, "not_sure")
         return {"reply": medicine_answer.with_confirm(f"{satellite} {reply}".strip(), session.language), "outcome": "answered", "language": session.language}
 
@@ -721,8 +787,8 @@ class WebAgentService:
                                      "content": json.dumps(agent_tools.NO_PLOT)})
                     continue
 
-                if tool.name == "register_land":   # an unknown village is asked about now, not after the farmer has said yes
-                    args = await asyncio.to_thread(agent_tools.check_land, args)
+                if tool.prepare:   # what is missing is asked about now, not after the farmer has said yes
+                    args = await agent_tools.prepared(tool, ctx, args)
                     if args.get("error"):
                         session.facts.append(json.dumps(args, ensure_ascii=False))
                         messages.append({"role": "tool", "tool_call_id": c.id, "name": tool.name, "content": json.dumps(args, ensure_ascii=False)})
