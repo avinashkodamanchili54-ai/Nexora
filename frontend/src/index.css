@@ -2147,3 +2147,48 @@ label:focus-visible {
 .one-check-question p { margin: 0 0 8px; }
 .one-check .btn-group { flex-wrap: wrap; }
 .one-check button { min-height: 44px; }
+
+/* Who to ask, on the dashboard. Reachable without taking a photo first. */
+.kvk-finder {
+  margin-top: 18px;
+}
+
+.kvk-finder h3 {
+  margin: 0 0 0.35rem;
+}
+
+.kvk-centre {
+  background: var(--surface-2, rgba(17, 36, 21, 0.04));
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  margin: 0.6rem 0;
+  line-height: 1.5;
+}
+
+.kvk-lookup {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.kvk-lookup-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.kvk-lookup-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--surface);
+  color: inherit;
+}
+
+.kvk-lookup-row button {
+  white-space: nowrap;
+}

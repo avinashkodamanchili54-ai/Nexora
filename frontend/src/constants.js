@@ -226,4 +226,4 @@ export const CROP_MODES = [
 ];
 
 export const TABS = [{ id: "home" }, { id: "assistant" }, { id: "farm" }, { id: "radar" }, { id: "mycases" }];
-export const MORE_TABS = [{ id: "scanner" }, { id: "history" }, { id: "library" }, { id: "call" }];
+export const MORE_TABS = [{ id: "sprays" }, { id: "waste" }, { id: "scanner" }, { id: "history" }, { id: "library" }, { id: "call" }];

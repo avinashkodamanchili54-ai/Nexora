@@ -16,7 +16,7 @@ from app.phone_main import app
 from app.routers import vobiz_phone
 from app.services.phone_voice import greeting
 from app.services.call_agent_service import TEXT, CallAgentService
-from app.services.phone_ear import Ear
+from app.services.phone_ear import END_YES_NO_MS, Ear
 from app.services.sarvam_service import SarvamUnavailable, sarvam_service
 from scripts import vobiz_call
 from tests.test_call_agent import say
@@ -93,7 +93,7 @@ def spoke(ws):
 
 
 def talk(ws, sound=None):
-    sound = sound or tone(600) + hiss(1900)
+    sound = sound or tone(600) + hiss(5100)
     for i in range(0, len(sound), 320):
         ws.send_json({"event": "media", "media": {"payload": base64.b64encode(sound[i:i + 320]).decode()}})
 
@@ -187,12 +187,12 @@ def test_only_vobiz_gets_in_and_each_ticket_works_once(phone, monkeypatch):
 def test_ear():
     ear = Ear()
     assert ear.feed(hiss(3000)) is None and not ear.hearing
-    said = ear.feed(tone(800) + hiss(300) + tone(400) + hiss(1700))
-    assert said and 2900 < len(said) / 16 < 3600  # one utterance, short pause kept
-    assert ear.feed(tone(60) + hiss(1900)) is None  # a click is not speech
+    said = ear.feed(tone(800) + hiss(300) + tone(400) + hiss(5100))
+    assert said and 1500 < len(said) / 16 < 2300  # one utterance, short pause kept
+    assert ear.feed(tone(60) + hiss(5100)) is None  # a click is not speech
     noisy = Ear()  # a steady fan must not count as talking for ever
     noisy.feed(hiss(6000, 200))
-    assert noisy.feed(tone(800, 6000) + hiss(1900, 200))
+    assert noisy.feed(tone(800, 6000) + hiss(5100, 200))
     assert Ear().feed(tone(26_000))  # someone who never stops is still answered
 
 
@@ -219,3 +219,43 @@ def test_call_script_only_uses_a_trial(monkeypatch, trial, calls):
     assert len(sent) == calls
     with pytest.raises(SystemExit):
         vobiz_call.main(["+14155550100"])
+
+
+def test_a_pause_to_think_does_not_end_the_question():
+    ear = Ear()
+    assert ear.feed(tone(800) + hiss(2500) + tone(800) + hiss(2900)) is None
+    said = ear.feed(hiss(200))
+    assert 4.2 < len(said) / 16000 < 4.9, "the silence after the question is not sent, because it is charged for"
+
+
+def test_a_click_on_the_line_does_not_start_the_wait_again():
+    assert Ear().feed(tone(800) + hiss(2000) + tone(40) + hiss(1100)) is not None
+
+
+def test_a_yes_is_heard_sooner():
+    ear = Ear()
+    ear.end_ms = END_YES_NO_MS
+    assert ear.feed(tone(500) + hiss(2100)) is not None
+
+
+def test_ticks_while_thinking_and_stops_when_the_answer_comes(phone, monkeypatch):
+    import asyncio
+
+    async def slow(*args, **kwargs):
+        await asyncio.sleep(0.3)
+        return "ok"
+    monkeypatch.setattr(vobiz_phone, "TICK_SECONDS", 0.05)
+    monkeypatch.setattr(vobiz_phone.call_agent_service, "phone_reply", slow)
+    tick = base64.b64encode(vobiz_phone.TICK[:640]).decode()
+    phone.heard.append("hello")
+    with phone.websocket_connect(path(phone)) as ws:
+        start(ws)
+        spoke(ws)
+        talk(ws)
+        events = []
+        while not events or events[-1]["event"] != "checkpoint":
+            events.append(ws.receive_json())
+        sounds = [e["media"]["payload"] for e in events if e["event"] == "playAudio"]
+        last = max(i for i, x in enumerate(sounds) if x == tick)
+        answer_at = sounds.index(base64.b64encode((b"\1\0" * 640)[:640]).decode())
+        assert sounds.count(tick) >= 3 and last < answer_at

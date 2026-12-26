@@ -24,8 +24,8 @@ from app.data import alert_store
 from app.data.store import DatabaseUnavailable
 from app.services import alert_calls, case_flow, farm_context, spoken_language
 from app.services.call_agent_service import TEXT, call_agent_service
-from app.services.phone_ear import Ear, as_wav
-from app.services.phone_voice import BEEP, greeting, phone_pcm, prepare_soon, speech
+from app.services.phone_ear import END_MS, END_YES_NO_MS, Ear, as_wav
+from app.services.phone_voice import BEEP, TICK, fixed_audio, greeting, phone_pcm, prepare_soon, speech
 from app.services.sarvam_service import SarvamUnavailable, sarvam_service
 
 log = logging.getLogger("call_agent")
@@ -35,6 +35,8 @@ TICKET_SECONDS = 60
 SILENCE_SECONDS = 15
 MAX_SILENCES = 3
 NEWS_SECONDS = 1.5  # silence at the start of a call, so it is short
+TICK_SECONDS = 0.8
+LONG_THINKING = 8  # seconds of ticking before "please wait" is said once
 NEXT_LANGUAGE = {"te": "hi", "hi": "en", "en": "te"}
 tickets: Dict[str, float] = {}
 
@@ -101,6 +103,8 @@ class Call:
         self.turn = 0
         self.task: Optional[asyncio.Task] = None
         self.timer: Optional[asyncio.Task] = None
+        self.ticking: Optional[asyncio.Task] = None
+        self.thinking = 0   # the turn being thought about, or 0
 
     async def send(self, event: str, **more) -> None:
         await self.socket.send_text(json.dumps({"event": event, "streamId": self.stream, **more}))
@@ -121,7 +125,33 @@ class Call:
             log.error("phone call failed error=%s", type(exc).__name__)
             await self.socket.close()
 
+    async def _play(self, pcm: bytes) -> None:
+        for n in range(0, len(pcm), self.chunk):
+            media = {"contentType": "audio/x-l16", "sampleRate": 8000, "payload": base64.b64encode(pcm[n:n + self.chunk]).decode()}
+            await self.send("playAudio", media=media)
+
+    def think_aloud(self) -> None:
+        """Tick, tick, tick until the answer is spoken, so the farmer knows we are working and does not hang up."""
+        self.thinking = self.turn
+        self.ticking = asyncio.create_task(self._safely(self._tick(self.turn)))
+
+    async def _tick(self, turn: int) -> None:
+        # Ends by itself, never cancelled: a message cut in half would break the call.
+        started, told = time.monotonic(), False
+        while self.thinking == turn:
+            wait = fixed_audio.get((self.language, TEXT["wait"][self.language]))
+            if wait and not told and time.monotonic() - started >= LONG_THINKING:
+                told = True
+                pcm = await phone_pcm(wait)
+                if self.thinking == turn:
+                    await self._play(pcm)
+                    await asyncio.sleep(len(pcm) / 16000)
+                continue
+            await self._play(TICK)
+            await asyncio.sleep(TICK_SECONDS)
+
     def _stop_tasks(self) -> None:
+        self.thinking = 0
         for task in (self.task, self.timer):
             if task and task is not asyncio.current_task():
                 task.cancel()
@@ -143,14 +173,11 @@ class Call:
                     log.error("no voice for a reply")
                     await self.send("stop")
                     return
-                for n in range(0, len(pcm), self.chunk):
-                    media = {"contentType": "audio/x-l16", "sampleRate": 8000, "payload": base64.b64encode(pcm[n:n + self.chunk]).decode()}
-                    await self.send("playAudio", media=media)
+                self.thinking = 0
+                await self._play(pcm)
                 length += len(pcm)
             # Sound sent before this point is not heard, so a beep tells the farmer when to start.
-            for n in range(0, len(BEEP), self.chunk):
-                media = {"contentType": "audio/x-l16", "sampleRate": 8000, "payload": base64.b64encode(BEEP[n:n + self.chunk]).decode()}
-                await self.send("playAudio", media=media)
+            await self._play(BEEP)
             length += len(BEEP)
         finally:
             for voice in voices:
@@ -197,6 +224,7 @@ class Call:
         if name != str(self.turn) or self.listening:
             return
         self.ear.reset()
+        self.ear.end_ms = END_YES_NO_MS if call_agent_service.wants_yes_or_no(self.id) else END_MS
         self.listening = True
         old, self.timer = self.timer, asyncio.create_task(self._wait_for_speech())
         if old and old is not asyncio.current_task():
@@ -211,6 +239,7 @@ class Call:
         self.do(self.send("stop") if self.silences >= MAX_SILENCES else self.say(TEXT["not_heard"][self.language]))
 
     async def reply_to(self, sound: bytes) -> None:
+        self.think_aloud()
         try:
             heard = await sarvam_service.transcribe(as_wav(sound), "audio/wav", self.language)
         except SarvamUnavailable:
@@ -249,6 +278,7 @@ class Call:
 
     async def _work(self, work) -> None:
         await self.send("clearAudio")
+        self.think_aloud()
         await self.say(await work())
 
     async def _keep_listening(self) -> None:

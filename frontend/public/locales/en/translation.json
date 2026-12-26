@@ -18,7 +18,10 @@
     "mycases": "Ask an expert",
     "library": "Crop problems",
     "more": "More",
-    "cases": "Farmer cases"
+    "cases": "Farmer cases",
+    "sprays": "Spray diary",
+    "buyer": "Buyer page",
+    "waste": "Sell crop waste"
   },
   "scanCta": "Run SmartScan & Investigate Cause",
   "saveFarm": "Save Farm & Update Risk Radar",
@@ -423,5 +426,95 @@
     "green_falling": "Satellite image of {{date}}: greenness is falling. This names no disease.",
     "green_steady": "Satellite image of {{date}}: greenness is steady.",
     "green_rising": "Satellite image of {{date}}: greenness is rising."
+  },
+  "sprays": {
+    "title": "Spray diary",
+    "intro": "Write down every spray. You will see when you can harvest and if a buyer may refuse the crop.",
+    "product": "Medicine name, as on the packet",
+    "day": "Day of the spray",
+    "acres": "Acres (optional)",
+    "acreUnit": "acres",
+    "save": "Save",
+    "past": "Past sprays",
+    "none": "No sprays written yet.",
+    "harvestFrom": "Do not harvest before {{day}}. Check the label too.",
+    "remove": "Remove",
+    "removeAsk": "Remove this entry? A buyer you share with will see that an entry was removed.",
+    "buyers": "Share with a buyer",
+    "code": "Six digit code from your buyer",
+    "agree": "I agree that this buyer sees my name and my spray diary.",
+    "share": "Share",
+    "stop": "Stop sharing",
+    "risk": {
+      "avoid": "Buyer may refuse",
+      "check": "Needs checking",
+      "waiting": "Wait before harvest",
+      "empty": "No diary yet",
+      "no_warning": "No warning found"
+    }
+  },
+  "buyer": {
+    "title": "My farmers",
+    "code": "Give this code to your farmers:",
+    "name": "Company name",
+    "avoid": "Chemicals you do not accept, with commas between them",
+    "save": "Save",
+    "saved": "Saved.",
+    "farmers": "Farmers who agreed: {{count}}",
+    "download": "Download record",
+    "note": "This is what farmers told us. It does not replace a lab test, and \"no warning found\" does not mean safe.",
+    "none": "No farmer has joined yet.",
+    "removed": "Entries removed by the farmer: {{count}}",
+    "closed": "This page is for crop buyers."
+  },
+  "waste": {
+    "title": "Sell crop waste",
+    "intro": "Do not burn it. List it here free, and buyers will offer a price. You get the full price.",
+    "what": "What is it?",
+    "acres": "From how many acres?",
+    "ready": "Ready from (optional)",
+    "list": "List for sale",
+    "mine": "My waste for sale",
+    "none": "Nothing for sale yet.",
+    "tonnes": "tonnes",
+    "perTonne": "{{price}} a tonne",
+    "accept": "Accept",
+    "acceptAsk": "Accept {{price}} a tonne from {{buyer}}? They will get your name and phone number.",
+    "cancel": "Take off sale",
+    "gotMoney": "I got the money",
+    "market": "Crop waste for sale",
+    "fee": "You pay the farmer directly. Our fee is {{percent}}% of that price, paid by you, not taken from the farmer.",
+    "noLots": "No crop waste for sale now.",
+    "yourPrice": "Your price for a tonne, in rupees",
+    "offer": "Offer",
+    "deals": "Agreed",
+    "owed": "Total fee so far: {{amount}}",
+    "weight": "Weight in tonnes",
+    "collected": "Collected",
+    "weightAsk": "Save {{tonnes}} tonnes? It cannot be changed later.",
+    "kind": {
+      "straw": "straw",
+      "stalks": "stalks",
+      "husk": "husk or shells",
+      "cobs": "cobs",
+      "leaves": "leaves",
+      "other": "other waste"
+    },
+    "status": {
+      "open": "Waiting for a price",
+      "agreed": "Price agreed, waiting for collection",
+      "collected": "Collected, waiting for payment",
+      "paid": "Paid"
+    }
+  },
+  "kvk": {
+    "title": "Who can look at my crop",
+    "intro": "A Krishi Vigyan Kendra is a free government centre where an officer will look at your crop.",
+    "find": "Find my centre",
+    "loading": "Looking…",
+    "another": "Look up another district",
+    "district": "District",
+    "search": "Search",
+    "failed": "Could not load centres just now. Please try again."
   }
 }

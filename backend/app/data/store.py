@@ -18,7 +18,7 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 
 from app.config import BASE_DIR
-from app.data.user_store import DatabaseUnavailable, get_pool
+from app.data.user_store import DatabaseUnavailable, get_pool, take
 
 log = logging.getLogger("store")
 
@@ -36,6 +36,10 @@ MIGRATIONS = (
     "011_alert_calls.sql",
     "012_farm_alerts.sql",
     "013_one_check.sql",
+    "014_spray_diary.sql",
+    "015_waste_market.sql",
+    "016_farm_memory.sql",
+    "017_chat_turns.sql",
 )
 SECURITY = ("002_supabase_security.sql", "007_security.sql")
 
@@ -50,7 +54,7 @@ def database():
     """
     try:
         pool = get_pool()
-        conn = pool.getconn()
+        conn = take(pool)
     except psycopg2.Error as exc:
         raise DatabaseUnavailable(type(exc).__name__) from exc
 

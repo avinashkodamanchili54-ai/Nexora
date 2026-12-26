@@ -7,7 +7,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Header
 from pydantic import BaseModel, field_validator
 
-from app.config import EXPERT_USER_IDS
+from app.config import BUYER_USER_IDS, EXPERT_USER_IDS
 from app.data.user_store import (
     create_user,
     get_user,
@@ -125,8 +125,12 @@ def is_expert(user: dict) -> bool:
     return bool(user.get("user_id")) and user["user_id"] in EXPERT_USER_IDS
 
 
+def is_buyer(user: dict) -> bool:
+    return bool(user.get("user_id")) and user["user_id"] in BUYER_USER_IDS
+
+
 def _safe_user(user: dict) -> dict:
-    return {**{k: v for k, v in user.items() if k != "password_hash"}, "is_expert": is_expert(user)}
+    return {**{k: v for k, v in user.items() if k != "password_hash"}, "is_expert": is_expert(user), "is_buyer": is_buyer(user)}
 
 
 def _get_current_user(authorization: Optional[str] = Header(None)) -> dict:

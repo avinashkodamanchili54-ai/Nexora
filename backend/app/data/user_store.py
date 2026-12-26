@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from typing import Optional
 
 import psycopg2
-from psycopg2.pool import ThreadedConnectionPool
+from psycopg2.pool import PoolError, ThreadedConnectionPool
 from psycopg2.extras import RealDictCursor
 
 from app.config import SUPABASE_DB_URL
@@ -19,6 +19,9 @@ from app.config import SUPABASE_DB_URL
 _pool: Optional[ThreadedConnectionPool] = None
 _last_used: dict = {}  # connection -> when it was given back
 IDLE_SECONDS = 20
+
+
+WAIT_SECONDS = 5
 
 
 def _get_pool() -> ThreadedConnectionPool:
@@ -45,11 +48,24 @@ def get_pool() -> ThreadedConnectionPool:
     return _get_pool()
 
 
+def take(pool):
+    """A connection, waiting a few seconds for a free one. Opening a page asks for more at once than the pool holds,
+    and giving up at once showed the farmer "records cannot be reached"."""
+    until = time.monotonic() + WAIT_SECONDS
+    while True:
+        try:
+            return pool.getconn()
+        except PoolError:
+            if pool.closed or time.monotonic() >= until:
+                raise
+            time.sleep(0.05)
+
+
 def borrow():
     """(pool, a connection that works). One left unused for a while may have been closed by the database or the
     network, so it is checked first and replaced. Without this the first request after a quiet spell fails."""
     pool = _get_pool()
-    conn = pool.getconn()
+    conn = take(pool)
     now = time.monotonic()
     if now - _last_used.pop(id(conn), now) > IDLE_SECONDS and conn.info.transaction_status == 0:
         try:
@@ -58,7 +74,7 @@ def borrow():
             conn.rollback()
         except psycopg2.Error:
             pool.putconn(conn, close=True)
-            conn = pool.getconn()
+            conn = take(pool)
     return pool, conn
 
 

@@ -16,6 +16,9 @@ VOICE_SECONDS = 12
 # "Speak now": a fifth of a second at 880 Hz, soft at both ends, in whole 200 ms blocks for Exotel.
 _t = np.arange(1600) / 8000
 BEEP = (np.sin(2 * np.pi * 880 * _t) * np.minimum(1, np.minimum(_t, 0.2 - _t) / 0.02) * 6000).astype("<i2").tobytes()
+# "I heard you, I am thinking": a soft short tick, padded to one whole 200 ms block.
+_tick = np.sin(2 * np.pi * 1100 * _t[:320]) * np.exp(-_t[:320] / 0.008) * 7000
+TICK = np.concatenate([_tick, np.zeros(1280)]).astype("<i2").tobytes()
 fixed_audio: Dict[Tuple[str, str], bytes] = {}
 background: Set[asyncio.Task] = set()
 

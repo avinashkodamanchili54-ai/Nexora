@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
 import { useAlerts } from "../context/AlertsContext";
+import KvkFinder from "../components/KvkFinder";
 
 const TILES = [
   { id: "scanner", icon: "📸", color: "tile-green" },
@@ -71,6 +72,9 @@ export default function HomeDashboard({ weather, onNavigate, onOpenAlerts }) {
           </button>
         ))}
       </div>
+
+      {/* Who to ask, without needing a photo first */}
+      <KvkFinder />
 
       {/* Crop info strip */}
       {farm.location && (

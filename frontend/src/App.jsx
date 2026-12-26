@@ -22,6 +22,9 @@ import DiseaseLibrary from "./components/DiseaseLibrary";
 import ExpertCasesPage from "./components/ExpertCasesPage";
 import { farmCenter } from "./constants";
 import FarmSatellitePage from "./components/FarmSatellitePage";
+import SprayDiaryPage from "./components/SprayDiaryPage";
+import WastePage from "./components/WastePage";
+import BuyerPage from "./components/BuyerPage";
 import MyCasesPage from "./components/MyCasesPage";
 import Navbar from "./components/Navbar";
 import RiskRadarPage from "./components/RiskRadarPage";
@@ -35,7 +38,7 @@ import RegisterPage from "./pages/RegisterPage";
 
 // ─── Page routing ─────────────────────────────────────────────────────────────
 const AUTH_PAGES = new Set(["login", "register"]);
-const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "mycases", "library", "cases", "profile"]);
+const VALID_PAGES = new Set(["dashboard", "home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "mycases", "sprays", "waste", "buyer", "library", "cases", "profile"]);
 
 function getPageFromHash() {
   const raw = window.location.hash.replace(/^#\/?/, "").trim();
@@ -256,7 +259,7 @@ function AppShell() {
   if (!user) return <LoginPage onNavigate={setPage} />;
 
   // ── Authenticated shell ─────────────────────────────────────────────────────
-  const appTab = ["home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "mycases", "library", "cases"].includes(page) ? page : "home";
+  const appTab = ["home", "farm", "radar", "scanner", "rootcause", "assistant", "call", "history", "mycases", "sprays", "waste", "buyer", "library", "cases"].includes(page) ? page : "home";
 
   return (
     <div className="app-shell">
@@ -320,6 +323,11 @@ function AppShell() {
             {page === "mycases" && (
               <MyCasesPage farmProfile={farmProfile} land={user.farm_profile?.land || {}} suggestion={caseText} language={currentLang} />
             )}
+            {page === "sprays" && <SprayDiaryPage crop={farmProfile.crop} language={currentLang} />}
+            {page === "waste" && (
+              <WastePage crop={farmProfile.crop} place={user.farm_profile?.land?.village || user.farm_profile?.location || ""} language={currentLang} />
+            )}
+            {page === "buyer" && (user.is_buyer ? <BuyerPage /> : <section className="panel-card"><p>{t("buyer.closed")}</p></section>)}
             {page === "library" && <DiseaseLibrary onAskExpert={() => setPage("mycases")} />}
             {page === "cases" && (user.is_expert ? <ExpertCasesPage /> : (
               <section className="panel-card"><p>Only an agriculture expert can open farmer cases.</p></section>

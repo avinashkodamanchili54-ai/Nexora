@@ -27,6 +27,8 @@ from app.routers import (
     investigate,
     models_info,
     predict,
+    sprays,
+    waste,
     voice,
     weather,
     permapeople,
@@ -111,6 +113,8 @@ async def validation_exception_handler(_request: Request, exc: RequestValidation
 app.include_router(auth.router)
 app.include_router(alerts.router)
 app.include_router(predict.router)
+app.include_router(sprays.router)
+app.include_router(waste.router)
 app.include_router(field_check.router)
 app.include_router(kvk.router)
 app.include_router(investigate.router)

@@ -34,7 +34,7 @@ def farmer(monkeypatch):
 
 def test_field_disease_climate_and_satellite_are_told(farmer):
     known = ctx.about("u1")
-    for part in ("0.5 acres", "Tenali", "Rice Blast", "usual 23", "greenness is falling"):
+    for part in ("0.5 acres", "Tenali", "Rice Blast", "usual 23", "satellite reading of this field exists"):
         assert part in known.told
     assert known.photo == "Paddy (Rice) — Rice Blast" and known.acres_for() == 0.5
     ctx.about("u1")

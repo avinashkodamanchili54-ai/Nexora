@@ -1,0 +1,6880 @@
+{
+ "source": "ICRISAT District Level Database, rice, 1990-2015",
+ "definition": "A bad season is a rice yield more than 10% below that district's own trailing three-year average. Measured from past harvests, never predicted.",
+ "districts": {
+  "andhra pradesh|anantapur": {
+   "state": "Andhra Pradesh",
+   "district": "Anantapur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2558,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 22.2
+  },
+  "andhra pradesh|chittoor": {
+   "state": "Andhra Pradesh",
+   "district": "Chittoor",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2679,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 26.8
+  },
+  "andhra pradesh|east godavari": {
+   "state": "Andhra Pradesh",
+   "district": "East Godavari",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3134,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 22.2
+  },
+  "andhra pradesh|guntur": {
+   "state": "Andhra Pradesh",
+   "district": "Guntur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3195,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 25.6
+  },
+  "andhra pradesh|kadapa ysr": {
+   "state": "Andhra Pradesh",
+   "district": "Kadapa Ysr",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2626,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 35.3
+  },
+  "andhra pradesh|krishna": {
+   "state": "Andhra Pradesh",
+   "district": "Krishna",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3100,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 24.8
+  },
+  "andhra pradesh|kurnool": {
+   "state": "Andhra Pradesh",
+   "district": "Kurnool",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2999,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 26.3
+  },
+  "andhra pradesh|prakasam": {
+   "state": "Andhra Pradesh",
+   "district": "Prakasam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3131,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 25.0
+  },
+  "andhra pradesh|s.p.s. nellore": {
+   "state": "Andhra Pradesh",
+   "district": "S.P.S. Nellore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3265,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 15.6
+  },
+  "andhra pradesh|srikakulam": {
+   "state": "Andhra Pradesh",
+   "district": "Srikakulam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2018,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 63.8
+  },
+  "andhra pradesh|visakhapatnam": {
+   "state": "Andhra Pradesh",
+   "district": "Visakhapatnam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1552,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 43.6
+  },
+  "andhra pradesh|vizianagaram": {
+   "state": "Andhra Pradesh",
+   "district": "Vizianagaram",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2170,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 32.7
+  },
+  "andhra pradesh|west godavari": {
+   "state": "Andhra Pradesh",
+   "district": "West Godavari",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3288,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 20.5
+  },
+  "assam|baksa": {
+   "state": "Assam",
+   "district": "Baksa",
+   "years": [
+    2005,
+    2015
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 1680,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": -3.4
+  },
+  "assam|barpeta": {
+   "state": "Assam",
+   "district": "Barpeta",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1260,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 27.9
+  },
+  "assam|bongaigaon": {
+   "state": "Assam",
+   "district": "Bongaigaon",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1228,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 15.8
+  },
+  "assam|cachar": {
+   "state": "Assam",
+   "district": "Cachar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1868,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 43.1
+  },
+  "assam|chirang": {
+   "state": "Assam",
+   "district": "Chirang",
+   "years": [
+    2005,
+    2015
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 1337,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.125,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 13.0
+  },
+  "assam|darrang": {
+   "state": "Assam",
+   "district": "Darrang",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1499,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 19.2
+  },
+  "assam|dhemaji": {
+   "state": "Assam",
+   "district": "Dhemaji",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1233,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 18.1
+  },
+  "assam|dhubri": {
+   "state": "Assam",
+   "district": "Dhubri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1606,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 14.5
+  },
+  "assam|dibrugarh": {
+   "state": "Assam",
+   "district": "Dibrugarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1726,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2011,
+   "worst_year_shortfall_percent": 33.8
+  },
+  "assam|goalpara": {
+   "state": "Assam",
+   "district": "Goalpara",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1656,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 13.7
+  },
+  "assam|golaghat": {
+   "state": "Assam",
+   "district": "Golaghat",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1959,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 20.8
+  },
+  "assam|hailakandi": {
+   "state": "Assam",
+   "district": "Hailakandi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1976,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1993,
+   "worst_year_shortfall_percent": 26.7
+  },
+  "assam|jorhat": {
+   "state": "Assam",
+   "district": "Jorhat",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1710,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 29.9
+  },
+  "assam|kamrup": {
+   "state": "Assam",
+   "district": "Kamrup",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1630,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2011,
+   "worst_year_shortfall_percent": 6.2
+  },
+  "assam|karbi anglong": {
+   "state": "Assam",
+   "district": "Karbi Anglong",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1514,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2011,
+   "worst_year_shortfall_percent": 20.2
+  },
+  "assam|karimganj": {
+   "state": "Assam",
+   "district": "Karimganj",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1850,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 19.0
+  },
+  "assam|kokrajhar": {
+   "state": "Assam",
+   "district": "Kokrajhar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1273,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 10.4
+  },
+  "assam|lakhimpur": {
+   "state": "Assam",
+   "district": "Lakhimpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1281,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 33.2
+  },
+  "assam|marigaon": {
+   "state": "Assam",
+   "district": "Marigaon",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1718,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 1994,
+   "worst_year_shortfall_percent": 17.8
+  },
+  "assam|nagaon": {
+   "state": "Assam",
+   "district": "Nagaon",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1780,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 28.8
+  },
+  "assam|nalbari": {
+   "state": "Assam",
+   "district": "Nalbari",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1441,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1994,
+   "worst_year_shortfall_percent": 13.7
+  },
+  "assam|north cachar hil": {
+   "state": "Assam",
+   "district": "North Cachar Hil",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1748,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 21.5
+  },
+  "assam|sibsagar": {
+   "state": "Assam",
+   "district": "Sibsagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1955,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 28.7
+  },
+  "assam|sonitpur": {
+   "state": "Assam",
+   "district": "Sonitpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1515,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 28.4
+  },
+  "assam|tinsukia": {
+   "state": "Assam",
+   "district": "Tinsukia",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1469,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 21.2
+  },
+  "assam|udalguri": {
+   "state": "Assam",
+   "district": "Udalguri",
+   "years": [
+    2005,
+    2015
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 1355,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 2.0
+  },
+  "bihar|araria": {
+   "state": "Bihar",
+   "district": "Araria",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1280,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 46.9
+  },
+  "bihar|arwal": {
+   "state": "Bihar",
+   "district": "Arwal",
+   "years": [
+    2003,
+    2015
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 2339,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 9.6
+  },
+  "bihar|aurangabad": {
+   "state": "Bihar",
+   "district": "Aurangabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2136,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 39.3
+  },
+  "bihar|banka": {
+   "state": "Bihar",
+   "district": "Banka",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 1811,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.19,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 70.3
+  },
+  "bihar|begusarai": {
+   "state": "Bihar",
+   "district": "Begusarai",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 946,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 76.3
+  },
+  "bihar|bhabhua / kaimur": {
+   "state": "Bihar",
+   "district": "Bhabhua / Kaimur",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 2362,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.333,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 57.5
+  },
+  "bihar|bhagalpur": {
+   "state": "Bihar",
+   "district": "Bhagalpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1407,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 67.0
+  },
+  "bihar|bhojpur": {
+   "state": "Bihar",
+   "district": "Bhojpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2288,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 84.4
+  },
+  "bihar|buxar": {
+   "state": "Bihar",
+   "district": "Buxar",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 2390,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.381,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 84.1
+  },
+  "bihar|champaran (east)": {
+   "state": "Bihar",
+   "district": "Champaran (East)",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1192,
+   "bad_seasons": 13,
+   "bad_season_rate": 0.565,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 67.3
+  },
+  "bihar|champaran (west)": {
+   "state": "Bihar",
+   "district": "Champaran (West)",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1681,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 54.4
+  },
+  "bihar|darbhanga": {
+   "state": "Bihar",
+   "district": "Darbhanga",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1040,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 58.7
+  },
+  "bihar|gaya": {
+   "state": "Bihar",
+   "district": "Gaya",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1756,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.435,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 88.5
+  },
+  "bihar|gopalganj": {
+   "state": "Bihar",
+   "district": "Gopalganj",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1333,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 57.7
+  },
+  "bihar|jamui": {
+   "state": "Bihar",
+   "district": "Jamui",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 1250,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.238,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 74.8
+  },
+  "bihar|jehanabad": {
+   "state": "Bihar",
+   "district": "Jehanabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1904,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 78.0
+  },
+  "bihar|katihar": {
+   "state": "Bihar",
+   "district": "Katihar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1488,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 43.6
+  },
+  "bihar|khagaria": {
+   "state": "Bihar",
+   "district": "Khagaria",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 917,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 78.6
+  },
+  "bihar|kishanganj": {
+   "state": "Bihar",
+   "district": "Kishanganj",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1231,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 41.2
+  },
+  "bihar|lakhisarai": {
+   "state": "Bihar",
+   "district": "Lakhisarai",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 1795,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.294,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 76.8
+  },
+  "bihar|madhepura": {
+   "state": "Bihar",
+   "district": "Madhepura",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1317,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 30.3
+  },
+  "bihar|madhubani": {
+   "state": "Bihar",
+   "district": "Madhubani",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1002,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.435,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 68.9
+  },
+  "bihar|mungair": {
+   "state": "Bihar",
+   "district": "Mungair",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1563,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 68.3
+  },
+  "bihar|muzaffarpur": {
+   "state": "Bihar",
+   "district": "Muzaffarpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1067,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.435,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 84.8
+  },
+  "bihar|nalanda": {
+   "state": "Bihar",
+   "district": "Nalanda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1519,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 84.1
+  },
+  "bihar|nawada": {
+   "state": "Bihar",
+   "district": "Nawada",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1656,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 76.9
+  },
+  "bihar|patna": {
+   "state": "Bihar",
+   "district": "Patna",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1958,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 73.2
+  },
+  "bihar|purnea": {
+   "state": "Bihar",
+   "district": "Purnea",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1348,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 35.5
+  },
+  "bihar|rohtas": {
+   "state": "Bihar",
+   "district": "Rohtas",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2629,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 34.9
+  },
+  "bihar|saharsa": {
+   "state": "Bihar",
+   "district": "Saharsa",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1246,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 34.1
+  },
+  "bihar|samastipur": {
+   "state": "Bihar",
+   "district": "Samastipur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1014,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 92.2
+  },
+  "bihar|saran": {
+   "state": "Bihar",
+   "district": "Saran",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1412,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 49.1
+  },
+  "bihar|sheikapura": {
+   "state": "Bihar",
+   "district": "Sheikapura",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 1902,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.412,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 78.5
+  },
+  "bihar|sheohar": {
+   "state": "Bihar",
+   "district": "Sheohar",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 1123,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.562,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 66.7
+  },
+  "bihar|sitamarhi": {
+   "state": "Bihar",
+   "district": "Sitamarhi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1051,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 63.8
+  },
+  "bihar|siwan": {
+   "state": "Bihar",
+   "district": "Siwan",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1242,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 84.6
+  },
+  "bihar|supaul": {
+   "state": "Bihar",
+   "district": "Supaul",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 1265,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.286,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 20.9
+  },
+  "bihar|vaishali": {
+   "state": "Bihar",
+   "district": "Vaishali",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1159,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 72.5
+  },
+  "chhattisgarh|bastar": {
+   "state": "Chhattisgarh",
+   "district": "Bastar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1172,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 56.7
+  },
+  "chhattisgarh|bilaspur": {
+   "state": "Chhattisgarh",
+   "district": "Bilaspur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1351,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 65.3
+  },
+  "chhattisgarh|dantewara": {
+   "state": "Chhattisgarh",
+   "district": "Dantewara",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1281,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.333,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 63.7
+  },
+  "chhattisgarh|dhamtari": {
+   "state": "Chhattisgarh",
+   "district": "Dhamtari",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1791,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.2,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 32.1
+  },
+  "chhattisgarh|durg": {
+   "state": "Chhattisgarh",
+   "district": "Durg",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1381,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 55.1
+  },
+  "chhattisgarh|janjgir": {
+   "state": "Chhattisgarh",
+   "district": "Janjgir",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1922,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 8.5
+  },
+  "chhattisgarh|jashpur": {
+   "state": "Chhattisgarh",
+   "district": "Jashpur",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1139,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.267,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 42.2
+  },
+  "chhattisgarh|kanker": {
+   "state": "Chhattisgarh",
+   "district": "Kanker",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1587,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.333,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 54.3
+  },
+  "chhattisgarh|kawardha": {
+   "state": "Chhattisgarh",
+   "district": "Kawardha",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1105,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.267,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 28.1
+  },
+  "chhattisgarh|korba": {
+   "state": "Chhattisgarh",
+   "district": "Korba",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1105,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.267,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 47.3
+  },
+  "chhattisgarh|koriya": {
+   "state": "Chhattisgarh",
+   "district": "Koriya",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1161,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.333,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 57.4
+  },
+  "chhattisgarh|mahasmund": {
+   "state": "Chhattisgarh",
+   "district": "Mahasmund",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1287,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.2,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 57.0
+  },
+  "chhattisgarh|raigarh": {
+   "state": "Chhattisgarh",
+   "district": "Raigarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1158,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 54.1
+  },
+  "chhattisgarh|raipur": {
+   "state": "Chhattisgarh",
+   "district": "Raipur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1375,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 62.2
+  },
+  "chhattisgarh|rajnandgaon": {
+   "state": "Chhattisgarh",
+   "district": "Rajnandgaon",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1158,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 55.8
+  },
+  "chhattisgarh|surguja": {
+   "state": "Chhattisgarh",
+   "district": "Surguja",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1086,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 38.0
+  },
+  "gujarat|ahmedabad": {
+   "state": "Gujarat",
+   "district": "Ahmedabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1809,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 67.5
+  },
+  "gujarat|anand": {
+   "state": "Gujarat",
+   "district": "Anand",
+   "years": [
+    2000,
+    2015
+   ],
+   "seasons_measured": 13,
+   "average_yield_kg_ha": 2125,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.077,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 15.6
+  },
+  "gujarat|bharuch": {
+   "state": "Gujarat",
+   "district": "Bharuch",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1352,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 26.2
+  },
+  "gujarat|bhavnagar": {
+   "state": "Gujarat",
+   "district": "Bhavnagar",
+   "years": [
+    1990,
+    2002
+   ],
+   "seasons_measured": 9,
+   "average_yield_kg_ha": 1903,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.333,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 57.1
+  },
+  "gujarat|dahod": {
+   "state": "Gujarat",
+   "district": "Dahod",
+   "years": [
+    2000,
+    2015
+   ],
+   "seasons_measured": 13,
+   "average_yield_kg_ha": 675,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.385,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 69.9
+  },
+  "gujarat|dangs": {
+   "state": "Gujarat",
+   "district": "Dangs",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1292,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 35.7
+  },
+  "gujarat|gandhinagar": {
+   "state": "Gujarat",
+   "district": "Gandhinagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2358,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 21.0
+  },
+  "gujarat|junagadh": {
+   "state": "Gujarat",
+   "district": "Junagadh",
+   "years": [
+    1990,
+    2011
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 1785,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.375,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 50.0
+  },
+  "gujarat|kheda": {
+   "state": "Gujarat",
+   "district": "Kheda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1967,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 71.8
+  },
+  "gujarat|mehsana": {
+   "state": "Gujarat",
+   "district": "Mehsana",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1846,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 63.9
+  },
+  "gujarat|narmada": {
+   "state": "Gujarat",
+   "district": "Narmada",
+   "years": [
+    2000,
+    2015
+   ],
+   "seasons_measured": 13,
+   "average_yield_kg_ha": 749,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.385,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 34.4
+  },
+  "gujarat|navsari": {
+   "state": "Gujarat",
+   "district": "Navsari",
+   "years": [
+    2000,
+    2015
+   ],
+   "seasons_measured": 13,
+   "average_yield_kg_ha": 2495,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 6.1
+  },
+  "gujarat|panchmahal": {
+   "state": "Gujarat",
+   "district": "Panchmahal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 805,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 90.5
+  },
+  "gujarat|sabarkantha": {
+   "state": "Gujarat",
+   "district": "Sabarkantha",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1786,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 48.8
+  },
+  "gujarat|surat": {
+   "state": "Gujarat",
+   "district": "Surat",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2123,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 18.2
+  },
+  "gujarat|surendranagar": {
+   "state": "Gujarat",
+   "district": "Surendranagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 20,
+   "average_yield_kg_ha": 1766,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.3,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 47.7
+  },
+  "gujarat|vadodara": {
+   "state": "Gujarat",
+   "district": "Vadodara",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1080,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 81.7
+  },
+  "gujarat|valsad": {
+   "state": "Gujarat",
+   "district": "Valsad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2088,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 33.3
+  },
+  "haryana|ambala": {
+   "state": "Haryana",
+   "district": "Ambala",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3171,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 12.2
+  },
+  "haryana|bhiwani": {
+   "state": "Haryana",
+   "district": "Bhiwani",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 2292,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.312,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 54.5
+  },
+  "haryana|faridabad": {
+   "state": "Haryana",
+   "district": "Faridabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2602,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 31.8
+  },
+  "haryana|fatehabad": {
+   "state": "Haryana",
+   "district": "Fatehabad",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 3674,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.062,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 18.5
+  },
+  "haryana|gurgaon": {
+   "state": "Haryana",
+   "district": "Gurgaon",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2869,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 25.3
+  },
+  "haryana|hissar": {
+   "state": "Haryana",
+   "district": "Hissar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2724,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 29.0
+  },
+  "haryana|jhajjar": {
+   "state": "Haryana",
+   "district": "Jhajjar",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 1863,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.188,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 49.6
+  },
+  "haryana|jind": {
+   "state": "Haryana",
+   "district": "Jind",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2448,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 32.2
+  },
+  "haryana|kaithal": {
+   "state": "Haryana",
+   "district": "Kaithal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2748,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 22.5
+  },
+  "haryana|karnal": {
+   "state": "Haryana",
+   "district": "Karnal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2882,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 18.0
+  },
+  "haryana|kurukshetra": {
+   "state": "Haryana",
+   "district": "Kurukshetra",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3388,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 19.9
+  },
+  "haryana|mewat": {
+   "state": "Haryana",
+   "district": "Mewat",
+   "years": [
+    2005,
+    2015
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 2844,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.125,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 10.8
+  },
+  "haryana|panchkula": {
+   "state": "Haryana",
+   "district": "Panchkula",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 2931,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.111,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 13.3
+  },
+  "haryana|panipat": {
+   "state": "Haryana",
+   "district": "Panipat",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2416,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 16.9
+  },
+  "haryana|rewari": {
+   "state": "Haryana",
+   "district": "Rewari",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 3515,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.286,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 40.0
+  },
+  "haryana|rohtak": {
+   "state": "Haryana",
+   "district": "Rohtak",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1863,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 51.2
+  },
+  "haryana|sirsa": {
+   "state": "Haryana",
+   "district": "Sirsa",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3338,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 28.2
+  },
+  "haryana|sonepat": {
+   "state": "Haryana",
+   "district": "Sonepat",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2222,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 30.1
+  },
+  "haryana|yamunanagar": {
+   "state": "Haryana",
+   "district": "Yamunanagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3268,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 28.3
+  },
+  "himachal pradesh|bilashpur": {
+   "state": "Himachal Pradesh",
+   "district": "Bilashpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1600,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 70.2
+  },
+  "himachal pradesh|chamba": {
+   "state": "Himachal Pradesh",
+   "district": "Chamba",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1354,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 20.3
+  },
+  "himachal pradesh|hamirpur": {
+   "state": "Himachal Pradesh",
+   "district": "Hamirpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1333,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 54.6
+  },
+  "himachal pradesh|kangra": {
+   "state": "Himachal Pradesh",
+   "district": "Kangra",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1412,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 39.8
+  },
+  "himachal pradesh|kinnaur": {
+   "state": "Himachal Pradesh",
+   "district": "Kinnaur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1426,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 34.9
+  },
+  "himachal pradesh|kullu": {
+   "state": "Himachal Pradesh",
+   "district": "Kullu",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1365,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 37.4
+  },
+  "himachal pradesh|mandi": {
+   "state": "Himachal Pradesh",
+   "district": "Mandi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1311,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 32.6
+  },
+  "himachal pradesh|shimla": {
+   "state": "Himachal Pradesh",
+   "district": "Shimla",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1068,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 1993,
+   "worst_year_shortfall_percent": 31.0
+  },
+  "himachal pradesh|sirmaur": {
+   "state": "Himachal Pradesh",
+   "district": "Sirmaur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1443,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 42.7
+  },
+  "himachal pradesh|solan": {
+   "state": "Himachal Pradesh",
+   "district": "Solan",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1988,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 20.9
+  },
+  "himachal pradesh|una": {
+   "state": "Himachal Pradesh",
+   "district": "Una",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2062,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 30.9
+  },
+  "jharkhand|bokaro": {
+   "state": "Jharkhand",
+   "district": "Bokaro",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 1390,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.353,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 65.2
+  },
+  "jharkhand|chatra": {
+   "state": "Jharkhand",
+   "district": "Chatra",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 1386,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.412,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 81.8
+  },
+  "jharkhand|devghar / deogarh": {
+   "state": "Jharkhand",
+   "district": "Devghar / Deogarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1603,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.316,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 83.3
+  },
+  "jharkhand|dhanbad": {
+   "state": "Jharkhand",
+   "district": "Dhanbad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1634,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.263,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 51.1
+  },
+  "jharkhand|gadva / garhwa": {
+   "state": "Jharkhand",
+   "district": "Gadva / Garhwa",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 1107,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.412,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 65.7
+  },
+  "jharkhand|giridih": {
+   "state": "Jharkhand",
+   "district": "Giridih",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1379,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.316,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 68.9
+  },
+  "jharkhand|godda": {
+   "state": "Jharkhand",
+   "district": "Godda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1535,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.368,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 72.1
+  },
+  "jharkhand|gumla": {
+   "state": "Jharkhand",
+   "district": "Gumla",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1084,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.316,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 93.4
+  },
+  "jharkhand|hazaribagh": {
+   "state": "Jharkhand",
+   "district": "Hazaribagh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1462,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.263,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 58.1
+  },
+  "jharkhand|jamtara": {
+   "state": "Jharkhand",
+   "district": "Jamtara",
+   "years": [
+    2001,
+    2015
+   ],
+   "seasons_measured": 11,
+   "average_yield_kg_ha": 1618,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.545,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 82.3
+  },
+  "jharkhand|khodrama / koderma": {
+   "state": "Jharkhand",
+   "district": "Khodrama / Koderma",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 1481,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.429,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 53.6
+  },
+  "jharkhand|latehar": {
+   "state": "Jharkhand",
+   "district": "Latehar",
+   "years": [
+    2000,
+    2015
+   ],
+   "seasons_measured": 12,
+   "average_yield_kg_ha": 1027,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.5,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 50.7
+  },
+  "jharkhand|lohardagga": {
+   "state": "Jharkhand",
+   "district": "Lohardagga",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1433,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.263,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 54.0
+  },
+  "jharkhand|pakund / pakur": {
+   "state": "Jharkhand",
+   "district": "Pakund / Pakur",
+   "years": [
+    2000,
+    2015
+   ],
+   "seasons_measured": 13,
+   "average_yield_kg_ha": 1679,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.385,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 45.5
+  },
+  "jharkhand|palamau": {
+   "state": "Jharkhand",
+   "district": "Palamau",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1415,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.5,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 89.6
+  },
+  "jharkhand|ranchi": {
+   "state": "Jharkhand",
+   "district": "Ranchi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1451,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.263,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 68.3
+  },
+  "jharkhand|sahebganj": {
+   "state": "Jharkhand",
+   "district": "Sahebganj",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1433,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.316,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 40.4
+  },
+  "jharkhand|santhal paragana / dumka": {
+   "state": "Jharkhand",
+   "district": "Santhal Paragana / Dumka",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1647,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.368,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 66.6
+  },
+  "jharkhand|sariakela / kharsawan": {
+   "state": "Jharkhand",
+   "district": "Sariakela / Kharsawan",
+   "years": [
+    2001,
+    2015
+   ],
+   "seasons_measured": 11,
+   "average_yield_kg_ha": 1593,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.364,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 71.2
+  },
+  "jharkhand|simdega": {
+   "state": "Jharkhand",
+   "district": "Simdega",
+   "years": [
+    2001,
+    2015
+   ],
+   "seasons_measured": 11,
+   "average_yield_kg_ha": 1526,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.545,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 54.8
+  },
+  "jharkhand|singhbhum east": {
+   "state": "Jharkhand",
+   "district": "Singhbhum East",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1518,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.263,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 62.9
+  },
+  "jharkhand|singhbhum west": {
+   "state": "Jharkhand",
+   "district": "Singhbhum West",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 1158,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.368,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 57.3
+  },
+  "karnataka|bagalkote": {
+   "state": "Karnataka",
+   "district": "Bagalkote",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 2605,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 7.1
+  },
+  "karnataka|bangalore (rural)": {
+   "state": "Karnataka",
+   "district": "Bangalore (Rural)",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2761,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 26.5
+  },
+  "karnataka|bangalore (urban)": {
+   "state": "Karnataka",
+   "district": "Bangalore (Urban)",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2800,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 27.8
+  },
+  "karnataka|belgaum": {
+   "state": "Karnataka",
+   "district": "Belgaum",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1548,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 69.5
+  },
+  "karnataka|bellary": {
+   "state": "Karnataka",
+   "district": "Bellary",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3228,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 11.6
+  },
+  "karnataka|bidar": {
+   "state": "Karnataka",
+   "district": "Bidar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 740,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 1994,
+   "worst_year_shortfall_percent": 56.5
+  },
+  "karnataka|bijapur": {
+   "state": "Karnataka",
+   "district": "Bijapur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 1972,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.182,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 47.5
+  },
+  "karnataka|chamaraja nagar": {
+   "state": "Karnataka",
+   "district": "Chamaraja Nagar",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 3040,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.133,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 13.3
+  },
+  "karnataka|chickmagalur": {
+   "state": "Karnataka",
+   "district": "Chickmagalur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2417,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 17.7
+  },
+  "karnataka|chitradurga": {
+   "state": "Karnataka",
+   "district": "Chitradurga",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2550,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 20.4
+  },
+  "karnataka|dakshina kannada": {
+   "state": "Karnataka",
+   "district": "Dakshina Kannada",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2231,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 8.8
+  },
+  "karnataka|davanagere": {
+   "state": "Karnataka",
+   "district": "Davanagere",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 3443,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.067,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 14.5
+  },
+  "karnataka|dharwad": {
+   "state": "Karnataka",
+   "district": "Dharwad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1066,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.478,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 78.9
+  },
+  "karnataka|gadag": {
+   "state": "Karnataka",
+   "district": "Gadag",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 2576,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.4,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 53.8
+  },
+  "karnataka|gulbarga": {
+   "state": "Karnataka",
+   "district": "Gulbarga",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1990,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 27.4
+  },
+  "karnataka|hassan": {
+   "state": "Karnataka",
+   "district": "Hassan",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2489,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 34.7
+  },
+  "karnataka|haveri": {
+   "state": "Karnataka",
+   "district": "Haveri",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1615,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.467,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 69.8
+  },
+  "karnataka|kodagu": {
+   "state": "Karnataka",
+   "district": "Kodagu",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2398,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 16.3
+  },
+  "karnataka|kolar": {
+   "state": "Karnataka",
+   "district": "Kolar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2208,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 34.7
+  },
+  "karnataka|koppal": {
+   "state": "Karnataka",
+   "district": "Koppal",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 3531,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.133,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 17.2
+  },
+  "karnataka|mandya": {
+   "state": "Karnataka",
+   "district": "Mandya",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3177,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 10.4
+  },
+  "karnataka|mysore": {
+   "state": "Karnataka",
+   "district": "Mysore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3048,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 10.7
+  },
+  "karnataka|raichur": {
+   "state": "Karnataka",
+   "district": "Raichur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2926,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 16.7
+  },
+  "karnataka|shimoge": {
+   "state": "Karnataka",
+   "district": "Shimoge",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2413,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 31.2
+  },
+  "karnataka|tumkur": {
+   "state": "Karnataka",
+   "district": "Tumkur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2664,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1994,
+   "worst_year_shortfall_percent": 10.0
+  },
+  "karnataka|udupi": {
+   "state": "Karnataka",
+   "district": "Udupi",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 2332,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 7.0
+  },
+  "karnataka|uttara kannada": {
+   "state": "Karnataka",
+   "district": "Uttara Kannada",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1804,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 35.4
+  },
+  "kerala|alappuzha": {
+   "state": "Kerala",
+   "district": "Alappuzha",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2522,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 28.5
+  },
+  "kerala|eranakulam": {
+   "state": "Kerala",
+   "district": "Eranakulam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1885,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 7.5
+  },
+  "kerala|idukki": {
+   "state": "Kerala",
+   "district": "Idukki",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2404,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 7.1
+  },
+  "kerala|kannur": {
+   "state": "Kerala",
+   "district": "Kannur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1828,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 7.8
+  },
+  "kerala|kasaragod": {
+   "state": "Kerala",
+   "district": "Kasaragod",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2058,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 6.2
+  },
+  "kerala|kollam": {
+   "state": "Kerala",
+   "district": "Kollam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2088,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 5.7
+  },
+  "kerala|kottayam": {
+   "state": "Kerala",
+   "district": "Kottayam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2554,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 11.2
+  },
+  "kerala|kozhikode": {
+   "state": "Kerala",
+   "district": "Kozhikode",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1332,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 17.6
+  },
+  "kerala|malappuram": {
+   "state": "Kerala",
+   "district": "Malappuram",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2034,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 3.8
+  },
+  "kerala|palakkad": {
+   "state": "Kerala",
+   "district": "Palakkad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2373,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 18.5
+  },
+  "kerala|pathanamthitta": {
+   "state": "Kerala",
+   "district": "Pathanamthitta",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2572,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 13.0
+  },
+  "kerala|thiruvananthapuram": {
+   "state": "Kerala",
+   "district": "Thiruvananthapuram",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2183,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 9.9
+  },
+  "kerala|thrissur": {
+   "state": "Kerala",
+   "district": "Thrissur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2321,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 4.6
+  },
+  "kerala|wayanad": {
+   "state": "Kerala",
+   "district": "Wayanad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2435,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 4.9
+  },
+  "madhya pradesh|anuppur": {
+   "state": "Madhya Pradesh",
+   "district": "Anuppur",
+   "years": [
+    2003,
+    2015
+   ],
+   "seasons_measured": 10,
+   "average_yield_kg_ha": 1032,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.2,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 50.3
+  },
+  "madhya pradesh|ashoknagar": {
+   "state": "Madhya Pradesh",
+   "district": "Ashoknagar",
+   "years": [
+    2003,
+    2015
+   ],
+   "seasons_measured": 10,
+   "average_yield_kg_ha": 1117,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.5,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 31.6
+  },
+  "madhya pradesh|balaghat": {
+   "state": "Madhya Pradesh",
+   "district": "Balaghat",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1257,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 39.6
+  },
+  "madhya pradesh|barwani": {
+   "state": "Madhya Pradesh",
+   "district": "Barwani",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 592,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.5,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 56.2
+  },
+  "madhya pradesh|betul": {
+   "state": "Madhya Pradesh",
+   "district": "Betul",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1155,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 47.6
+  },
+  "madhya pradesh|bhind": {
+   "state": "Madhya Pradesh",
+   "district": "Bhind",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2314,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 51.5
+  },
+  "madhya pradesh|bhopal": {
+   "state": "Madhya Pradesh",
+   "district": "Bhopal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 879,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 32.7
+  },
+  "madhya pradesh|burhanpur": {
+   "state": "Madhya Pradesh",
+   "district": "Burhanpur",
+   "years": [
+    2003,
+    2013
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 1111,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.375,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 35.8
+  },
+  "madhya pradesh|chhatarpur": {
+   "state": "Madhya Pradesh",
+   "district": "Chhatarpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 661,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 63.6
+  },
+  "madhya pradesh|chhindwara": {
+   "state": "Madhya Pradesh",
+   "district": "Chhindwara",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1027,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 39.8
+  },
+  "madhya pradesh|damoh": {
+   "state": "Madhya Pradesh",
+   "district": "Damoh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 724,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 53.7
+  },
+  "madhya pradesh|datia": {
+   "state": "Madhya Pradesh",
+   "district": "Datia",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1034,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 43.1
+  },
+  "madhya pradesh|dewas": {
+   "state": "Madhya Pradesh",
+   "district": "Dewas",
+   "years": [
+    1990,
+    2014
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 651,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.364,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 31.1
+  },
+  "madhya pradesh|dhar": {
+   "state": "Madhya Pradesh",
+   "district": "Dhar",
+   "years": [
+    1990,
+    2014
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 592,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.364,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 56.1
+  },
+  "madhya pradesh|dindori": {
+   "state": "Madhya Pradesh",
+   "district": "Dindori",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 905,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.357,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 36.4
+  },
+  "madhya pradesh|guna": {
+   "state": "Madhya Pradesh",
+   "district": "Guna",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 930,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 63.7
+  },
+  "madhya pradesh|gwalior": {
+   "state": "Madhya Pradesh",
+   "district": "Gwalior",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2084,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 59.2
+  },
+  "madhya pradesh|harda": {
+   "state": "Madhya Pradesh",
+   "district": "Harda",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 1652,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.429,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 50.1
+  },
+  "madhya pradesh|hoshangabad": {
+   "state": "Madhya Pradesh",
+   "district": "Hoshangabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1625,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 56.7
+  },
+  "madhya pradesh|jabalpur": {
+   "state": "Madhya Pradesh",
+   "district": "Jabalpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 859,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.478,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 54.4
+  },
+  "madhya pradesh|jhabua": {
+   "state": "Madhya Pradesh",
+   "district": "Jhabua",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 541,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.435,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 78.9
+  },
+  "madhya pradesh|katni": {
+   "state": "Madhya Pradesh",
+   "district": "Katni",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 936,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.357,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 58.9
+  },
+  "madhya pradesh|khandwa": {
+   "state": "Madhya Pradesh",
+   "district": "Khandwa",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 897,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 59.1
+  },
+  "madhya pradesh|khargone": {
+   "state": "Madhya Pradesh",
+   "district": "Khargone",
+   "years": [
+    1990,
+    2014
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 604,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.364,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 61.0
+  },
+  "madhya pradesh|mandla": {
+   "state": "Madhya Pradesh",
+   "district": "Mandla",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 752,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 51.0
+  },
+  "madhya pradesh|morena": {
+   "state": "Madhya Pradesh",
+   "district": "Morena",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2265,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 34.5
+  },
+  "madhya pradesh|narsinghpur": {
+   "state": "Madhya Pradesh",
+   "district": "Narsinghpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1171,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 39.2
+  },
+  "madhya pradesh|panna": {
+   "state": "Madhya Pradesh",
+   "district": "Panna",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 625,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 73.2
+  },
+  "madhya pradesh|raisen": {
+   "state": "Madhya Pradesh",
+   "district": "Raisen",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 954,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 41.2
+  },
+  "madhya pradesh|rajgarh": {
+   "state": "Madhya Pradesh",
+   "district": "Rajgarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 619,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 73.7
+  },
+  "madhya pradesh|ratlam": {
+   "state": "Madhya Pradesh",
+   "district": "Ratlam",
+   "years": [
+    1990,
+    2013
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 679,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.238,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 46.9
+  },
+  "madhya pradesh|rewa": {
+   "state": "Madhya Pradesh",
+   "district": "Rewa",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 840,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 53.7
+  },
+  "madhya pradesh|sagar": {
+   "state": "Madhya Pradesh",
+   "district": "Sagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 592,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.435,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 59.8
+  },
+  "madhya pradesh|satna": {
+   "state": "Madhya Pradesh",
+   "district": "Satna",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 895,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 74.0
+  },
+  "madhya pradesh|sehore": {
+   "state": "Madhya Pradesh",
+   "district": "Sehore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1182,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 40.8
+  },
+  "madhya pradesh|seoni": {
+   "state": "Madhya Pradesh",
+   "district": "Seoni",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1191,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.435,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 65.8
+  },
+  "madhya pradesh|shahdol": {
+   "state": "Madhya Pradesh",
+   "district": "Shahdol",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 989,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 53.3
+  },
+  "madhya pradesh|shajapur": {
+   "state": "Madhya Pradesh",
+   "district": "Shajapur",
+   "years": [
+    1990,
+    2013
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 616,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.429,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 43.0
+  },
+  "madhya pradesh|sheopur kalan": {
+   "state": "Madhya Pradesh",
+   "district": "Sheopur Kalan",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 2420,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.286,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 59.5
+  },
+  "madhya pradesh|shivpuri": {
+   "state": "Madhya Pradesh",
+   "district": "Shivpuri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1118,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 62.5
+  },
+  "madhya pradesh|sidhi": {
+   "state": "Madhya Pradesh",
+   "district": "Sidhi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 704,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 48.0
+  },
+  "madhya pradesh|tikamgarh": {
+   "state": "Madhya Pradesh",
+   "district": "Tikamgarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 595,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.478,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 75.0
+  },
+  "madhya pradesh|umaria": {
+   "state": "Madhya Pradesh",
+   "district": "Umaria",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 770,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.357,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 40.8
+  },
+  "madhya pradesh|vidisha": {
+   "state": "Madhya Pradesh",
+   "district": "Vidisha",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 694,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 51.9
+  },
+  "maharashtra|ahmednagar": {
+   "state": "Maharashtra",
+   "district": "Ahmednagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 960,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 80.8
+  },
+  "maharashtra|amarawati": {
+   "state": "Maharashtra",
+   "district": "Amarawati",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 616,
+   "bad_seasons": 13,
+   "bad_season_rate": 0.565,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 73.0
+  },
+  "maharashtra|aurangabad": {
+   "state": "Maharashtra",
+   "district": "Aurangabad",
+   "years": [
+    1990,
+    2010
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 769,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.4,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 56.3
+  },
+  "maharashtra|beed": {
+   "state": "Maharashtra",
+   "district": "Beed",
+   "years": [
+    1990,
+    2014
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 539,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.455,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 56.0
+  },
+  "maharashtra|bhandara": {
+   "state": "Maharashtra",
+   "district": "Bhandara",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1365,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 55.0
+  },
+  "maharashtra|buldhana": {
+   "state": "Maharashtra",
+   "district": "Buldhana",
+   "years": [
+    1990,
+    2002
+   ],
+   "seasons_measured": 10,
+   "average_yield_kg_ha": 769,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.3,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 41.3
+  },
+  "maharashtra|chandrapur": {
+   "state": "Maharashtra",
+   "district": "Chandrapur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1251,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 49.9
+  },
+  "maharashtra|dhule": {
+   "state": "Maharashtra",
+   "district": "Dhule",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 848,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.318,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 63.8
+  },
+  "maharashtra|gadchiroli": {
+   "state": "Maharashtra",
+   "district": "Gadchiroli",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1150,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 51.4
+  },
+  "maharashtra|gondia": {
+   "state": "Maharashtra",
+   "district": "Gondia",
+   "years": [
+    1999,
+    2015
+   ],
+   "seasons_measured": 14,
+   "average_yield_kg_ha": 1376,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.357,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 52.0
+  },
+  "maharashtra|hingoli": {
+   "state": "Maharashtra",
+   "district": "Hingoli",
+   "years": [
+    1999,
+    2012
+   ],
+   "seasons_measured": 11,
+   "average_yield_kg_ha": 474,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.545,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 60.6
+  },
+  "maharashtra|jalgaon": {
+   "state": "Maharashtra",
+   "district": "Jalgaon",
+   "years": [
+    1990,
+    2011
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 1030,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.294,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 64.1
+  },
+  "maharashtra|jalna": {
+   "state": "Maharashtra",
+   "district": "Jalna",
+   "years": [
+    1990,
+    2004
+   ],
+   "seasons_measured": 12,
+   "average_yield_kg_ha": 550,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.333,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 72.0
+  },
+  "maharashtra|kolhapur": {
+   "state": "Maharashtra",
+   "district": "Kolhapur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2561,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 15.8
+  },
+  "maharashtra|latur": {
+   "state": "Maharashtra",
+   "district": "Latur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 511,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 83.8
+  },
+  "maharashtra|nagpur": {
+   "state": "Maharashtra",
+   "district": "Nagpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1228,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 39.5
+  },
+  "maharashtra|nanded": {
+   "state": "Maharashtra",
+   "district": "Nanded",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 590,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.478,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 73.2
+  },
+  "maharashtra|nandurbar": {
+   "state": "Maharashtra",
+   "district": "Nandurbar",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 918,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.4,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 62.8
+  },
+  "maharashtra|nasik": {
+   "state": "Maharashtra",
+   "district": "Nasik",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1129,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 67.8
+  },
+  "maharashtra|osmanabad": {
+   "state": "Maharashtra",
+   "district": "Osmanabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 413,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.435,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 68.3
+  },
+  "maharashtra|parbhani": {
+   "state": "Maharashtra",
+   "district": "Parbhani",
+   "years": [
+    1990,
+    2013
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 492,
+   "bad_seasons": 10,
+   "bad_season_rate": 0.476,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 75.6
+  },
+  "maharashtra|pune": {
+   "state": "Maharashtra",
+   "district": "Pune",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1283,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 49.1
+  },
+  "maharashtra|raigad": {
+   "state": "Maharashtra",
+   "district": "Raigad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2426,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 13.8
+  },
+  "maharashtra|ratnagiri": {
+   "state": "Maharashtra",
+   "district": "Ratnagiri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2542,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 21.2
+  },
+  "maharashtra|sangli": {
+   "state": "Maharashtra",
+   "district": "Sangli",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2116,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1994,
+   "worst_year_shortfall_percent": 41.4
+  },
+  "maharashtra|satara": {
+   "state": "Maharashtra",
+   "district": "Satara",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1732,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 37.3
+  },
+  "maharashtra|sindhudurg": {
+   "state": "Maharashtra",
+   "district": "Sindhudurg",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2571,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 12.5
+  },
+  "maharashtra|solapur": {
+   "state": "Maharashtra",
+   "district": "Solapur",
+   "years": [
+    1990,
+    2014
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 726,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.5,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 82.0
+  },
+  "maharashtra|thane": {
+   "state": "Maharashtra",
+   "district": "Thane",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2133,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 42.1
+  },
+  "maharashtra|wardha": {
+   "state": "Maharashtra",
+   "district": "Wardha",
+   "years": [
+    1990,
+    2007
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 802,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.267,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 50.4
+  },
+  "maharashtra|washim": {
+   "state": "Maharashtra",
+   "district": "Washim",
+   "years": [
+    1999,
+    2011
+   ],
+   "seasons_measured": 9,
+   "average_yield_kg_ha": 724,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.444,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 50.9
+  },
+  "maharashtra|yeotmal": {
+   "state": "Maharashtra",
+   "district": "Yeotmal",
+   "years": [
+    1990,
+    2012
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 713,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.368,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 59.7
+  },
+  "orissa|angul": {
+   "state": "Orissa",
+   "district": "Angul",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1213,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.389,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 65.3
+  },
+  "orissa|balasore": {
+   "state": "Orissa",
+   "district": "Balasore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1477,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 37.6
+  },
+  "orissa|bargarh": {
+   "state": "Orissa",
+   "district": "Bargarh",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 2017,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.222,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 34.5
+  },
+  "orissa|bhadrak": {
+   "state": "Orissa",
+   "district": "Bhadrak",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1680,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.222,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 50.0
+  },
+  "orissa|bolangir": {
+   "state": "Orissa",
+   "district": "Bolangir",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1428,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 75.6
+  },
+  "orissa|boudh": {
+   "state": "Orissa",
+   "district": "Boudh",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1392,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.389,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 59.1
+  },
+  "orissa|cuttack": {
+   "state": "Orissa",
+   "district": "Cuttack",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1613,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 55.3
+  },
+  "orissa|deogarh": {
+   "state": "Orissa",
+   "district": "Deogarh",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1309,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.389,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 62.9
+  },
+  "orissa|dhenkanal": {
+   "state": "Orissa",
+   "district": "Dhenkanal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1564,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 55.5
+  },
+  "orissa|gajapati": {
+   "state": "Orissa",
+   "district": "Gajapati",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1510,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.278,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 47.2
+  },
+  "orissa|ganjam": {
+   "state": "Orissa",
+   "district": "Ganjam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1608,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 72.4
+  },
+  "orissa|jagatsinghapur": {
+   "state": "Orissa",
+   "district": "Jagatsinghapur",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1698,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.278,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 71.9
+  },
+  "orissa|jajapur": {
+   "state": "Orissa",
+   "district": "Jajapur",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1308,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.389,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 38.8
+  },
+  "orissa|jharsuguda": {
+   "state": "Orissa",
+   "district": "Jharsuguda",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1334,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.5,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 75.6
+  },
+  "orissa|kalahandi": {
+   "state": "Orissa",
+   "district": "Kalahandi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1300,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 66.4
+  },
+  "orissa|kendrapara": {
+   "state": "Orissa",
+   "district": "Kendrapara",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1326,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.222,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 53.6
+  },
+  "orissa|keonjhar": {
+   "state": "Orissa",
+   "district": "Keonjhar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1250,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 51.9
+  },
+  "orissa|khurda": {
+   "state": "Orissa",
+   "district": "Khurda",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1476,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.278,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 63.8
+  },
+  "orissa|koraput": {
+   "state": "Orissa",
+   "district": "Koraput",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1561,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 29.1
+  },
+  "orissa|malkangiri": {
+   "state": "Orissa",
+   "district": "Malkangiri",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1294,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.333,
+   "worst_year": 2011,
+   "worst_year_shortfall_percent": 61.7
+  },
+  "orissa|mayurbhanja": {
+   "state": "Orissa",
+   "district": "Mayurbhanja",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1337,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 44.2
+  },
+  "orissa|nawarangpur": {
+   "state": "Orissa",
+   "district": "Nawarangpur",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1467,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.222,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 58.5
+  },
+  "orissa|nayagarh": {
+   "state": "Orissa",
+   "district": "Nayagarh",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1371,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.389,
+   "worst_year": 2011,
+   "worst_year_shortfall_percent": 57.9
+  },
+  "orissa|nuapada": {
+   "state": "Orissa",
+   "district": "Nuapada",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1175,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.278,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 70.9
+  },
+  "orissa|phulbani ( kandhamal )": {
+   "state": "Orissa",
+   "district": "Phulbani ( Kandhamal )",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1295,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 48.5
+  },
+  "orissa|puri": {
+   "state": "Orissa",
+   "district": "Puri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1477,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 30.6
+  },
+  "orissa|rayagada": {
+   "state": "Orissa",
+   "district": "Rayagada",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1638,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.222,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 52.8
+  },
+  "orissa|sambalpur": {
+   "state": "Orissa",
+   "district": "Sambalpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1715,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 57.6
+  },
+  "orissa|sonepur": {
+   "state": "Orissa",
+   "district": "Sonepur",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 2112,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.222,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 39.6
+  },
+  "orissa|sundargarh": {
+   "state": "Orissa",
+   "district": "Sundargarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1136,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 61.6
+  },
+  "punjab|amritsar": {
+   "state": "Punjab",
+   "district": "Amritsar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2894,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 9.7
+  },
+  "punjab|barnala": {
+   "state": "Punjab",
+   "district": "Barnala",
+   "years": [
+    2006,
+    2015
+   ],
+   "seasons_measured": 7,
+   "average_yield_kg_ha": 4619,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 6.6
+  },
+  "punjab|bhatinda": {
+   "state": "Punjab",
+   "district": "Bhatinda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3950,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 9.3
+  },
+  "punjab|faridkot": {
+   "state": "Punjab",
+   "district": "Faridkot",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3830,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 19.5
+  },
+  "punjab|fatehgarh sahib": {
+   "state": "Punjab",
+   "district": "Fatehgarh Sahib",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 4042,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.048,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 11.1
+  },
+  "punjab|ferozpur": {
+   "state": "Punjab",
+   "district": "Ferozpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3714,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 9.8
+  },
+  "punjab|gurdaspur": {
+   "state": "Punjab",
+   "district": "Gurdaspur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2942,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 19.7
+  },
+  "punjab|hoshiarpur": {
+   "state": "Punjab",
+   "district": "Hoshiarpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3148,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 6.7
+  },
+  "punjab|jalandhar": {
+   "state": "Punjab",
+   "district": "Jalandhar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3539,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 10.0
+  },
+  "punjab|kapurthala": {
+   "state": "Punjab",
+   "district": "Kapurthala",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3492,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 16.4
+  },
+  "punjab|ludhiana": {
+   "state": "Punjab",
+   "district": "Ludhiana",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 4095,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 14.5
+  },
+  "punjab|mansa": {
+   "state": "Punjab",
+   "district": "Mansa",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 3741,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.143,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 28.3
+  },
+  "punjab|moga": {
+   "state": "Punjab",
+   "district": "Moga",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 4183,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.056,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 10.8
+  },
+  "punjab|patiala": {
+   "state": "Punjab",
+   "district": "Patiala",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3675,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 14.1
+  },
+  "punjab|roopnagar": {
+   "state": "Punjab",
+   "district": "Roopnagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3427,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 13.1
+  },
+  "punjab|s.a.s nagar": {
+   "state": "Punjab",
+   "district": "S.A.S Nagar",
+   "years": [
+    2005,
+    2015
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 3458,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.125,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 11.7
+  },
+  "punjab|s.b.s nagar": {
+   "state": "Punjab",
+   "district": "S.B.S Nagar",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 3708,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.056,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 10.5
+  },
+  "punjab|sangrur": {
+   "state": "Punjab",
+   "district": "Sangrur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 4149,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 9.4
+  },
+  "punjab|shri mukatsar sahib": {
+   "state": "Punjab",
+   "district": "Shri Mukatsar Sahib",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 3724,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.111,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 18.7
+  },
+  "punjab|taran taran": {
+   "state": "Punjab",
+   "district": "Taran Taran",
+   "years": [
+    2005,
+    2015
+   ],
+   "seasons_measured": 8,
+   "average_yield_kg_ha": 3051,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.125,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 13.1
+  },
+  "rajasthan|ajmer": {
+   "state": "Rajasthan",
+   "district": "Ajmer",
+   "years": [
+    1990,
+    2014
+   ],
+   "seasons_measured": 20,
+   "average_yield_kg_ha": 1383,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.25,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 45.1
+  },
+  "rajasthan|alwar": {
+   "state": "Rajasthan",
+   "district": "Alwar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1484,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 38.7
+  },
+  "rajasthan|banswara": {
+   "state": "Rajasthan",
+   "district": "Banswara",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 698,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.478,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 93.3
+  },
+  "rajasthan|baran": {
+   "state": "Rajasthan",
+   "district": "Baran",
+   "years": [
+    1991,
+    2015
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 1814,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.273,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 41.2
+  },
+  "rajasthan|bharatpur": {
+   "state": "Rajasthan",
+   "district": "Bharatpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1545,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 75.2
+  },
+  "rajasthan|bhilwara": {
+   "state": "Rajasthan",
+   "district": "Bhilwara",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 1495,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.273,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 39.6
+  },
+  "rajasthan|bikaner": {
+   "state": "Rajasthan",
+   "district": "Bikaner",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1528,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.2,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 42.7
+  },
+  "rajasthan|bundi": {
+   "state": "Rajasthan",
+   "district": "Bundi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1589,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 59.4
+  },
+  "rajasthan|chittorgarh": {
+   "state": "Rajasthan",
+   "district": "Chittorgarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1414,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 29.3
+  },
+  "rajasthan|dholpur": {
+   "state": "Rajasthan",
+   "district": "Dholpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1484,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 40.4
+  },
+  "rajasthan|dungarpur": {
+   "state": "Rajasthan",
+   "district": "Dungarpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 657,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.478,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 83.7
+  },
+  "rajasthan|ganganagar": {
+   "state": "Rajasthan",
+   "district": "Ganganagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2448,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 52.9
+  },
+  "rajasthan|hanumangarh": {
+   "state": "Rajasthan",
+   "district": "Hanumangarh",
+   "years": [
+    1994,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 3047,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.368,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 35.4
+  },
+  "rajasthan|jhalawar": {
+   "state": "Rajasthan",
+   "district": "Jhalawar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 1585,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.364,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 41.1
+  },
+  "rajasthan|karoli": {
+   "state": "Rajasthan",
+   "district": "Karoli",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1136,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.4,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 66.3
+  },
+  "rajasthan|kota": {
+   "state": "Rajasthan",
+   "district": "Kota",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1949,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 45.5
+  },
+  "rajasthan|pali": {
+   "state": "Rajasthan",
+   "district": "Pali",
+   "years": [
+    1990,
+    1999
+   ],
+   "seasons_measured": 7,
+   "average_yield_kg_ha": 1126,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.143,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 27.5
+  },
+  "rajasthan|rajsamand": {
+   "state": "Rajasthan",
+   "district": "Rajsamand",
+   "years": [
+    1991,
+    2015
+   ],
+   "seasons_measured": 22,
+   "average_yield_kg_ha": 1493,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.227,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 40.8
+  },
+  "rajasthan|sirohi": {
+   "state": "Rajasthan",
+   "district": "Sirohi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 12,
+   "average_yield_kg_ha": 1209,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.333,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 34.4
+  },
+  "rajasthan|swami madhopur": {
+   "state": "Rajasthan",
+   "district": "Swami Madhopur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1414,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 28.2
+  },
+  "rajasthan|tonk": {
+   "state": "Rajasthan",
+   "district": "Tonk",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 7,
+   "average_yield_kg_ha": 1224,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.429,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 37.1
+  },
+  "rajasthan|udaipur": {
+   "state": "Rajasthan",
+   "district": "Udaipur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 762,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 1993,
+   "worst_year_shortfall_percent": 71.3
+  },
+  "tamil nadu|chengalpattu mgr / kancheepuram": {
+   "state": "Tamil Nadu",
+   "district": "Chengalpattu Mgr / Kancheepuram",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3519,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 15.6
+  },
+  "tamil nadu|chidambanar / toothukudi": {
+   "state": "Tamil Nadu",
+   "district": "Chidambanar / Toothukudi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 4244,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2011,
+   "worst_year_shortfall_percent": 27.8
+  },
+  "tamil nadu|coimbatore": {
+   "state": "Tamil Nadu",
+   "district": "Coimbatore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3542,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 46.3
+  },
+  "tamil nadu|dharmapuri": {
+   "state": "Tamil Nadu",
+   "district": "Dharmapuri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3662,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 26.9
+  },
+  "tamil nadu|dindigul anna": {
+   "state": "Tamil Nadu",
+   "district": "Dindigul Anna",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 4345,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 37.0
+  },
+  "tamil nadu|kanyakumari": {
+   "state": "Tamil Nadu",
+   "district": "Kanyakumari",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 4200,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 28.4
+  },
+  "tamil nadu|karur": {
+   "state": "Tamil Nadu",
+   "district": "Karur",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 3697,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.235,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 29.9
+  },
+  "tamil nadu|krishnagiri": {
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "years": [
+    2003,
+    2015
+   ],
+   "seasons_measured": 10,
+   "average_yield_kg_ha": 3667,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 4.5
+  },
+  "tamil nadu|madurai": {
+   "state": "Tamil Nadu",
+   "district": "Madurai",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3786,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 39.5
+  },
+  "tamil nadu|nagapattinam": {
+   "state": "Tamil Nadu",
+   "district": "Nagapattinam",
+   "years": [
+    1992,
+    2015
+   ],
+   "seasons_measured": 21,
+   "average_yield_kg_ha": 2408,
+   "bad_seasons": 11,
+   "bad_season_rate": 0.524,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 62.1
+  },
+  "tamil nadu|namakkal": {
+   "state": "Tamil Nadu",
+   "district": "Namakkal",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 4228,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.294,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 22.7
+  },
+  "tamil nadu|north arcot / vellore": {
+   "state": "Tamil Nadu",
+   "district": "North Arcot / Vellore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3508,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 19.1
+  },
+  "tamil nadu|perambular": {
+   "state": "Tamil Nadu",
+   "district": "Perambular",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 3228,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.176,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 44.4
+  },
+  "tamil nadu|periyar (erode)": {
+   "state": "Tamil Nadu",
+   "district": "Periyar (Erode)",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 4348,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 11.4
+  },
+  "tamil nadu|pudukkottai": {
+   "state": "Tamil Nadu",
+   "district": "Pudukkottai",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2704,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 56.5
+  },
+  "tamil nadu|ramananthapuram": {
+   "state": "Tamil Nadu",
+   "district": "Ramananthapuram",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1612,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 94.2
+  },
+  "tamil nadu|salem": {
+   "state": "Tamil Nadu",
+   "district": "Salem",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3961,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 22.1
+  },
+  "tamil nadu|sivagangai / pasumpon": {
+   "state": "Tamil Nadu",
+   "district": "Sivagangai / Pasumpon",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2084,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 72.9
+  },
+  "tamil nadu|south arcot / cuddalore": {
+   "state": "Tamil Nadu",
+   "district": "South Arcot / Cuddalore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3153,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 39.5
+  },
+  "tamil nadu|thanjavur": {
+   "state": "Tamil Nadu",
+   "district": "Thanjavur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3113,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 35.7
+  },
+  "tamil nadu|the nilgiris": {
+   "state": "Tamil Nadu",
+   "district": "The Nilgiris",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3343,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1993,
+   "worst_year_shortfall_percent": 41.2
+  },
+  "tamil nadu|theni": {
+   "state": "Tamil Nadu",
+   "district": "Theni",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 4382,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.059,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 17.6
+  },
+  "tamil nadu|thirunelveli": {
+   "state": "Tamil Nadu",
+   "district": "Thirunelveli",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 4230,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 14.2
+  },
+  "tamil nadu|thiruvallur": {
+   "state": "Tamil Nadu",
+   "district": "Thiruvallur",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 3533,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.353,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 24.0
+  },
+  "tamil nadu|thiruvannamalai": {
+   "state": "Tamil Nadu",
+   "district": "Thiruvannamalai",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3189,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 13.8
+  },
+  "tamil nadu|tiruchirapalli / trichy": {
+   "state": "Tamil Nadu",
+   "district": "Tiruchirapalli / Trichy",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3680,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 28.8
+  },
+  "tamil nadu|tiruvarur": {
+   "state": "Tamil Nadu",
+   "district": "Tiruvarur",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 2568,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.353,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 72.8
+  },
+  "tamil nadu|villupuram": {
+   "state": "Tamil Nadu",
+   "district": "Villupuram",
+   "years": [
+    1994,
+    2015
+   ],
+   "seasons_measured": 19,
+   "average_yield_kg_ha": 3493,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.053,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 14.3
+  },
+  "tamil nadu|virudhunagar / kamarajar": {
+   "state": "Tamil Nadu",
+   "district": "Virudhunagar / Kamarajar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3133,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.391,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 70.2
+  },
+  "telangana|adilabad": {
+   "state": "Telangana",
+   "district": "Adilabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2138,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 36.7
+  },
+  "telangana|karimnagar": {
+   "state": "Telangana",
+   "district": "Karimnagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 3082,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 21.5
+  },
+  "telangana|khammam": {
+   "state": "Telangana",
+   "district": "Khammam",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2657,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 33.5
+  },
+  "telangana|mahabubnagar": {
+   "state": "Telangana",
+   "district": "Mahabubnagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2287,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1993,
+   "worst_year_shortfall_percent": 17.5
+  },
+  "telangana|medak": {
+   "state": "Telangana",
+   "district": "Medak",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2519,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 17.0
+  },
+  "telangana|nalgonda": {
+   "state": "Telangana",
+   "district": "Nalgonda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2886,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 16.9
+  },
+  "telangana|nizamabad": {
+   "state": "Telangana",
+   "district": "Nizamabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2840,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 36.1
+  },
+  "telangana|rangareddy": {
+   "state": "Telangana",
+   "district": "Rangareddy",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2428,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 18.8
+  },
+  "telangana|warangal": {
+   "state": "Telangana",
+   "district": "Warangal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2718,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 18.2
+  },
+  "uttar pradesh|agra": {
+   "state": "Uttar Pradesh",
+   "district": "Agra",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2059,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 14.7
+  },
+  "uttar pradesh|aligarh": {
+   "state": "Uttar Pradesh",
+   "district": "Aligarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1949,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 23.5
+  },
+  "uttar pradesh|allahabad": {
+   "state": "Uttar Pradesh",
+   "district": "Allahabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2043,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 27.7
+  },
+  "uttar pradesh|ambedkar nagar": {
+   "state": "Uttar Pradesh",
+   "district": "Ambedkar Nagar",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 2457,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.294,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 22.8
+  },
+  "uttar pradesh|amroha/j.b.fulenagar": {
+   "state": "Uttar Pradesh",
+   "district": "Amroha/J.B.Fulenagar",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 2179,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2012,
+   "worst_year_shortfall_percent": 9.4
+  },
+  "uttar pradesh|auraiya": {
+   "state": "Uttar Pradesh",
+   "district": "Auraiya",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 2676,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.125,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 25.2
+  },
+  "uttar pradesh|azamgarh": {
+   "state": "Uttar Pradesh",
+   "district": "Azamgarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1850,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 54.1
+  },
+  "uttar pradesh|bagpat": {
+   "state": "Uttar Pradesh",
+   "district": "Bagpat",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 2598,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.188,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 15.4
+  },
+  "uttar pradesh|bahraich": {
+   "state": "Uttar Pradesh",
+   "district": "Bahraich",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1776,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 23.6
+  },
+  "uttar pradesh|ballia": {
+   "state": "Uttar Pradesh",
+   "district": "Ballia",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1745,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 68.0
+  },
+  "uttar pradesh|balrampur": {
+   "state": "Uttar Pradesh",
+   "district": "Balrampur",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 1878,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.312,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 55.8
+  },
+  "uttar pradesh|banda": {
+   "state": "Uttar Pradesh",
+   "district": "Banda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1171,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 35.0
+  },
+  "uttar pradesh|barabanki": {
+   "state": "Uttar Pradesh",
+   "district": "Barabanki",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2223,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 34.2
+  },
+  "uttar pradesh|bareilly": {
+   "state": "Uttar Pradesh",
+   "district": "Bareilly",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2018,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 12.3
+  },
+  "uttar pradesh|basti": {
+   "state": "Uttar Pradesh",
+   "district": "Basti",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1846,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 48.0
+  },
+  "uttar pradesh|bijnor": {
+   "state": "Uttar Pradesh",
+   "district": "Bijnor",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2667,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 10.3
+  },
+  "uttar pradesh|budaun": {
+   "state": "Uttar Pradesh",
+   "district": "Budaun",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1768,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 18.7
+  },
+  "uttar pradesh|buland shahar": {
+   "state": "Uttar Pradesh",
+   "district": "Buland Shahar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2248,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 17.3
+  },
+  "uttar pradesh|chandauli": {
+   "state": "Uttar Pradesh",
+   "district": "Chandauli",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 2638,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.25,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 31.4
+  },
+  "uttar pradesh|chitrakoot": {
+   "state": "Uttar Pradesh",
+   "district": "Chitrakoot",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 948,
+   "bad_seasons": 9,
+   "bad_season_rate": 0.562,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 53.5
+  },
+  "uttar pradesh|deoria": {
+   "state": "Uttar Pradesh",
+   "district": "Deoria",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1928,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 65.3
+  },
+  "uttar pradesh|etah": {
+   "state": "Uttar Pradesh",
+   "district": "Etah",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1969,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 36.2
+  },
+  "uttar pradesh|etawah": {
+   "state": "Uttar Pradesh",
+   "district": "Etawah",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2418,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 19.7
+  },
+  "uttar pradesh|faizabad": {
+   "state": "Uttar Pradesh",
+   "district": "Faizabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2205,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 31.5
+  },
+  "uttar pradesh|farrukhabad": {
+   "state": "Uttar Pradesh",
+   "district": "Farrukhabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2127,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 35.5
+  },
+  "uttar pradesh|fatehpur": {
+   "state": "Uttar Pradesh",
+   "district": "Fatehpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1918,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 1994,
+   "worst_year_shortfall_percent": 30.9
+  },
+  "uttar pradesh|firozabad": {
+   "state": "Uttar Pradesh",
+   "district": "Firozabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2239,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 18.8
+  },
+  "uttar pradesh|g.b.nagar": {
+   "state": "Uttar Pradesh",
+   "district": "G.B.Nagar",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 2336,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.25,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 14.4
+  },
+  "uttar pradesh|ghaziabad": {
+   "state": "Uttar Pradesh",
+   "district": "Ghaziabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2360,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 13.4
+  },
+  "uttar pradesh|ghazipur": {
+   "state": "Uttar Pradesh",
+   "district": "Ghazipur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2016,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 54.1
+  },
+  "uttar pradesh|gonda": {
+   "state": "Uttar Pradesh",
+   "district": "Gonda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1881,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 36.4
+  },
+  "uttar pradesh|gorakhpur": {
+   "state": "Uttar Pradesh",
+   "district": "Gorakhpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1780,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 39.3
+  },
+  "uttar pradesh|hamirpur": {
+   "state": "Uttar Pradesh",
+   "district": "Hamirpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1123,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 38.7
+  },
+  "uttar pradesh|hardoi": {
+   "state": "Uttar Pradesh",
+   "district": "Hardoi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2023,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 18.6
+  },
+  "uttar pradesh|hathras": {
+   "state": "Uttar Pradesh",
+   "district": "Hathras",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 1995,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.312,
+   "worst_year": 2001,
+   "worst_year_shortfall_percent": 33.1
+  },
+  "uttar pradesh|jalaun": {
+   "state": "Uttar Pradesh",
+   "district": "Jalaun",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1070,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2007,
+   "worst_year_shortfall_percent": 51.1
+  },
+  "uttar pradesh|jaunpur": {
+   "state": "Uttar Pradesh",
+   "district": "Jaunpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2014,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 47.8
+  },
+  "uttar pradesh|jhansi": {
+   "state": "Uttar Pradesh",
+   "district": "Jhansi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1270,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.304,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 38.5
+  },
+  "uttar pradesh|kannauj": {
+   "state": "Uttar Pradesh",
+   "district": "Kannauj",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 2429,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.188,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 27.8
+  },
+  "uttar pradesh|kanpur dehat": {
+   "state": "Uttar Pradesh",
+   "district": "Kanpur Dehat",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2206,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 16.2
+  },
+  "uttar pradesh|kanpur nagar": {
+   "state": "Uttar Pradesh",
+   "district": "Kanpur Nagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2006,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 26.4
+  },
+  "uttar pradesh|kheri": {
+   "state": "Uttar Pradesh",
+   "district": "Kheri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2283,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 17.7
+  },
+  "uttar pradesh|kushambi": {
+   "state": "Uttar Pradesh",
+   "district": "Kushambi",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 1922,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.125,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 25.9
+  },
+  "uttar pradesh|kushi nagar / padrauna": {
+   "state": "Uttar Pradesh",
+   "district": "Kushi Nagar / Padrauna",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 2440,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.222,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 34.3
+  },
+  "uttar pradesh|lalitpur": {
+   "state": "Uttar Pradesh",
+   "district": "Lalitpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 649,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 86.7
+  },
+  "uttar pradesh|lucknow": {
+   "state": "Uttar Pradesh",
+   "district": "Lucknow",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1811,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 24.8
+  },
+  "uttar pradesh|mahoba": {
+   "state": "Uttar Pradesh",
+   "district": "Mahoba",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 1177,
+   "bad_seasons": 7,
+   "bad_season_rate": 0.389,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 47.1
+  },
+  "uttar pradesh|mahrajgani": {
+   "state": "Uttar Pradesh",
+   "district": "Mahrajgani",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2354,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 14.4
+  },
+  "uttar pradesh|mainpuri": {
+   "state": "Uttar Pradesh",
+   "district": "Mainpuri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2203,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 19.8
+  },
+  "uttar pradesh|mathura": {
+   "state": "Uttar Pradesh",
+   "district": "Mathura",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2220,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 25.3
+  },
+  "uttar pradesh|mau": {
+   "state": "Uttar Pradesh",
+   "district": "Mau",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1774,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2006,
+   "worst_year_shortfall_percent": 39.7
+  },
+  "uttar pradesh|meerut": {
+   "state": "Uttar Pradesh",
+   "district": "Meerut",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2424,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 10.7
+  },
+  "uttar pradesh|mirzpur": {
+   "state": "Uttar Pradesh",
+   "district": "Mirzpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1898,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 48.4
+  },
+  "uttar pradesh|moradabad": {
+   "state": "Uttar Pradesh",
+   "district": "Moradabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2267,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 21.3
+  },
+  "uttar pradesh|muzaffarnagar": {
+   "state": "Uttar Pradesh",
+   "district": "Muzaffarnagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2450,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 16.3
+  },
+  "uttar pradesh|pilibhit": {
+   "state": "Uttar Pradesh",
+   "district": "Pilibhit",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2676,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 11.5
+  },
+  "uttar pradesh|pratapgarh": {
+   "state": "Uttar Pradesh",
+   "district": "Pratapgarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1961,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 23.9
+  },
+  "uttar pradesh|rae-bareily": {
+   "state": "Uttar Pradesh",
+   "district": "Rae-Bareily",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1956,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 12.5
+  },
+  "uttar pradesh|rampur": {
+   "state": "Uttar Pradesh",
+   "district": "Rampur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2240,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 29.1
+  },
+  "uttar pradesh|saharanpur": {
+   "state": "Uttar Pradesh",
+   "district": "Saharanpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2361,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1993,
+   "worst_year_shortfall_percent": 21.5
+  },
+  "uttar pradesh|santh kabir nagar": {
+   "state": "Uttar Pradesh",
+   "district": "Santh Kabir Nagar",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 1871,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.312,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 53.8
+  },
+  "uttar pradesh|santh ravi das nagar / bhadoi": {
+   "state": "Uttar Pradesh",
+   "district": "Santh Ravi Das Nagar / Bhadoi",
+   "years": [
+    1995,
+    2015
+   ],
+   "seasons_measured": 18,
+   "average_yield_kg_ha": 2099,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.278,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 73.2
+  },
+  "uttar pradesh|shahjahanpur": {
+   "state": "Uttar Pradesh",
+   "district": "Shahjahanpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2426,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 1998,
+   "worst_year_shortfall_percent": 14.4
+  },
+  "uttar pradesh|shravasti": {
+   "state": "Uttar Pradesh",
+   "district": "Shravasti",
+   "years": [
+    1997,
+    2015
+   ],
+   "seasons_measured": 16,
+   "average_yield_kg_ha": 1826,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.188,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 49.4
+  },
+  "uttar pradesh|sidharthnagar": {
+   "state": "Uttar Pradesh",
+   "district": "Sidharthnagar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1792,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 56.1
+  },
+  "uttar pradesh|sitapur": {
+   "state": "Uttar Pradesh",
+   "district": "Sitapur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1830,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 29.3
+  },
+  "uttar pradesh|sonbhadra": {
+   "state": "Uttar Pradesh",
+   "district": "Sonbhadra",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1438,
+   "bad_seasons": 8,
+   "bad_season_rate": 0.348,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 71.4
+  },
+  "uttar pradesh|sultanpur": {
+   "state": "Uttar Pradesh",
+   "district": "Sultanpur",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2040,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2014,
+   "worst_year_shortfall_percent": 27.8
+  },
+  "uttar pradesh|unnao": {
+   "state": "Uttar Pradesh",
+   "district": "Unnao",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1624,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 27.4
+  },
+  "uttar pradesh|varanasi": {
+   "state": "Uttar Pradesh",
+   "district": "Varanasi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2129,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 75.0
+  },
+  "uttarakhand|almorah": {
+   "state": "Uttarakhand",
+   "district": "Almorah",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1069,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 38.5
+  },
+  "uttarakhand|bageshwar": {
+   "state": "Uttarakhand",
+   "district": "Bageshwar",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1372,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.267,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 35.7
+  },
+  "uttarakhand|chamoli": {
+   "state": "Uttarakhand",
+   "district": "Chamoli",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1291,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 16.6
+  },
+  "uttarakhand|champavat": {
+   "state": "Uttarakhand",
+   "district": "Champavat",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1232,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.133,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 25.8
+  },
+  "uttarakhand|dehradun": {
+   "state": "Uttarakhand",
+   "district": "Dehradun",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1937,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 12.0
+  },
+  "uttarakhand|garhwal": {
+   "state": "Uttarakhand",
+   "district": "Garhwal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1079,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 33.6
+  },
+  "uttarakhand|haridwar": {
+   "state": "Uttarakhand",
+   "district": "Haridwar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2158,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 27.5
+  },
+  "uttarakhand|nainital": {
+   "state": "Uttarakhand",
+   "district": "Nainital",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2654,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 17.9
+  },
+  "uttarakhand|pithorgarh": {
+   "state": "Uttarakhand",
+   "district": "Pithorgarh",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1267,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 15.3
+  },
+  "uttarakhand|rudraprayag": {
+   "state": "Uttarakhand",
+   "district": "Rudraprayag",
+   "years": [
+    1998,
+    2015
+   ],
+   "seasons_measured": 15,
+   "average_yield_kg_ha": 1377,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2011,
+   "worst_year_shortfall_percent": 8.9
+  },
+  "uttarakhand|tehri garhwal": {
+   "state": "Uttarakhand",
+   "district": "Tehri Garhwal",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1446,
+   "bad_seasons": 3,
+   "bad_season_rate": 0.13,
+   "worst_year": 2003,
+   "worst_year_shortfall_percent": 27.6
+  },
+  "uttarakhand|udham singh nagar": {
+   "state": "Uttarakhand",
+   "district": "Udham Singh Nagar",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 2908,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.059,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 10.9
+  },
+  "uttarakhand|uttar kashi": {
+   "state": "Uttarakhand",
+   "district": "Uttar Kashi",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1521,
+   "bad_seasons": 4,
+   "bad_season_rate": 0.174,
+   "worst_year": 2002,
+   "worst_year_shortfall_percent": 29.3
+  },
+  "west bengal|24-paraganas north": {
+   "state": "West Bengal",
+   "district": "24-Paraganas North",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2599,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 6.9
+  },
+  "west bengal|24-paraganas south": {
+   "state": "West Bengal",
+   "district": "24-Paraganas South",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2041,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1997,
+   "worst_year_shortfall_percent": 15.6
+  },
+  "west bengal|bankura": {
+   "state": "West Bengal",
+   "district": "Bankura",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2584,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 6.7
+  },
+  "west bengal|birbhum": {
+   "state": "West Bengal",
+   "district": "Birbhum",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2773,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 13.4
+  },
+  "west bengal|burdwan": {
+   "state": "West Bengal",
+   "district": "Burdwan",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2935,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2000,
+   "worst_year_shortfall_percent": 7.6
+  },
+  "west bengal|cooch behar": {
+   "state": "West Bengal",
+   "district": "Cooch Behar",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1777,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2008,
+   "worst_year_shortfall_percent": 13.1
+  },
+  "west bengal|dakshin dinajpur": {
+   "state": "West Bengal",
+   "district": "Dakshin Dinajpur",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 2448,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 7.1
+  },
+  "west bengal|darjeeling": {
+   "state": "West Bengal",
+   "district": "Darjeeling",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1714,
+   "bad_seasons": 5,
+   "bad_season_rate": 0.217,
+   "worst_year": 1996,
+   "worst_year_shortfall_percent": 26.8
+  },
+  "west bengal|east midnapore / purba midnapore": {
+   "state": "West Bengal",
+   "district": "East Midnapore / Purba Midnapore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2247,
+   "bad_seasons": 2,
+   "bad_season_rate": 0.087,
+   "worst_year": 2005,
+   "worst_year_shortfall_percent": 22.8
+  },
+  "west bengal|hooghly": {
+   "state": "West Bengal",
+   "district": "Hooghly",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2690,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 1995,
+   "worst_year_shortfall_percent": 6.9
+  },
+  "west bengal|jalpaiguri": {
+   "state": "West Bengal",
+   "district": "Jalpaiguri",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1626,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1994,
+   "worst_year_shortfall_percent": 14.9
+  },
+  "west bengal|jhargram": {
+   "state": "West Bengal",
+   "district": "Jhargram",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2116,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2015,
+   "worst_year_shortfall_percent": 24.6
+  },
+  "west bengal|malda": {
+   "state": "West Bengal",
+   "district": "Malda",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2658,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 8.3
+  },
+  "west bengal|murshidabad": {
+   "state": "West Bengal",
+   "district": "Murshidabad",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2658,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 1999,
+   "worst_year_shortfall_percent": 21.9
+  },
+  "west bengal|nadia": {
+   "state": "West Bengal",
+   "district": "Nadia",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2733,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2004,
+   "worst_year_shortfall_percent": 5.2
+  },
+  "west bengal|purulia": {
+   "state": "West Bengal",
+   "district": "Purulia",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 1994,
+   "bad_seasons": 6,
+   "bad_season_rate": 0.261,
+   "worst_year": 2010,
+   "worst_year_shortfall_percent": 28.4
+  },
+  "west bengal|uttar dinajpur": {
+   "state": "West Bengal",
+   "district": "Uttar Dinajpur",
+   "years": [
+    1996,
+    2015
+   ],
+   "seasons_measured": 17,
+   "average_yield_kg_ha": 2327,
+   "bad_seasons": 0,
+   "bad_season_rate": 0.0,
+   "worst_year": 2009,
+   "worst_year_shortfall_percent": 7.3
+  },
+  "west bengal|west midnapore": {
+   "state": "West Bengal",
+   "district": "West Midnapore",
+   "years": [
+    1990,
+    2015
+   ],
+   "seasons_measured": 23,
+   "average_yield_kg_ha": 2387,
+   "bad_seasons": 1,
+   "bad_season_rate": 0.043,
+   "worst_year": 2013,
+   "worst_year_shortfall_percent": 11.2
+  }
+ }
+}
