@@ -1,6 +1,6 @@
 # Trained models
 
-119 model files from this project, with their code and documents.
+90 model files from this project, the best version of each large one, with their code and documents.
 
 - `farming/`: leaf disease models used by Krishi Sakhi
 - `medical/`: separate healthcare models. Research work, not for real patient care
