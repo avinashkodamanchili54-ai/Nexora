@@ -1,0 +1,10 @@
+{
+  "n_dev_patients": 9,
+  "n_dev_frames": 18,
+  "n_locked_test_patients": 3,
+  "total_dev_slices": 180,
+  "fg_dev_slices": 144,
+  "rv_voxel_ratio": 0.019727,
+  "myo_voxel_ratio": 0.04375,
+  "lv_voxel_ratio": 0.030273
+}

@@ -1,0 +1,7 @@
+{
+  "LightGBM": 0.0099,
+  "CatBoost": 0.5684,
+  "XGBoost": 0.2725,
+  "PyTorch_TabularResNet": 0.1492,
+  "recommended_threshold": 0.1559
+}

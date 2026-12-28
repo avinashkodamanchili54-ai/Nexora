@@ -1,0 +1,45 @@
+{
+  "run_label": "biolinkbert_v3_4x_maccrobat",
+  "model_name": "michiyasunaga/BioLinkBERT-base",
+  "best_val_entity_f1": 0.8994,
+  "test_loss": 0.099,
+  "test_metrics": {
+    "precision": 0.8667,
+    "recall": 0.9166,
+    "entity_f1": 0.891,
+    "non_o_pred_tokens": 17801,
+    "per_class": {
+      "DISEASE": {
+        "precision": 0.8103,
+        "recall": 0.8924,
+        "f1-score": 0.8494,
+        "support": 5653.0
+      },
+      "DOSAGE": {
+        "precision": 0.9273,
+        "recall": 1.0,
+        "f1-score": 0.9623,
+        "support": 51.0
+      },
+      "FREQUENCY": {
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1-score": 0.9412,
+        "support": 8.0
+      },
+      "MEDICATION": {
+        "precision": 0.9155,
+        "recall": 0.9304,
+        "f1-score": 0.9229,
+        "support": 5557.0
+      },
+      "SYMPTOM": {
+        "precision": 0.9677,
+        "recall": 0.9971,
+        "f1-score": 0.9822,
+        "support": 692.0
+      }
+    }
+  },
+  "runtime_sec": 7835.7
+}

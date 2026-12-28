@@ -1,0 +1,24 @@
+{
+  "dataset_stats": {
+    "dataset_dir": "/kaggle/input/chest-xray-masks-and-labels/Lung Segmentation",
+    "raw_images_found": 800,
+    "valid_unique_pairs": 704,
+    "unique_patients": 704,
+    "dropped_no_mask": 96,
+    "dropped_empty_or_corrupt": 0,
+    "dropped_duplicate_sha256": 0,
+    "cohorts": {
+      "Shenzhen": 566,
+      "Montgomery": 138
+    }
+  },
+  "train_rows": 492,
+  "train_patients": 492,
+  "train_cohorts": {
+    "Shenzhen": 396,
+    "Montgomery": 96
+  },
+  "train_tb_prevalence": 0.4898,
+  "train_mask_area_ratio_mean": 0.2544,
+  "train_mask_area_ratio_std": 0.0571
+}

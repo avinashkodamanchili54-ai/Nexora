@@ -1,0 +1,8 @@
+{
+  "img_size": 384,
+  "raw_mean": 0.5834784769430393,
+  "raw_std": 0.280711946041855,
+  "threshold_unet_scse": 0.45,
+  "threshold_unetpp": 0.45,
+  "threshold_ensemble": 0.45
+}

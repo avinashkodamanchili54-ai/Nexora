@@ -1,0 +1,126 @@
+{
+  "backbone": "convnext_tiny",
+  "img_size": 288,
+  "selected_dense_layers": 2,
+  "selected_lr": 0.1,
+  "best_epoch_tag": "stage2_ep13",
+  "best_val_acc": 0.9634849455477258,
+  "best_val_macro_f1": 0.9615423113191003,
+  "test_acc": 0.9686299615877081,
+  "test_macro_f1": 0.9675427483227572,
+  "elapsed_sec": 1167.589207649231,
+  "search_history": [
+    {
+      "dense_layers": 0,
+      "lr": 0.1,
+      "best_val_acc": 0.860345932094811,
+      "best_val_macro_f1": 0.8550068569795777
+    },
+    {
+      "dense_layers": 0,
+      "lr": 0.01,
+      "best_val_acc": 0.803331197950032,
+      "best_val_macro_f1": 0.787722850226182
+    },
+    {
+      "dense_layers": 1,
+      "lr": 0.1,
+      "best_val_acc": 0.9647661755285074,
+      "best_val_macro_f1": 0.9625428139273442
+    },
+    {
+      "dense_layers": 1,
+      "lr": 0.01,
+      "best_val_acc": 0.9583600256245997,
+      "best_val_macro_f1": 0.9571630844291141
+    },
+    {
+      "dense_layers": 2,
+      "lr": 0.1,
+      "best_val_acc": 0.9654067905188981,
+      "best_val_macro_f1": 0.9634446660581366
+    },
+    {
+      "dense_layers": 2,
+      "lr": 0.01,
+      "best_val_acc": 0.9577194106342088,
+      "best_val_macro_f1": 0.9539940861565899
+    }
+  ],
+  "per_class_report": {
+    "bacterial_leaf_blight": {
+      "precision": 0.9452054794520548,
+      "recall": 0.9583333333333334,
+      "f1-score": 0.9517241379310345,
+      "support": 72.0
+    },
+    "bacterial_leaf_streak": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 57.0
+    },
+    "bacterial_panicle_blight": {
+      "precision": 1.0,
+      "recall": 0.94,
+      "f1-score": 0.9690721649484536,
+      "support": 50.0
+    },
+    "blast": {
+      "precision": 0.9477611940298507,
+      "recall": 0.9731800766283525,
+      "f1-score": 0.9603024574669187,
+      "support": 261.0
+    },
+    "brown_spot": {
+      "precision": 0.972027972027972,
+      "recall": 0.9586206896551724,
+      "f1-score": 0.9652777777777778,
+      "support": 145.0
+    },
+    "dead_heart": {
+      "precision": 0.9908256880733946,
+      "recall": 0.9953917050691244,
+      "f1-score": 0.993103448275862,
+      "support": 217.0
+    },
+    "downy_mildew": {
+      "precision": 0.9347826086956522,
+      "recall": 0.9247311827956989,
+      "f1-score": 0.9297297297297298,
+      "support": 93.0
+    },
+    "hispa": {
+      "precision": 0.9823788546255506,
+      "recall": 0.9330543933054394,
+      "f1-score": 0.9570815450643777,
+      "support": 239.0
+    },
+    "normal": {
+      "precision": 0.9703703703703703,
+      "recall": 0.9886792452830189,
+      "f1-score": 0.9794392523364486,
+      "support": 265.0
+    },
+    "tungro": {
+      "precision": 0.9580838323353293,
+      "recall": 0.9815950920245399,
+      "f1-score": 0.9696969696969697,
+      "support": 163.0
+    },
+    "accuracy": 0.9686299615877081,
+    "macro avg": {
+      "precision": 0.9701435999610174,
+      "recall": 0.9653585718094678,
+      "f1-score": 0.9675427483227572,
+      "support": 1562.0
+    },
+    "weighted avg": {
+      "precision": 0.9688942625488672,
+      "recall": 0.9686299615877081,
+      "f1-score": 0.9685689985249545,
+      "support": 1562.0
+    }
+  },
+  "checkpoint_path": "/kaggle/working/outputs/paddy_doctor_v3/paddy_doctor_v3_best.pt"
+}

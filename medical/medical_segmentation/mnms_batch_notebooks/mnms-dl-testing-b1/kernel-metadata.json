@@ -1,0 +1,13 @@
+{
+  "id": "dhanarajubokka/mnms-dl-testing-b1",
+  "title": "mnms-dl-testing-b1",
+  "code_file": "mnms-dl-testing-b1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

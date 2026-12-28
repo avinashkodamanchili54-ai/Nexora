@@ -1,0 +1,28 @@
+{
+  "cohort_stats": {
+    "raw_records": 21799,
+    "diagnostic_records": 21388,
+    "dropped_non_diagnostic": 411,
+    "unique_patients": 18617,
+    "class_positives": {
+      "NORM": 9514,
+      "MI": 5469,
+      "STTC": 5235,
+      "CD": 4898,
+      "HYP": 2649
+    }
+  },
+  "train_rows": 17084,
+  "train_patients": 14823,
+  "train_class_prevalence": {
+    "NORM": 0.4446,
+    "MI": 0.2563,
+    "STTC": 0.245,
+    "CD": 0.2287,
+    "HYP": 0.124
+  },
+  "train_age_summary": {
+    "median": 61.0,
+    "missing_rate": 0.0
+  }
+}

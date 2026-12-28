@@ -1,0 +1,10 @@
+{
+  "dataset": "eICU-CRD Demo v2.0.1",
+  "stays": 2492,
+  "unique_patients": 1820,
+  "hospitals": 186,
+  "mortality_rate": 0.0851,
+  "test_auroc": 0.7703,
+  "test_auprc": 0.2732,
+  "test_brier": 0.1037
+}

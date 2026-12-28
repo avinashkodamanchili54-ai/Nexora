@@ -1,0 +1,6 @@
+{
+  "total_volumes": 12,
+  "train": 8,
+  "val": 2,
+  "test": 2
+}

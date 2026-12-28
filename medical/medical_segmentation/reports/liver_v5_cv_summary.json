@@ -1,0 +1,9 @@
+{
+  "cv_scores": [
+    0.0161,
+    0.0084
+  ],
+  "cv_mean": 0.0123,
+  "optimal_thr": 0.35,
+  "n_total_paired": 12
+}

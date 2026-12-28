@@ -1,0 +1,52 @@
+{
+  "pharma": {
+    "dataset": "pharmasales",
+    "raw_rows": 2106,
+    "clean_long_rows": 16848,
+    "unique_series": 8,
+    "date_range": [
+      "2014-01-02",
+      "2019-10-08"
+    ],
+    "partial_days_flagged": [
+      {
+        "date": "2014-01-02",
+        "hour_sum": 248
+      },
+      {
+        "date": "2019-10-08",
+        "hour_sum": 190
+      }
+    ],
+    "nulls_in_target": 0,
+    "negatives_in_target": 0,
+    "train_end": "2018-01-14",
+    "val_end": "2018-11-26",
+    "output_file": "/Users/bokkadhanaraju/Documents/Nexora/ml_models/medicine_demand_forecasting/data/preprocessed/pharma_clean.parquet"
+  },
+  "m5": {
+    "dataset": "m5-forecasting-accuracy",
+    "sampled_series": 1000,
+    "raw_melted_rows": 1913000,
+    "pre_launch_rows_removed": 420812,
+    "active_clean_rows": 1492188,
+    "zero_rate_active_pct": 60.13,
+    "train_end": "2014-09-28",
+    "val_end": "2015-07-12",
+    "output_file": "/Users/bokkadhanaraju/Documents/Nexora/ml_models/medicine_demand_forecasting/data/preprocessed/m5_clean_1000.parquet"
+  },
+  "rossmann": {
+    "dataset": "rossmann-store-sales",
+    "raw_rows": 1017209,
+    "closed_days_filtered": 172817,
+    "clean_open_rows": 844392,
+    "unique_stores": 1115,
+    "leakage_columns_dropped": [
+      "Customers"
+    ],
+    "comp_dist_train_median_imputed": 2330.0,
+    "train_end": "2014-10-21",
+    "val_end": "2015-03-11",
+    "output_file": "/Users/bokkadhanaraju/Documents/Nexora/ml_models/medicine_demand_forecasting/data/preprocessed/rossmann_clean.parquet"
+  }
+}

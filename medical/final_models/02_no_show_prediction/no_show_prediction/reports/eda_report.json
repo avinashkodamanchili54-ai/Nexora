@@ -1,0 +1,55 @@
+[
+  {
+    "dataset": "Brazil_110k_v2",
+    "train_rows": 77368,
+    "columns": 56,
+    "memory_mb": 55.26,
+    "positive_rate": 0.2123,
+    "imbalance_ratio_neg_to_pos": 3.71,
+    "missing_columns": {},
+    "duplicate_rows": 0,
+    "top_abs_correlations_with_target": {
+      "is_same_day": 0.2862,
+      "lead_time_bucket": 0.2853,
+      "lead_time_log1p": 0.2842,
+      "lead_time_days": 0.1895,
+      "AppointmentID": 0.1655,
+      "age_x_lead_log1p": 0.1483,
+      "patient_mean_lead_prior": 0.1402,
+      "sms_x_long_lead": 0.1172,
+      "prev_noshow_ewm": 0.1158,
+      "SMS_received": 0.1142
+    },
+    "leakage_suspects_gt_0_95": []
+  },
+  {
+    "dataset": "Mendeley_Rehab_49k",
+    "train_rows": 34715,
+    "columns": 40,
+    "memory_mb": 32.26,
+    "positive_rate": 0.0789,
+    "imbalance_ratio_neg_to_pos": 11.67,
+    "missing_columns": {
+      "disability": 0.0011,
+      "date_of_birth": 0.1258,
+      "entry_service_date": 0.0016,
+      "icd": 0.9068,
+      "age": 0.1258,
+      "Age": 0.1258
+    },
+    "duplicate_rows": 1154,
+    "top_abs_correlations_with_target": {
+      "appointment_year": 0.0914,
+      "appt_month": 0.0508,
+      "average_temp_day": 0.0445,
+      "max_temp_day": 0.0315,
+      "average_rain_day": 0.0308,
+      "under_12_years_old": 0.0299,
+      "max_rain_day": 0.0269,
+      "rain_spike_day": 0.0259,
+      "patient_needs_companion": 0.0251,
+      "age": 0.0223
+    },
+    "leakage_suspects_gt_0_95": []
+  }
+]

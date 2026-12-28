@@ -1,0 +1,27 @@
+{
+  "dataset": {
+    "dataset_dir": "/kaggle/input/chest-xray-masks-and-labels/Lung Segmentation",
+    "raw_images_found": 800,
+    "valid_unique_pairs": 704,
+    "unique_patients": 704,
+    "dropped_no_mask": 96,
+    "dropped_empty_or_corrupt": 0,
+    "dropped_duplicate_sha256": 0,
+    "cohorts": {
+      "Shenzhen": 566,
+      "Montgomery": 138
+    }
+  },
+  "train_sha256_sample": [
+    "e464a828425fe77ecebfcae955db4f9b9f1cf608a3fcb69a30e33a99eabd9459",
+    "96c984c930c21eb79a171e23ba28e846d4b2762f9910b02523d1e55986558cb6",
+    "b6ecef531c122e6d6a22cb0628ae72780bbbb86205a3bd5190c71fe1c8172075",
+    "9f7ee8bd6bb23e97d137078da9e367b9035152cca133381028c98b0f63bbb142",
+    "6809cf0ef3e88d291c4a5ac171bd694b75a51c39a96c1874d51d57e59888439a",
+    "93041839b9773ea21a5d4aab1e9ee95890d8de93c61899f22f9b88797b63a8bb",
+    "e545a56ebc40176f5fa22b100cc293d184af38305dc4ec142e96413a7041a9b1",
+    "8bf14d1e70fef244af43f6d4f3728400bf70d708d6584118044e49c8e573b253",
+    "62f9294553130eefc35efb4618ae35ee62917e3cbfe510ace66e17d7e262a7f7",
+    "dce39f08c52afc4e38b323fe6937d3695150a972856c55e25952690cfa104041"
+  ]
+}

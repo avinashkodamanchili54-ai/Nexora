@@ -1,0 +1,21 @@
+{
+  "n_total_patients": 16,
+  "n_dev_patients": 12,
+  "n_locked_test_patients": 4,
+  "dataset_counts_dev": {
+    "ACDC": 6,
+    "MNMS": 6
+  },
+  "dataset_counts_test": {
+    "ACDC": 2,
+    "MNMS": 2
+  },
+  "vendor_counts_dev": {
+    "Siemens_ACDC": 6,
+    "A": 2,
+    "B": 2,
+    "C": 1,
+    "D": 1
+  },
+  "n_cached_frames": 32
+}

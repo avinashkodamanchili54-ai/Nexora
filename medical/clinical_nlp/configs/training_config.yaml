@@ -1,0 +1,16 @@
+# Reproducible Training Config
+seed: 42
+primary_model: emilyalsentzer/Bio_ClinicalBERT
+comparison_model: dmis-lab/biobert-base-cased-v1.2
+learning_rate: 0.00002
+weight_decay: 0.01
+warmup_ratio: 0.1
+epochs: 4
+train_batch_size: 8
+eval_batch_size: 16
+gradient_accumulation_steps: 1
+early_stopping_patience: 2
+evaluation_strategy: epoch
+save_strategy: epoch
+max_grad_norm: 1.0
+mlflow_experiment: clinical_nlp_ner

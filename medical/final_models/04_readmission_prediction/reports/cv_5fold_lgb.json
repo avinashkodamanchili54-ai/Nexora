@@ -1,0 +1,7 @@
+{
+  "n_folds": 5,
+  "auroc_mean": 0.67,
+  "auroc_std": 0.0057,
+  "auprc_mean": 0.2102,
+  "auprc_std": 0.0084
+}

@@ -1,0 +1,12 @@
+{
+  "n_total_patients": 12,
+  "n_dev_patients": 9,
+  "n_locked_test_patients": 3,
+  "n_cached_frames": 24,
+  "vendor_counts_dev": {
+    "A": 3,
+    "B": 2,
+    "C": 2,
+    "D": 2
+  }
+}

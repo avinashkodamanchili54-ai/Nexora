@@ -1,0 +1,9 @@
+{
+  "n_cases": 12,
+  "total_slices": 240,
+  "tumour_slices": 84,
+  "kidney_voxel_ratio": 0.0,
+  "tumour_voxel_ratio": 0.0,
+  "n_dev_patients": 10,
+  "n_locked_test_patients": 2
+}

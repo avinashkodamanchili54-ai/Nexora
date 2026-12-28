@@ -1,0 +1,29 @@
+# BIO Label Schema & Model Target Config (v1)
+labels:
+  - O
+  - B-DISEASE
+  - I-DISEASE
+  - B-SYMPTOM
+  - I-SYMPTOM
+  - B-MEDICATION
+  - I-MEDICATION
+  - B-DOSAGE
+  - I-DOSAGE
+  - B-FREQUENCY
+  - I-FREQUENCY
+
+# Dataset label mapping from public biomedical NER benchmarks (BC5CDR / NCBI Disease)
+dataset_label_maps:
+  bc5cdr:
+    0: O
+    1: B-MEDICATION   # Chemical -> Medication/Chemical
+    2: B-DISEASE
+    3: I-DISEASE
+    4: I-MEDICATION
+  ncbi_disease:
+    0: O
+    1: B-DISEASE
+    2: I-DISEASE
+
+max_length: 256
+subword_label_strategy: first_subword  # Only first subword of a word gets label; continuations get -100

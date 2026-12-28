@@ -1,0 +1,12 @@
+{
+  "cv_dice_mean": 0.7062,
+  "cv_dice_std": 0.076,
+  "fold_dices": [
+    0.6302,
+    0.7821
+  ],
+  "optimal_epochs": 1,
+  "optimal_thr": 0.55,
+  "dev_patients": 8,
+  "locked_test_patients": 2
+}

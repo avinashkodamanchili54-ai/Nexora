@@ -1,0 +1,9 @@
+{
+  "n_cached_patients": 12,
+  "total_liver_roi_slices": 228,
+  "total_tumour_slices": 84,
+  "tumour_vs_liver_voxel_ratio": 0.035428,
+  "empty_tumour_volumes": 0,
+  "n_dev_patients": 10,
+  "n_locked_test_patients": 2
+}

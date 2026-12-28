@@ -1,0 +1,12 @@
+{
+  "LightGBM_ECG_Features": 0.1605,
+  "PyTorch_XResNet1D50_SE": 0.2931,
+  "PyTorch_ECG_CNN_BiGRU_Attn": 0.5464,
+  "superclasses": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ]
+}

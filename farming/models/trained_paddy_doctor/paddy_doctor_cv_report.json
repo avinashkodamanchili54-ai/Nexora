@@ -1,0 +1,28 @@
+{
+  "dataset": "Paddy Doctor (10-Class)",
+  "n_splits": 5,
+  "epochs_per_fold": 5,
+  "classes": [
+    "bacterial_leaf_blight",
+    "bacterial_leaf_streak",
+    "bacterial_panicle_blight",
+    "blast",
+    "brown_spot",
+    "dead_heart",
+    "downy_mildew",
+    "hispa",
+    "normal",
+    "tungro"
+  ],
+  "fold_accuracies": [
+    0.8167,
+    0.7708,
+    0.7083,
+    0.7333,
+    0.7792
+  ],
+  "mean_accuracy": 0.7617,
+  "std_accuracy": 0.0376,
+  "best_overall_accuracy": 0.8167,
+  "model_path": "/Users/bokkadhanaraju/Documents/Nexora/Nexora/models/trained_paddy_doctor/paddy_doctor_best_cv_model.pt"
+}

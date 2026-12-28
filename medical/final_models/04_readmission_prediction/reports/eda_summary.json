@@ -1,0 +1,104 @@
+{
+  "cohort_stats": {
+    "raw_rows": 101766,
+    "after_dedup_rows": 101766,
+    "excluded_expired_hospice_rows": 2423,
+    "clean_cohort_rows": 99343,
+    "unique_patients": 69990,
+    "positive_30d_count": 11314,
+    "positive_30d_rate": 0.11389
+  },
+  "train_rows": 69568,
+  "train_patients": 48993,
+  "train_positive_rate": 0.11497,
+  "numeric_summary": {
+    "time_in_hospital": {
+      "mean": 4.376,
+      "std": 2.962,
+      "median": 4.0,
+      "p95": 11.0,
+      "missing_rate": 0.0
+    },
+    "num_lab_procedures": {
+      "mean": 42.938,
+      "std": 19.56,
+      "median": 44.0,
+      "p95": 73.0,
+      "missing_rate": 0.0
+    },
+    "num_procedures": {
+      "mean": 1.337,
+      "std": 1.702,
+      "median": 1.0,
+      "p95": 5.0,
+      "missing_rate": 0.0
+    },
+    "num_medications": {
+      "mean": 15.973,
+      "std": 8.048,
+      "median": 15.0,
+      "p95": 30.0,
+      "missing_rate": 0.0
+    },
+    "number_outpatient": {
+      "mean": 0.371,
+      "std": 1.277,
+      "median": 0.0,
+      "p95": 2.0,
+      "missing_rate": 0.0
+    },
+    "number_emergency": {
+      "mean": 0.198,
+      "std": 0.974,
+      "median": 0.0,
+      "p95": 1.0,
+      "missing_rate": 0.0
+    },
+    "number_inpatient": {
+      "mean": 0.634,
+      "std": 1.277,
+      "median": 0.0,
+      "p95": 3.0,
+      "missing_rate": 0.0
+    },
+    "number_diagnoses": {
+      "mean": 7.407,
+      "std": 1.942,
+      "median": 8.0,
+      "p95": 9.0,
+      "missing_rate": 0.0
+    }
+  },
+  "readmit_rate_by_age_group": {
+    "50-70": {
+      "count": 27263,
+      "mean": 0.10659135091515974
+    },
+    "<50": {
+      "count": 11134,
+      "mean": 0.1111909466499012
+    },
+    ">70": {
+      "count": 31171,
+      "mean": 0.12364056334413397
+    }
+  },
+  "readmit_rate_by_A1C": {
+    ">7": {
+      "count": 2684,
+      "mean": 0.10059612518628912
+    },
+    ">8": {
+      "count": 5734,
+      "mean": 0.09644227415416812
+    },
+    "Norm": {
+      "count": 3417,
+      "mean": 0.09569798068481124
+    },
+    "Not_Measured": {
+      "count": 57733,
+      "mean": 0.11861500355082881
+    }
+  }
+}

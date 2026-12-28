@@ -1,0 +1,12 @@
+{
+  "cv_composite_dice_mean": 0.1249,
+  "cv_composite_dice_std": 0.0615,
+  "fold_scores": [
+    0.06337999999999999,
+    0.18644
+  ],
+  "optimal_epochs": 1,
+  "optimal_tumour_thr": 0.3,
+  "dev_patients": 11,
+  "locked_test_patients": 3
+}

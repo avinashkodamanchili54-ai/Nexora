@@ -1,0 +1,13 @@
+{
+  "task": "spleen",
+  "cv_dice_mean": 0.3187,
+  "cv_dice_std": 0.2807,
+  "fold_dices": [
+    0.038,
+    0.5994
+  ],
+  "optimal_epochs": 1,
+  "optimal_thr": 0.47,
+  "dev_patients": 11,
+  "locked_test_patients": 3
+}

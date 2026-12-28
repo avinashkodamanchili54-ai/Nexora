@@ -1,0 +1,10 @@
+{
+  "n_dev_patients": 11,
+  "n_locked_test_patients": 3,
+  "total_dev_slices": 264,
+  "tumour_dev_slices": 99,
+  "tumour_slice_ratio": 0.375,
+  "liver_voxel_ratio": 0.080282,
+  "tumour_voxel_ratio": 0.005951,
+  "empty_tumour_volumes": 0
+}

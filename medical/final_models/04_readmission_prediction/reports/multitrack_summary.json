@@ -1,0 +1,15 @@
+{
+  "track_b_mimic": {
+    "track": "Track B (MIMIC-IV)",
+    "rows": 260,
+    "subjects": 95,
+    "positive_rate": 0.1923,
+    "test_auroc": 0.7074,
+    "test_auprc": 0.3322,
+    "test_brier": 0.1213
+  },
+  "track_c_india": {
+    "track": "Track C (India Hospital Readmission)",
+    "status": "not_attached_in_kaggle_input"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "n_dev_patients": 8,
+  "n_locked_test_patients": 2,
+  "total_dev_slices": 192,
+  "fg_dev_slices": 104,
+  "fg_slice_ratio": 0.5417,
+  "fg_voxel_ratio": 0.036428,
+  "empty_mask_volumes": 0
+}

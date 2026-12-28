@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "date_column": "datum",
+  "series": [
+    "M01AB",
+    "M01AE",
+    "N02BA",
+    "N02BE",
+    "N05B",
+    "N05C",
+    "R03",
+    "R06"
+  ],
+  "train_end": "2018-01-14T00:00:00.000000",
+  "validation_end": "2018-11-26T00:00:00.000000",
+  "features": [
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_28",
+    "roll_mean_7",
+    "roll_std_7",
+    "roll_mean_14",
+    "roll_std_14",
+    "roll_mean_28",
+    "roll_std_28",
+    "dow",
+    "day",
+    "month",
+    "weekofyear",
+    "quarter",
+    "is_weekend"
+  ],
+  "python": "3.11.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "catboost": "1.2.10"
+}

@@ -1,0 +1,11 @@
+{
+  "ensemble_name": "Top2_CatBoost_PyTorch_BiGRU",
+  "weights": {
+    "catboost": 0.5,
+    "pytorch_bigru": 0.5
+  },
+  "catboost_artifact": "models/top2_catboost_trainval.joblib",
+  "pytorch_artifact": "models/top2_dl_bigru_trainval.pt",
+  "recommended_for_7d": "CatBoost (79.87% accuracy)",
+  "recommended_for_28d": "Top2_Ensemble (83.48% accuracy)"
+}

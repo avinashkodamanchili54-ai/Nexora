@@ -1,0 +1,10 @@
+{
+  "n_dev_patients": 11,
+  "n_locked_test_patients": 3,
+  "total_dev_slices": 264,
+  "fg_dev_slices": 99,
+  "fg_slice_ratio": 0.375,
+  "fg_voxel_ratio": 0.013479,
+  "empty_mask_volumes": 0,
+  "task": "spleen"
+}
