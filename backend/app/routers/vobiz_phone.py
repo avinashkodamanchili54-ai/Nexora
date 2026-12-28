@@ -104,6 +104,7 @@ class Call:
         self.task: Optional[asyncio.Task] = None
         self.timer: Optional[asyncio.Task] = None
         self.ticking: Optional[asyncio.Task] = None
+        self.news: Optional[dict] = None   # farm news offered and not yet answered
         self.thinking = 0   # the turn being thought about, or 0
 
     async def send(self, event: str, **more) -> None:
@@ -188,13 +189,24 @@ class Call:
 
     async def open(self) -> None:
         """The first words of the call."""
-        news = await self._news()
-        if not news:
-            await self.say(greeting(self.language))
+        self.news = await self._news()
+        await self.say(self._opening(), answer=bool(self.news))
+
+    def _opening(self) -> str:
+        """Farm news is offered, never pushed: the farmer rang to ask something."""
+        if not self.news:
+            return greeting(self.language)
+        return f'{TEXT["greeting"][self.language]} {alert_calls.TEXT[self.language]["offer"]} {TEXT["press"][self.language]}'
+
+    async def _answer_offer(self, wanted: bool) -> None:
+        news, self.news = self.news, None
+        if wanted and news["language"] != self.language:   # they changed the language after the offer
+            news = await self._news() or news
+        if not wanted:   # still unread, so it is offered again on the next call
+            await self.say(TEXT["speak_now"][self.language])
             return
-        text = f'{TEXT["greeting"][self.language]} {news["words"]} {TEXT["speak_now"][self.language]}'
         call_agent_service.begin_with(self.id, self.language, self.caller, news["words"])
-        await self.say(text, answer=True)
+        await self.say(f'{news["words"]} {TEXT["speak_now"][self.language]}', answer=True)
         try:
             await asyncio.to_thread(alert_store.told, news["user_id"], news["ids"])
         except DatabaseUnavailable:
@@ -207,7 +219,9 @@ class Call:
             return None
         asyncio.ensure_future(farm_context.ready(phone=phone))   # ready before the first question
         try:
-            return await asyncio.wait_for(asyncio.to_thread(alert_calls.news_for, phone, self.language), NEWS_SECONDS)
+            language = self.language
+            news = await asyncio.wait_for(asyncio.to_thread(alert_calls.news_for, phone, language), NEWS_SECONDS)
+            return {**news, "language": language} if news else None
         except Exception as exc:
             log.warning("news not looked up error=%s", type(exc).__name__)
             return None
@@ -224,7 +238,7 @@ class Call:
         if name != str(self.turn) or self.listening:
             return
         self.ear.reset()
-        self.ear.end_ms = END_YES_NO_MS if call_agent_service.wants_yes_or_no(self.id) else END_MS
+        self.ear.end_ms = END_YES_NO_MS if self.news or call_agent_service.wants_yes_or_no(self.id) else END_MS
         self.listening = True
         old, self.timer = self.timer, asyncio.create_task(self._wait_for_speech())
         if old and old is not asyncio.current_task():
@@ -249,6 +263,12 @@ class Call:
             await self.say(TEXT["not_heard"][self.language])
             return
         self.silences = 0
+        if self.news:
+            wanted = alert_calls.wants_news(heard)
+            if wanted is not None:
+                await self._answer_offer(wanted)
+                return
+            self.news = None   # they asked their question straight away
         spoken = getattr(heard, "language", "") or self.language
         spoken = spoken_language.follow(heard, spoken, NEXT_LANGUAGE)
         if spoken != self.language:   # the farmer changed language, so the voice and the answers change with them
@@ -261,6 +281,9 @@ class Call:
         if digit == "#":
             self.language = NEXT_LANGUAGE[self.language]
             prepare_soon(self.language)
+        if self.news and digit in ("1", "2"):
+            self.do(self._offer_key(digit == "1"))
+            return
         if digit.isdigit() and digit != "0":
             work = call_agent_service.phone_key(self.id, self.language, digit, self.caller)
             if work is case_flow.QUIET:
@@ -269,8 +292,12 @@ class Call:
             if work:
                 self.do(self._work(work))
                 return
-        text = {"#": greeting(self.language), "0": TEXT["help"][self.language]}.get(digit, self.last)
+        text = {"#": self._opening(), "0": TEXT["help"][self.language]}.get(digit, self.last)
         self.do(self._interrupt(text))
+
+    async def _offer_key(self, wanted: bool) -> None:
+        await self.send("clearAudio")
+        await self._answer_offer(wanted)
 
     async def _interrupt(self, text: str) -> None:
         await self.send("clearAudio")

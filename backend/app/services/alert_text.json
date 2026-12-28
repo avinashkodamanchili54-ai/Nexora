@@ -1,7 +1,7 @@
 {
   "en": {
     "hello": "Hello, this is Krishi Sakhi, a computer assistant. I am calling about your farm.",
-    "news": "First, there is news about your farm.",
+    "offer": "There is news about your farm. Shall I tell you?", "news": "About your farm.",
     "ask": "You can ask me a question after the beep. To stop these calls, press 9.",
     "stopped": "Okay. You will not get alert calls again.",
     "months": [
@@ -31,7 +31,7 @@
   },
   "te": {
     "hello": "నమస్తే, నేను కృషి సఖిని, కంప్యూటర్ సహాయకురాలిని. మీ పొలం గురించి చెప్పడానికి కాల్ చేశాను.",
-    "news": "ముందుగా మీ పొలం గురించి ఒక ముఖ్యమైన విషయం.",
+    "offer": "మీ పొలం గురించి ఒక ముఖ్యమైన విషయం ఉంది. చెప్పమంటారా?", "news": "మీ పొలం గురించి.",
     "ask": "బీప్ తర్వాత మీరు నన్ను ప్రశ్న అడగవచ్చు. ఈ కాల్స్ వద్దంటే 9 నొక్కండి.",
     "stopped": "సరే. ఇకపై మీకు హెచ్చరిక కాల్స్ రావు.",
     "months": [
@@ -61,7 +61,7 @@
   },
   "hi": {
     "hello": "नमस्ते, मैं कृषि सखी हूँ, एक कंप्यूटर सहायक। आपके खेत के बारे में बताने के लिए कॉल किया है।",
-    "news": "पहले आपके खेत के बारे में एक ज़रूरी बात।",
+    "offer": "आपके खेत के बारे में एक ज़रूरी बात है। क्या बताऊँ?", "news": "आपके खेत के बारे में।",
     "ask": "बीप के बाद आप मुझसे सवाल पूछ सकते हैं। ये कॉल बंद करने के लिए 9 दबाएँ।",
     "stopped": "ठीक है। अब आपको अलर्ट कॉल नहीं आएँगे।",
     "months": [

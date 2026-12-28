@@ -13,9 +13,9 @@ VOICE_MAP = {
 class VoiceService:
     """Generates natural regional-language neural speech (MP3) using edge-tts."""
 
-    async def synthesize(self, text: str, language: str = "en") -> bytes:
+    async def synthesize(self, text: str, language: str = "en", rate: str = "+0%") -> bytes:
         voice = VOICE_MAP.get(language, VOICE_MAP["en"])
-        communicate = edge_tts.Communicate(text=text, voice=voice)
+        communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
         buf = io.BytesIO()
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":

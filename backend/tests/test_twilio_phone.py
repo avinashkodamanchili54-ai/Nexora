@@ -28,7 +28,7 @@ def phone(monkeypatch):
             return say("మంచిది")
         return reply
 
-    async def synthesize(text, language="en"):
+    async def synthesize(text, language="en", rate="+0%"):
         spoken.append((language, text))
         return b"mp3"
 
@@ -108,7 +108,7 @@ def test_a_slow_answer_is_collected_later(phone, monkeypatch):
 def test_a_slow_voice_never_holds_up_twilio(phone, monkeypatch):
     import time
 
-    async def slow(text, language="en"):
+    async def slow(text, language="en", rate="+0%"):
         await asyncio.sleep(0.3)
         return b"mp3"
     monkeypatch.setattr(voice_service, "synthesize", slow)
@@ -128,7 +128,7 @@ def test_emergency_voice_is_ready_before_it_is_needed(phone, monkeypatch):
 
 
 def test_voice_failure_still_says_something(phone, monkeypatch):
-    async def broken(text, language="en"):
+    async def broken(text, language="en", rate="+0%"):
         raise RuntimeError
     monkeypatch.setattr(voice_service, "synthesize", broken)
     assert "112" in phone("start").text

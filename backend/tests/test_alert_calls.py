@@ -13,6 +13,7 @@ from app.main import app
 from app.routers import alerts, exotel_live
 from app.routers.auth import _get_current_user
 from app.services import alert_calls
+from app.services.call_agent_service import TEXT
 from app.services.phone_voice import greeting
 from app.services.weather_service import INDIA
 from conftest import needs_db
@@ -102,7 +103,17 @@ def test_after_a_kyc_refusal_no_other_farmer_is_tried_that_day(setup, monkeypatc
     assert alert_calls.run_due() == 0 and setup["rung"] == ["9000000001"] and not alert_calls.switched_on()
 
 
-def test_a_farmer_who_rings_hears_unread_alerts_first(phone, path, setup, monkeypatch):  # noqa: F811
+@pytest.mark.parametrize("said, wanted", [
+    ("అవును", True), ("సరే చెప్పండి", True), ("Yes.", True), ("yes, tell me about my farm", True), ("हाँ बताइए", True),
+    ("వద్దు", False), ("No thanks", False), ("नहीं", False),
+    ("నా పంట పెరగడం లేదు", None), ("my crop is not growing", None), ("రేపు వర్షం పడుతుందా?", None),
+    ("ok how do I treat blast in paddy", None), ("no, how do I treat blast", None), ("", None)])
+def test_a_yes_a_no_or_a_question_after_the_offer(said, wanted):
+    assert alert_calls.wants_news(said) is wanted
+
+
+@pytest.mark.parametrize("key", ["1", "2"])
+def test_a_farmer_who_rings_is_asked_before_the_news(phone, path, setup, monkeypatch, key):  # noqa: F811
     told = []
     row = {"user_id": "u1", "alert_id": "a1", "content": alert()}
     monkeypatch.setattr(alert_calls.alert_store, "to_tell", lambda number, most: [row] if number == "9000000005" else [])
@@ -111,9 +122,17 @@ def test_a_farmer_who_rings_hears_unread_alerts_first(phone, path, setup, monkey
     with phone.websocket_connect(path) as ws:
         start(ws, "09000000005")
         spoke(ws)
+        opening = " ".join(t for _, t in phone.spoken)
+        assert alert_calls.TEXT["te"]["offer"] in opening and "60" not in opening and not told
+        phone.spoken.clear()
+        ws.send_json({"event": "dtmf", "stream_sid": "MZ1", "dtmf": {"digit": key}})
+        spoke(ws)
         ws.send_json({"event": "stop", "stream_sid": "MZ1"})
     said = " ".join(t for _, t in phone.spoken)
-    assert alert_calls.TEXT["te"]["news"] in said and "60" in said and told == [("u1", ["a1"])]
+    if key == "1":
+        assert alert_calls.TEXT["te"]["news"] in said and "60" in said and told == [("u1", ["a1"])]
+    else:   # not told, so it is offered again next time
+        assert "60" not in said and TEXT["speak_now"]["te"] in said and not told
 
 
 def test_the_request_to_exotel(monkeypatch):

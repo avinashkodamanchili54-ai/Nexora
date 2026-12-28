@@ -95,6 +95,27 @@ def news_for(phone: str, language: str) -> Optional[Dict]:
             "words": " ".join([TEXT[language]["news"], *_sentences([row["content"] for row in found], language)])}
 
 
+_YES = {"yes", "yeah", "yep", "ok", "okay", "sure", "tell", "అవును", "అవునండి", "ఔను", "ఔనండి", "సరే", "సరేనండి", "ఓకే", "చెప్పు", "చెప్పండి",
+        "हाँ", "हां", "जी", "ठीक", "ओके", "बताओ", "बताइए", "बताइये", "बताएं"}
+_NO = {"no", "nope", "don't", "dont", "వద్దు", "వద్దండి", "లేదు", "లేదండి", "కాదు", "नहीं", "नही", "मत", "ना"}
+_TELL = {"tell", "చెప్పు", "చెప్పండి", "बताओ", "बताइए", "बताइये", "बताएं"}
+
+
+def wants_news(text: str) -> Optional[bool]:
+    """The answer to "shall I tell you?": True, False, or None when the farmer asked something else instead."""
+    said = re.sub(r"[.,!?;:\u0964\"()\-]", " ", re.sub("[\u200b-\u200d]", "", text.lower()).replace("\u2019", "'")).split()
+    if not said:
+        return None
+    # "My crop is not growing" also holds a no, so only a short answer that begins with one counts.
+    if said[0] in _NO:
+        return False if len(said) <= 3 else None
+    if _NO.intersection(said):
+        return None
+    if said[0] in _YES or said[-1] in _TELL:
+        return True if len(said) <= 3 or (len(said) <= 6 and _TELL.intersection(said) and said[0] in _YES) else None
+    return None
+
+
 def _new_alerts(user_id: str) -> List[Dict]:
     from app.routers.alerts import alerts_for  # it reads this module's settings
     told = alert_call_store.already_told(user_id) | alert_store.told_ids(user_id)
